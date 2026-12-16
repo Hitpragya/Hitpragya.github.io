@@ -49,7 +49,7 @@ function page(
   save(
     slug + "index.html",
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share.jpg"><meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0e0b"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/anton-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-colour.jpg"><meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0e0b"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/anton-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="52" height="34" alt="HR" src="/assets/hr.svg"></a>
 <nav>${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -112,8 +112,8 @@ page(
 <p>Computer science student at <strong>JUIT</strong> specialising in AI & ML. I build web apps and robots, and solve problems in C++.</p><div class="badges">${badges}</div>
 <div class="buttons">${link("#projects", "View projects <b>↓</b>", "gold")}${link("/resume/", "Recruiter view ↗", "plain")}</div></div>
 <div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="sun"></div>
-<svg class="photo" viewBox="0 0 460 460" role="img" aria-label="Portrait of Hitpragya Rastogi"><defs><clipPath id="cut"><path d="M30 460L49 350Q55 308 151 290L175 267L159 205L161 137Q130 29 232 11Q335 5 348 105L331 163Q349 150 322 218L309 250L342 294L460 342V460Z"/></clipPath></defs><image href="/assets/portrait.jpg" width="460" height="460" clip-path="url(#cut)"/></svg>
-<div class="texture"></div><div class="pixels"></div><i class="tr">+</i><i class="bl">+</i><small class="fig">Fig. 01 &nbsp; / &nbsp; HR</small><div class="barcode"></div></div>
+<img class="photo" src="/assets/hitpragya.webp" width="1024" height="1536" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer and red tie">
+<div class="pixels"></div><i class="tr">+</i><i class="bl">+</i><small class="fig">Fig. 01 &nbsp; / &nbsp; HR</small><div class="barcode"></div></div>
 <div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
 <a href="#coding"><span>${p.solved} <em>Solved</em></span><span>${p.rating} <em>Rating</em></span><span>${p.contests} <em>Contests</em></span></a>
 <form id="prompt"><label><span aria-hidden="true">$</span><input aria-label="Portfolio command, type help" autocomplete="off" spellcheck="false" placeholder="type help"></label><button aria-label="Run command">↵</button></form><output aria-live="polite"></output></div></div></div>

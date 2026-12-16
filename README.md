@@ -1,7 +1,7 @@
 # Hitpragya Rastogi
 [Portfolio](https://hitpragya.github.io/) · [Projects](https://hitpragya.github.io/projects/) · [Playground](https://hitpragya.github.io/playground/) · [Résumé](https://hitpragya.github.io/resume/)
 
-![Portfolio preview](assets/share.jpg)
+![Portfolio preview](assets/share-colour.jpg)
 
 ## Local setup
 Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run build` after edits to regenerate the static files, then refresh. Run `npm test` for the algorithm checks. The site build needs no package downloads.
@@ -12,7 +12,7 @@ Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run bu
 - `build.mjs` creates independent index pages, navigation, sitemap and crawler directives. Only static assets, browser code and generated pages enter dist. Paths assume a user site at the domain root.
 - `style.css` controls the palette, layout, print and reduced-motion modes. `app.js` handles navigation, portrait grid, project galleries and skill links. Ctrl/Cmd K opens search. Type cpp outside an input to see layout guides.
 - `lab.js` generates immutable step snapshots from numeric arrays or undirected graph edges. No user code is evaluated.
-- `assets/` contains the GitHub portrait, internship prototype photos, app screenshots and local fonts with their licences. To regenerate the PDFs and preview after content changes, run `npm install --no-save --package-lock=false playwright` and `node export.cjs` with Chrome installed and the local server running. Rebuild and inspect both PDFs before committing.
+- `assets/` contains the full-colour portrait, internship prototype photos, app screenshots and local fonts with their licences. To regenerate the PDFs and preview after content changes, run `npm install --no-save --package-lock=false playwright` and `node export.cjs` with Chrome installed and the local server running. Rebuild and inspect both PDFs before committing.
 
 ## Deployment
 In Settings → Pages choose GitHub Actions. A push to main runs the tests, builds and deploys dist with the built-in Pages token. No service keys are required. Review generated links and check mobile navigation, the gallery, skill buttons, keyboard search, print layout and algorithm controls on each release.

@@ -11,7 +11,7 @@ const { chromium } = require("playwright");
     await page.evaluate(() => document.fonts.ready);
     await page
       .locator(".hero")
-      .screenshot({ path: "assets/share.jpg", quality: 92 });
+      .screenshot({ path: "assets/share-colour.jpg", quality: 92 });
 
     for (const slug of ["resume", "cv"]) {
       await page.goto(root + slug + "/");

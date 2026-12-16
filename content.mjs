@@ -1,0 +1,278 @@
+export const profile = {
+  name: "Hitpragya Rastogi",
+  university: "Jaypee University of Information Technology",
+  degree: "B.Tech in Computer Science & Engineering",
+  specialty: "Artificial Intelligence & Machine Learning",
+  period: "2025 – 2029",
+  year: "Second year",
+  links: {
+    LinkedIn: "https://www.linkedin.com/in/hitpragyarastogi/",
+    GitHub: "https://github.com/Hitpragya",
+    LeetCode: "https://leetcode.com/u/hitpragya2016/",
+  },
+  snapshot: "16 Dec 2026",
+  solved: 459,
+  rating: 1731,
+  contests: 17,
+  course: "71%",
+  learning:
+    "I’m studying graph algorithms and dynamic programming in C++ alongside my AI and machine learning coursework.",
+  building:
+    "I’m tuning Aster’s voice controls for Hindi and English, and measuring how much work its animation leaves for speech recognition.",
+};
+export const work = [
+  {
+    id: "peernest",
+    title: "PeerNest",
+    area: "Full-stack development",
+    tag: "C++ / React / PostgreSQL",
+    images: [
+      ["peer", "Student directory with example profiles"],
+      ["board", "Project openings and requirements"],
+    ],
+    summary:
+      "A campus directory that matches teammates by skill, shared interests and availability.",
+    problem:
+      "A hackathon team might need someone who knows both React and TypeScript. A message in a busy group chat quickly gets buried, and a keyword search can’t tell you who is available.",
+    solution:
+      "Mohd Saif and I built a searchable student directory, an openings board and a request inbox. You can require all selected skills or discover people who share any of them.",
+    architecture: [
+      [
+        "React",
+        "TanStack Start on Vercel sends typed requests from the directory and project board.",
+      ],
+      [
+        "Express",
+        "A Node.js API on Render validates input and loads the current student records from Neon PostgreSQL.",
+      ],
+      [
+        "C++17",
+        "A long-running worker receives JSON lines. It looks up candidate IDs by skill and returns a sorted list.",
+      ],
+    ],
+    decision:
+      "One shared skill adds ten points, one shared interest adds one. Ties break by name and then ID. That makes it possible to explain exactly why two people appeared in that order.",
+    lesson:
+      "An urgent request should come first without disrupting the order of routine replies. The worker uses a priority queue for urgent requests and a FIFO queue for the rest. Resolved IDs can be skipped without rebuilding both queues.",
+    team: "Hitpragya Rastogi and Mohd Saif",
+    url: "https://peernest-six.vercel.app/",
+    repo: "PeerNest",
+  },
+  {
+    id: "codefledge",
+    title: "CodeFledge",
+    area: "Education software",
+    tag: "React / TypeScript / Supabase",
+    images: [
+      ["studio", "Studio project planner"],
+      ["explore", "Explore filters and project catalogue"],
+    ],
+    summary:
+      "A project finder for students who want a first version they can actually finish.",
+    problem:
+      "I kept coming back to a simple question after learning a new skill. What could I build with it this weekend? A list of project titles left the hardest part unanswered.",
+    solution:
+      "Four answers about year, languages, skills and goals lead to ranked ideas. Each project has a starting scope, milestones and learning resources. Studio adds weekly time, team size and equipment constraints.",
+    architecture: [
+      [
+        "Catalogue",
+        "143 original projects, seven test bench projects and 2,080 practice briefs give 2,230 entries.",
+      ],
+      [
+        "TypeScript",
+        "The ranker scores skill overlap, language fit, goals and year. Similar practice briefs are grouped to keep results varied.",
+      ],
+      [
+        "Supabase",
+        "Authentication and PostgreSQL store progress for signed-in users. Guests can explore matches first.",
+      ],
+    ],
+    decision:
+      "I kept the ranking rules visible. Students can see which skill they’re missing and decide whether they want a stretch project. AI mentoring is a separate learning tool.",
+    lesson:
+      "Expanding the original BuildWise catalogue made near-duplicates more noticeable. Grouping variants by scenario helps students compare ideas before choosing a particular build.",
+    url: "https://codefledge.vercel.app/",
+    source: "Private repository",
+  },
+  {
+    id: "robot",
+    title: "Patrol Robot",
+    area: "Robotics internship",
+    tag: "ROS 2 / C++ / Arduino",
+    images: [
+      ["robot", "Physical prototype from our internship report"],
+      ["lidar", "LiDAR mount, wiring and drive hardware"],
+    ],
+    summary:
+      "A mobile robot that follows a programmed route and sounds an alert when it detects movement.",
+    problem:
+      "The Autonomous Security Patrol Robot was our team project at JUIT’s ROS 2 summer school. We had to make a moving platform, a scanner and a physical alert work together.",
+    solution:
+      "We assembled a wheeled prototype, tested a predefined movement sequence and connected scan processing to an audible buzzer.",
+    architecture: [
+      [
+        "RPLIDAR",
+        "The A1M8 sensor collects two-dimensional distance measurements.",
+      ],
+      [
+        "Raspberry Pi 5",
+        "Linux and ROS 2 run the high-level software. Topics separate the scan data from the control logic.",
+      ],
+      [
+        "Arduino Uno",
+        "The embedded controller interfaces with the motor hardware. A buzzer provides an audible indication.",
+      ],
+    ],
+    decision:
+      "We started with a repeatable route so we could compare test runs and check each subsystem independently.",
+    lesson:
+      "A moving platform changes what the scanner sees. Accounting for the robot’s own movement was a key limitation. Mapping and more robust obstacle avoidance remained future work.",
+    team: "Hitpragya Rastogi, Anshu Kumar, Uday Singh Manhas and Prachi",
+    source: "Physical prototype · JUIT, May–June 2026",
+  },
+  {
+    id: "aster",
+    title: "Aster",
+    area: "Desktop software",
+    tag: "C# / WPF / Local AI",
+    images: [
+      ["aster", "Voice-reactive particle view"],
+      ["session", "Conversation panel in listening mode"],
+    ],
+    summary:
+      "A Windows voice assistant that wakes to a double clap and listens for Hindi and English commands.",
+    problem:
+      "If I have to reach for the mouse to start listening and again to send a command, a voice assistant interrupts my work.",
+    solution:
+      "Aster listens for a wake signal, greets me, detects the end of a phrase and responds. I can keep a floating view open while working, set a focus timer or ask a follow-up.",
+    architecture: [
+      [
+        "Microphone",
+        "Clap timing and input levels control when a listening session starts.",
+      ],
+      [
+        "Recognition",
+        "The local speech engine decodes the captured utterance after a pause.",
+      ],
+      [
+        "Desktop",
+        "C# routes supported commands to local tools. The WPF window shows the conversation and responds to voice levels.",
+      ],
+    ],
+    decision:
+      "Separate pause lengths make it possible to trade a quicker reply for more thinking time. A new phrase cancels a pending submission.",
+    lesson:
+      "The first animation drew thousands of lines on the UI thread. Replacing the mesh with a reusable particle texture made it easier to keep the interface responsive while listening. Recognition in noisy rooms is still a work in progress.",
+    source: "Local Windows application",
+  },
+];
+export const journey = [
+  [
+    "Dec 2026 – present",
+    "Campus Ambassador",
+    "E-Summit 2027 · IIT Roorkee",
+    "I share startup events and entrepreneurship opportunities with students at JUIT.",
+  ],
+  [
+    "Sep – Dec 2026",
+    "Student Ambassador",
+    "NSSC 2026 · IIT Kharagpur",
+    "I helped students discover the National Students’ Space Challenge and its space technology events.",
+  ],
+  [
+    "Jun – Nov 2026",
+    "Campus Ambassador",
+    "E-Cell · IIT Bombay",
+    "For Team JUIT in the National Entrepreneurship Challenge (Advanced Track), I helped form the team, led introductory discussions and coordinated student outreach.",
+  ],
+  [
+    "25 May – 6 Jun 2026",
+    "Robotics Intern",
+    "JUIT · ROS 2 Summer School",
+    "I worked with a four-person team on robot motion, LiDAR data and embedded control, then documented our prototype tests.",
+  ],
+];
+export const clubs = [
+  ["Jul 2025", "ACM Student Chapter, JUIT", "Computing and peer learning"],
+  ["Jul 2026", "ICP Crewsphere JUIT", "Internet Computer and Web3"],
+  ["Jul 2026", "Enkindle Club JUIT", "Hands-on technical workshops"],
+];
+export const records = [
+  [
+    "Competition",
+    "AAYAM 2026 · Final round",
+    "Team NeuroForces · NIT Agartala · Apr 2026",
+  ],
+  ["Milestone", "100 Days Badge", "LeetCode · 2026"],
+  [
+    "Course completion",
+    "Fundamentals of Linux",
+    "Infosys Springboard · Nov 2026",
+  ],
+  [
+    "Course completion",
+    "Complete 2026 Python Bootcamp",
+    "CodeWithHarry · Jul 2026",
+  ],
+  [
+    "Internship certificate",
+    "ROS 2 Robotics Summer Internship",
+    "JUIT · Jun 2026",
+  ],
+  ["Participation", "ZeroDay Heist CTF", "CyberHx · Jun 2026"],
+  [
+    "Participation",
+    "Viksit Bharat Young Leaders Dialogue 2027 Quiz",
+    "Ministry of Youth Affairs and Sports · MY Bharat · MyGov",
+  ],
+  [
+    "Selection",
+    "E-Summit 2027 & NSSC 2026",
+    "Student ambassador programmes · IIT Roorkee and IIT Kharagpur",
+  ],
+];
+export const skills = [
+  [
+    "Languages",
+    "In use",
+    "C++, Python, TypeScript, SQL",
+    "peernest",
+    "codefledge",
+  ],
+  [
+    "CS fundamentals",
+    "In use",
+    "DSA, OOP, DBMS, competitive programming",
+    "peernest",
+  ],
+  [
+    "Development",
+    "In use",
+    "React, Node.js, Express, C# and WPF",
+    "codefledge",
+    "peernest",
+    "aster",
+  ],
+  [
+    "Databases",
+    "In use",
+    "PostgreSQL, Neon, Supabase",
+    "peernest",
+    "codefledge",
+  ],
+  ["Robotics", "Experience", "ROS 2, Linux, Arduino, Raspberry Pi", "robot"],
+  [
+    "AI & ML",
+    "Learning",
+    "Machine learning, local language models, speech recognition",
+    "aster",
+  ],
+  [
+    "Developer tools",
+    "In use",
+    "Git, GitHub, Vercel, Render",
+    "peernest",
+    "codefledge",
+  ],
+  ["Other languages", "Experience", "Java and JavaScript", "peernest"],
+];

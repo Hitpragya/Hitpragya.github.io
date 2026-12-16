@@ -23,6 +23,10 @@ export const profile = {
 export const work = [
   {
     id: "peernest",
+    highlights: [
+      "Filter by skill and availability",
+      "Rank matches with a C++ worker",
+    ],
     title: "PeerNest",
     area: "Full-stack development",
     tag: "C++ / React / PostgreSQL",
@@ -60,6 +64,10 @@ export const work = [
   },
   {
     id: "codefledge",
+    highlights: [
+      "Explore 2,230 projects and practice briefs",
+      "Plan a first release around your schedule",
+    ],
     title: "CodeFledge",
     area: "Education software",
     tag: "React / TypeScript / Supabase",
@@ -96,6 +104,10 @@ export const work = [
   },
   {
     id: "robot",
+    highlights: [
+      "Read distance scans from an RPLIDAR",
+      "Test a repeatable route and buzzer alert",
+    ],
     title: "Patrol Robot",
     area: "Robotics internship",
     tag: "ROS 2 / C++ / Arduino",
@@ -132,6 +144,7 @@ export const work = [
   },
   {
     id: "aster",
+    highlights: ["Wake with a double clap", "Run voice commands on Windows"],
     title: "Aster",
     area: "Desktop software",
     tag: "C# / WPF / Local AI",
@@ -208,11 +221,13 @@ export const records = [
     "Course completion",
     "Fundamentals of Linux",
     "Infosys Springboard · Nov 2026",
+    "linux",
   ],
   [
     "Course completion",
     "Complete 2026 Python Bootcamp",
     "CodeWithHarry · Jul 2026",
+    "python",
   ],
   [
     "Internship certificate",

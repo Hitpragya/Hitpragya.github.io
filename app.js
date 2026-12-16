@@ -1,18 +1,18 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const dialog = $("dialog"),
-  search = $("dialog input"),
+const dialog = $("#search"),
+  search = $("#search input"),
   menu = $("#menu");
 function filter() {
   let n = 0;
-  for (const a of all("dialog a")) {
+  for (const a of all("#search a")) {
     a.hidden = !a.textContent
       .toLowerCase()
       .includes(search.value.toLowerCase().trim());
     if (!a.hidden) n++;
   }
-  $("dialog p").hidden = n > 0;
+  $("#search p").hidden = n > 0;
 }
 $("#cmd").onclick = () => {
   search.value = "";
@@ -24,7 +24,7 @@ search.oninput = filter;
 search.onkeydown = (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
-    $("dialog a:not([hidden])")?.click();
+    $("#search a:not([hidden])")?.click();
   }
 };
 dialog.onclick = (e) => {
@@ -43,7 +43,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (e.key === "Escape" && $("nav").classList.contains("open")) menu.click();
-  if (e.target.matches("input,select") || dialog.open) return;
+  if (e.target.matches("input,select,textarea") || dialog.open) return;
   keys = (keys + e.key).slice(-3);
   if (keys === "cpp") document.body.classList.toggle("debug");
 });
@@ -184,4 +184,135 @@ if ($(".gallery")) {
   const images = all("figure");
   $(".gallery button").onclick = () =>
     images.forEach((f) => (f.hidden = !f.hidden));
+}
+
+const contact = $("#contactForm");
+const [sender, message, prepared] = contact.querySelectorAll("input,textarea");
+const contactLink = contact.querySelector("a");
+const feedback = contact.querySelector("output");
+contact.oninput = () => {
+  feedback.textContent = "";
+  prepared.hidden = contactLink.hidden = true;
+  prepared.value = "";
+};
+contact.onsubmit = async (event) => {
+  event.preventDefault();
+  if (!sender.value.trim() || !message.value.trim()) {
+    feedback.textContent = "Enter your name and message.";
+    return;
+  }
+  const text = `Hi Hitpragya,\n\n${message.value.trim()}\n\n${sender.value.trim()}`;
+  contactLink.hidden = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    feedback.textContent = "Copied. Open my profile and choose Message.";
+  } catch {
+    prepared.value = text;
+    prepared.hidden = false;
+    prepared.select();
+    feedback.textContent =
+      "Copy the selected text, then paste it into LinkedIn.";
+  }
+};
+if ($("#prompt")) {
+  const prompt = $("#prompt"),
+    field = prompt.querySelector("input"),
+    out = $(".terminal output");
+  const paths = new Map([
+    ["projects", "#projects"],
+    ["skills", "#skills"],
+    ["contact", "#contact"],
+    ["resume", "/resume/"],
+    ["play", "/playground/"],
+    ["stats", "#coding"],
+  ]);
+  if (!reduce) {
+    const example = "type help";
+    let n = 0;
+    field.placeholder = "";
+    const animate = setInterval(() => {
+      field.placeholder = example.slice(0, ++n);
+      if (n === example.length) clearInterval(animate);
+    }, 85);
+  }
+  prompt.onsubmit = (e) => {
+    e.preventDefault();
+    const word = field.value.trim().toLowerCase();
+    if (paths.has(word)) {
+      field.value = "";
+      out.textContent = "";
+      location.assign(paths.get(word));
+      return;
+    }
+    out.textContent =
+      word === "clear"
+        ? ""
+        : (word && word !== "help" ? "Try " : "") +
+          [...paths.keys(), "clear"].join(" · ");
+    field.value = "";
+  };
+  all("[data-tech]").forEach(
+    (a) =>
+      (a.onclick = () =>
+        all("[data-ids]")[
+          { React: 2, TypeScript: 0, "ROS 2": 4 }[a.dataset.tech] || 0
+        ].click()),
+  );
+  const modal = $("#proof");
+  modal.querySelector("button").onclick = () => modal.close();
+  all("[data-preview]").forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        e.preventDefault();
+        const img = modal.querySelector("img");
+        img.src = a.href;
+        img.alt = a.querySelector("img").alt;
+        modal.showModal();
+      }),
+  );
+  const sync = $("#sync");
+  async function refresh() {
+    try {
+      const res = await fetch(
+        "https://api.github.com/users/Hitpragya/repos?sort=pushed&per_page=10",
+        { credentials: "omit", referrerPolicy: "no-referrer" },
+      );
+      if (!res.ok) return;
+      const recent = (await res.json())
+        .filter(
+          (r) =>
+            !r.private &&
+            r.pushed_at &&
+            r.owner.login === "Hitpragya" &&
+            /^[\w.-]+$/.test(r.name),
+        )
+        .slice(0, 6);
+      if (!recent.length) return;
+      const items = recent.map((r) => {
+        const a = document.createElement("a");
+        a.href = "https://github.com/Hitpragya/" + r.name;
+        for (const [el, value] of [
+          ["time", r.pushed_at.slice(0, 10)],
+          ["strong", r.name],
+          ["span", (r.language || "Repo") + " ↗"],
+        ]) {
+          const node = document.createElement(el);
+          node.textContent = value;
+          a.append(node);
+        }
+        return a;
+      });
+      $("#coding .repos").replaceChildren(...items);
+      sync.textContent = "Live from GitHub";
+    } catch {}
+  }
+  if ("IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        watcher.disconnect();
+        refresh();
+      }
+    });
+    watcher.observe(sync);
+  }
 }

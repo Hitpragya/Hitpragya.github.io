@@ -19,3 +19,4 @@ In Settings → Pages choose GitHub Actions. A push to main runs the tests, buil
 
 ## Sources
 [LinkedIn](https://www.linkedin.com/in/hitpragyarastogi/) · [LeetCode](https://leetcode.com/u/hitpragya2016/) · [PeerNest](https://github.com/Hitpragya/PeerNest) · [CodeFledge](https://codefledge.vercel.app/) · [JUIT student activities](https://www.juit.ac.in/student-activities) · [JUIT workshop report](https://www.juit.ac.in/attachments/Workshop_Report121125.pdf). Campus membership dates are self-reported. Prototype details are drawn from the team's ROS 2 summer school report. The underlying private code and personal documents are excluded.
+The home page refreshes public push dates when the activity section becomes visible. LeetCode uses the dated profile snapshot. The contact form prepares a message locally for visitors to send on LinkedIn. The terminal accepts help, clear and the listed navigation commands only.

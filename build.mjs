@@ -1,3 +1,4 @@
+import { showcase } from "./showcase.mjs";
 import {
   mkdirSync,
   writeFileSync,
@@ -21,7 +22,16 @@ const pages = [],
   save = (name, text) => writeFileSync("dist/" + name, text);
 rmSync("dist", { force: true, recursive: true });
 mkdirSync("dist");
-for (const path of ["assets", "style.css", "editorial.css", "app.js", "lab.js"])
+for (const path of [
+  "assets",
+  "style.css",
+  "editorial.css",
+  "showcase.css",
+  "showcase.js",
+  "voice-demo.js",
+  "app.js",
+  "lab.js",
+])
   cpSync(path, "dist/" + path, { recursive: true });
 const list = (a, f) => a.map(f).join("");
 const link = (href, text, cls = "") =>
@@ -51,7 +61,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen"><script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -81,8 +91,8 @@ const stack = (tags) =>
 const cards = list(
   work,
   (w, i) =>
-    `<article class="card"><a href="/projects/${w.id}/"><div class="screen"><img loading="lazy" decoding="async" src="/assets/${w.images[0][0]}.webp" alt="${w.images[0][1]}"></div><small>0${i + 1} / ${w.area}</small><h3>${w.title} ↗</h3></a>${stack(w.tag.split(" / "))}<p>${w.summary}</p><ul class="notes">${list(w.highlights, (t) => `<li>${t}</li>`)}</ul>
-<div class="actions">${link("/projects/" + w.id + "/", "Case study →")}${w.url ? link(w.url, "Live demo ↗") : ""}${w.repo ? link(p.links.GitHub + "/" + w.repo, "GitHub ↗") : ""}</div></article>`,
+    `<article class="card" data-case="${w.id}"><a href="/projects/${w.id}/"><div class="screen"><img loading="lazy" decoding="async" src="/assets/${w.images[0][0]}.webp" alt="${w.images[0][1]}"></div><small>0${i + 1} / ${w.area}</small><h3>${w.title} ↗</h3></a>${stack(w.tag.split(" / "))}<p>${w.summary}</p><ul class="notes">${list(w.highlights, (t) => `<li>${t}</li>`)}</ul>
+<div class="actions">${link("/projects/" + w.id + "/", "Case study →")}${link("/projects/" + w.id + "/#architecture", "Explore flow ↓")}${w.url ? link(w.url, "Live demo ↗") : ""}${w.repo ? link(p.links.GitHub + "/" + w.repo, "GitHub ↗") : ""}</div></article>`,
 );
 const badges = list(
   [
@@ -126,7 +136,7 @@ ${section(
 <div><small>Education &nbsp; / &nbsp; ${p.year}</small>${education}</div></div>
 <div class="pair" id="now"><div><small>Currently building</small><h3>${link("/projects/aster/", "Aster ↗")}</h3><p>${p.building}</p></div><div><small>Currently learning</small><h3>Algorithms & machine learning</h3><p>${p.learning}</p><p>GeeksforGeeks · Self-paced DSA course in progress (${p.course}).</p></div></div>`,
 )}
-${section("projects", "02", "Projects", `<div class="row"><h2>Selected <em>work</em><span>.</span></h2><div class="rail-controls"><output aria-label="Visible projects"></output><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="rail" tabindex="0" role="region" aria-label="Selected projects">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
+${section("projects", "02", "Projects", `<div class="row"><h2>Selected <em>work</em><span>.</span></h2><div class="rail-controls"><output aria-label="Visible projects"></output><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="project-index" role="group" aria-label="Jump to a project">${list(work, (w, i) => `<button data-project="${i}" aria-controls="project-rail"><span>0${i + 1}</span> ${w.title}</button>`)}</div><div id="project-rail" class="rail" tabindex="0" role="region" aria-label="Selected projects">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
 ${section("experience", "03", "Engineering journey", `<h2>Experience<span>.</span></h2><div class="timeline">${list(journey, ([date, role, org, story], i) => `<details ${i === 0 ? "open" : ""}><summary><time>${date}</time><strong>${role}<em>${org}</em></strong></summary><p>${story}</p></details>`)}</div><div id="volunteering"><h3>Volunteering</h3>${membership}</div>`)}
 ${section("skills", "04", "Technical skills", `<h2>Skills in use<span>.</span></h2><p>Select a subject to see the tools and related projects.</p>${skillUI}`)}
 ${section(
@@ -161,13 +171,7 @@ work.forEach((w, i) =>
   page(
     "projects/" + w.id + "/",
     w.title,
-    `<section class="case">${link("/projects/", "← All projects")}<h1>${w.title}<span>.</span></h1><p class="lead">${w.summary}</p><small>${w.tag}</small>
-<div class="buttons">${w.url ? link(w.url, "Live demo ↗", "gold") : ""}${w.repo ? link(p.links.GitHub + "/" + w.repo, "GitHub ↗") : w.source}</div>
-<div class="gallery" aria-live="polite">${list(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><img src="/assets/${id}.webp" alt="${t}"><figcaption>${t}</figcaption></figure>`)}<button class="outline">Next image →</button></div>
-<div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
-<h3>How it works</h3><p>Select a stage to inspect the architecture.</p><div class="diagram" role="group" aria-label="Architecture stages">${list(w.architecture, ([n, t], j) => `<details name="architecture" ${j === 0 ? "open" : ""}><summary><svg viewBox="0 0 72 48" aria-hidden="true">${icons[j]}</svg>0${j + 1} / ${n}</summary><p>${t}</p></details>`)}</div>
-<div class="pair"><div><h3>Engineering decision</h3><p>${w.decision}</p></div><div><h3>What I learned</h3><p>${w.lesson}</p></div></div>
-${w.team ? `<p>Team · ${w.team}</p>` : ""}${link("/projects/" + work[(i + 1) % work.length].id + "/", "Next project · " + work[(i + 1) % work.length].title + " →", "gold")}</section>`,
+    showcase(w, i, work[(i + 1) % work.length], p.links.GitHub, icons),
     w.summary,
   ),
 );

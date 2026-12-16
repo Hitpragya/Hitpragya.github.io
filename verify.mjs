@@ -25,8 +25,20 @@ for (const [path, html] of pages) {
       assert(target?.includes('id="' + url.hash.slice(1) + '"'), message);
   }
 }
+assert.deepEqual(
+  work.map((project) => project.id),
+  ["codefledge", "aster", "peernest", "robot"],
+);
 for (const project of work) {
-  assert.equal(project.images.length, 2, project.id);
+  assert(project.images.length >= 2, project.id);
+  const html = pages.get("/projects/" + project.id + "/");
+  assert(html.includes('id="architecture"'));
+  for (const [image] of project.images)
+    assert(html.includes("/assets/" + image + ".webp"));
+  assert.equal(
+    (html.match(/data-route=/g) || []).length,
+    (html.match(/data-step=/g) || []).length,
+  );
   assert.equal(project.architecture.length, 3, project.id);
   assert(pages.has("/projects/" + project.id + "/"));
 }

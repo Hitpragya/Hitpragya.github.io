@@ -1,0 +1,174 @@
+// Node positions run clockwise from the upper left. Each step connects two nodes.
+export const engineering = {
+  codefledge: {
+    feature: "Score a project",
+    title: "From 2,230 entries to a first release",
+    role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope.",
+    tools: "React, TypeScript, Supabase Auth and PostgreSQL",
+    algorithm:
+      "The ranker matches required skills against a prepared profile, adds language, goal and year bonuses, then sorts by score. On a tie, the project with fewer missing skills comes first.",
+    compromise:
+      "Clear rules make each result explainable, but the weights cannot tell how confident a student feels using a skill.",
+    future:
+      "I’d ask students which milestones they finished and compare their planned hours with the time they actually spent.",
+    nodes: ["Student profile", "Ranker", "Studio", "Supabase"],
+    flow: [
+      [
+        0,
+        1,
+        "Find a match",
+        "Compare the student’s profile with the catalogue. Group related practice briefs so they don’t crowd out different ideas.",
+      ],
+      [
+        1,
+        2,
+        "Choose an idea",
+        "The student picks a recommendation and sets weekly hours, team size and equipment in Studio.",
+      ],
+      [
+        2,
+        3,
+        "Keep progress",
+        "Signed-in students can save progress to PostgreSQL through Supabase. Guests can browse without an account.",
+      ],
+    ],
+  },
+  aster: {
+    feature: "Try a voice command",
+    title: "From two claps to a command",
+    role: "I built the Windows interface and connected the microphone, clap detector, local transcription and command handling. I tuned the end-of-speech logic for the way I pause between words.",
+    tools: "C#, WPF, local Whisper CLI and Windows audio input",
+    algorithm:
+      "A running estimate of background noise helps distinguish a sharp peak from steady sound. The detector checks the timing of two peaks. After wake-up, quiet frames mark a possible end of speech.",
+    compromise:
+      "Transcribing during a pause can shorten the wait, but starting too early wastes work. Aster discards a draft when speech resumes.",
+    future:
+      "I’m still working on noisy rooms and mixed Hindi and English. I’d test the same phrases across microphone positions and compare missed words and false wake-ups.",
+    nodes: ["Microphone", "Wake & pause", "Whisper", "C# actions"],
+    flow: [
+      [
+        0,
+        1,
+        "Listen for two claps",
+        "The input level and timing of sharp peaks determine when Aster starts capturing a command.",
+      ],
+      [
+        1,
+        2,
+        "Wait for a pause",
+        "Quiet frames trigger a transcription draft. If I keep speaking, Aster can discard it and keep listening.",
+      ],
+      [
+        2,
+        3,
+        "Route the phrase",
+        "The local recogniser returns text. C# normalises familiar phrases and dispatches supported actions to Windows.",
+      ],
+    ],
+  },
+  peernest: {
+    feature: "Compare matches",
+    title: "A request through four components",
+    role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory.",
+    tools:
+      "React, TanStack Start, Express, Node.js, C++17, Neon PostgreSQL, Vercel and Render",
+    algorithm:
+      "An inverted index maps a normalised skill to student IDs. A vector stores profiles and a hash map locates each record by ID. The recommendation score favours shared skills, then shared interests.",
+    compromise:
+      "Rebuilding the indexes for each snapshot keeps the worker consistent with the database. It also repeats work as the directory grows.",
+    future:
+      "I’d benchmark incremental index updates against the current rebuild and check that profile edits never leave stale recommendations.",
+    nodes: ["React", "Express", "PostgreSQL", "C++ worker"],
+    flow: [
+      [
+        0,
+        1,
+        "Ask for teammates",
+        "React sends the search through its typed API client. Express validates the request.",
+      ],
+      [
+        1,
+        2,
+        "Read the directory",
+        "The API queries Neon PostgreSQL for the current records.",
+      ],
+      [
+        2,
+        1,
+        "Return the records",
+        "Express receives a snapshot. The database remains the persistent store.",
+      ],
+      [
+        1,
+        3,
+        "Build the index",
+        "The Node bridge writes a JSON line to the long-running C++17 process. It rebuilds the skill index from the snapshot.",
+      ],
+      [
+        3,
+        1,
+        "Return ranked candidates",
+        "The worker looks up candidate IDs, ranks the matches and returns the result to Express.",
+      ],
+      [
+        1,
+        0,
+        "Display matches",
+        "The API response reaches the React directory, where students can review profiles.",
+      ],
+    ],
+  },
+  robot: {
+    feature: "Trace the hardware",
+    title: "A scan, a route and a motor command",
+    role: "I programmed firmware for the motor and buzzer Arduino boards, helped integrate the hardware and tested the assembled prototype with the team.",
+    tools:
+      "RPLIDAR A1M8, Raspberry Pi 5, Linux, ROS 2, Arduino Uno, C++, motor driver and drive motors",
+    algorithm:
+      "The prototype followed a programmed sequence. We tested the movement stages separately before combining them with the scan stream. The sequence did not compute a route from a map.",
+    compromise:
+      "A fixed sequence made repeated tests comparable. It could not adapt the route to a changed environment.",
+    future:
+      "I’d compare changes in the scan with wheel odometry during turns, then test mapping and obstacle avoidance on a controlled course.",
+    nodes: [
+      "RPLIDAR",
+      "Raspberry Pi 5",
+      "ROS 2",
+      "Arduino",
+      "Motors",
+      "Motor driver",
+    ],
+    flow: [
+      [
+        0,
+        1,
+        "Collect scans",
+        "The RPLIDAR provides two-dimensional range measurements to the Raspberry Pi.",
+      ],
+      [
+        1,
+        2,
+        "Run ROS 2 on the Pi",
+        "ROS 2 runs on the Pi. Topics carry the scan data for visualisation. The movement sequence is programmed separately.",
+      ],
+      [
+        2,
+        3,
+        "Coordinate movement",
+        "The high-level movement sequence supplies commands to the Arduino control layer. This is a logical handoff, separate from the scan stream.",
+      ],
+      [
+        3,
+        5,
+        "Drive interface",
+        "The motor-control Arduino handles low-level timing and interfaces with the motor driver.",
+      ],
+      [
+        5,
+        4,
+        "Move the chassis",
+        "The driver powers the wheel motors. The team tested motion independently before combining the subsystems.",
+      ],
+    ],
+  },
+};

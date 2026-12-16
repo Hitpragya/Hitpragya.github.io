@@ -1,0 +1,123 @@
+import { engineering } from "./engineering.mjs";
+
+const render = (items, fn) => items.map(fn).join("");
+const coordinates = [
+  [22, 16],
+  [78, 16],
+  [78, 50],
+  [22, 50],
+  [78, 84],
+  [22, 84],
+];
+
+function architecture(data) {
+  const height = data.nodes.length === 6 ? 100 : 66;
+  const routes = data.flow.map(([from, to], index) => {
+    const [x, y] = coordinates[from],
+      [u, v] = coordinates[to];
+    // End each arrow outside the destination label.
+    const end =
+      1 -
+      Math.max(
+        x === u ? 0 : 19 / Math.abs(x - u),
+        y === v ? 0 : 11 / Math.abs(y - v),
+      );
+    return `<path data-route="${index}" d="M${x} ${y} L${x + (u - x) * end} ${y + (v - y) * end}" marker-end="url(#tip)"/>`;
+  });
+  return `<div class="flow-map" style="--rows:${data.nodes.length / 2}" aria-hidden="true">
+    <svg viewBox="0 0 100 ${height}" preserveAspectRatio="none"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>${routes.join("")}</svg>
+    ${render(data.nodes, (name, i) => `<b style="left:${coordinates[i][0]}%;top:${(coordinates[i][1] * 100) / height}%">${name}</b>`)}
+  </div>`;
+}
+
+const controls = (label, options) =>
+  `<label>${label}<select>${render(options, ([value, name]) => `<option value="${value}">${name}</option>`)}</select></label>`;
+function planningExample() {
+  const hours = [
+    [4, "4 hours"],
+    [6, "6 hours"],
+    [10, "10 hours"],
+    [15, "15 hours"],
+  ];
+  return `<div class="calculator planner"><div><small>Project Studio · Time estimate</small>
+  <h3>Can it fit into one week?</h3>
+  <p>Try a hypothetical project with a five-day first version. Studio starts at two hours per project day and adjusts for experience and team size.</p>
+  <p>This example only checks the time budget. Studio also considers equipment and breaks the plan into five stages with owners and checks.</p>
+  <a class="plain" href="https://codefledge.vercel.app/studio">Open Project Studio ↗</a></div>
+  <div class="inputs">${controls("Hours this week", hours)}${controls(
+    "Team size",
+    [1, 2, 3, 4, 5].map((n) => [n, n]),
+  )}${controls("Experience", [
+    [1.5, "Starting out"],
+    [1, "Comfortable"],
+    [0.8, "Advanced"],
+  ])}<output></output></div></div>`;
+}
+function example(id) {
+  if (id === "aster")
+    return `<div class="voice">
+    <canvas width="500" height="320" aria-hidden="true"></canvas>
+    <div><small>Browser simulation</small><h3>Try a spoken phrase</h3>
+    <p>Choose a sample to follow its path. The optional mic drives the ring locally for 15 seconds. No audio is saved, uploaded or transcribed. No desktop commands run.</p>
+    ${controls("Sample command", [
+      ["Open calculator", "Open the calculator"],
+      ["Start a five-minute timer", "Set the timer for five minutes"],
+      ["Open Spotify", "Spotify kholo"],
+    ])}
+    <div class="buttons"><button class="gold" id="sample">Run sample</button><button class="outline" id="mic">Use mic for ring</button></div>
+    <output id="voice-state">Choose Run sample to begin.</output><output id="mic-state"></output></div></div>`;
+  if (id === "robot")
+    return `<aside class="field-note"><small>Test observation</small><h3>What changed on a turn?</h3><p>Even in the same room, a turn changed the scanner’s viewpoint. Testing the drives separately gave us a way to reproduce that change before interpreting a full run.</p></aside>`;
+  const count = [
+    [0, "None"],
+    [1, "One"],
+    [2, "Two"],
+    [3, "Three"],
+  ];
+  const code = id === "codefledge";
+  return `<div class="calculator scorer">
+    <div><small>Worked example</small><h3>${code ? "What moves a project up?" : "Who ranks first?"}</h3>
+    <p>${code ? "Try a second-year student with one goal and a medium project. Year fit adds six points. Each counted skill adds four, a language match adds six and the single matching goal adds eight." : "Compare one candidate with a peer who shares two skills and one interest (21 points). A shared skill adds ten and an interest adds one."}</p>
+    <p>${code ? "Up to two languages can count as required skills. The separate language bonus applies once." : "A tie is resolved alphabetically by name, then by student ID."}</p></div>
+    <div class="inputs">${
+      code
+        ? controls("Counted skills", count) +
+          controls("Language match", [
+            [6, "Yes"],
+            [0, "No"],
+          ]) +
+          controls("Goal match", [
+            [8, "Yes"],
+            [0, "No"],
+          ])
+        : controls("Shared skills", count) + controls("Shared interests", count)
+    }
+    <output></output></div></div>`;
+}
+export function showcase(w, index, next, github, icons) {
+  const data = engineering[w.id];
+  return `<section class="case" data-case="${w.id}"><div class="row"><a href="/projects/">← All projects</a><small>0${index + 1} / ${w.area}</small></div>
+  <h1>${w.title}<span>.</span></h1><p class="lead">${w.summary}</p><small>${w.tag}</small>
+  <div class="buttons"><a class="gold" href="#architecture">${data.feature} ↓</a>${w.url ? `<a href="${w.url}">Live demo ↗</a>` : ""}${w.repo ? `<a href="${github}/${w.repo}">GitHub ↗</a>` : w.source}
+  ${w.id === "codefledge" ? `<a href="${github}/BuildWise-AI">Original BuildWise repository ↗</a>` : ""}</div>
+  <div class="gallery" role="region" aria-label="Project gallery" tabindex="0">
+  ${render(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><a href="/assets/${id}.webp" aria-label="Enlarge — ${t}"><img src="/assets/${id}.webp" alt="${t}"></a><figcaption>${t}</figcaption></figure>`)}
+  <div class="gallery-tools"><button class="outline" data-next>Next image →</button><button class="outline" data-prev aria-label="Previous image">←</button><output></output><button data-zoom>Enlarge ↗</button></div></div>
+  <dialog id="zoom" aria-label="Full project image"><button class="outline">Close ×</button><img alt=""></dialog>
+  <div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
+  <div class="role"><div><small>My contribution</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
+  <div id="architecture"><small>Interactive architecture</small><h2>${data.title}</h2>
+  ${w.id === "codefledge" ? '<div class="catalogue"><div><b>143</b>Original projects</div><div><b>7</b>Test bench projects</div><div><b>2,080</b>Practice briefs</div></div>' : ""}
+  ${w.id === "aster" ? example(w.id) : ""}
+  <div class="pipeline">${architecture(data)}
+  <div class="flow-controls"><div class="row"><small>Trace the flow</small><button id="run-flow">Play steps ▷</button></div>
+  ${render(data.flow, ([a, b, label, detail], i) => `<button data-step="${i}" data-from="${a}" data-to="${b}" aria-pressed="${!i}"><span>0${i + 1}</span> ${label}</button><div class="step-copy" ${i ? "hidden" : ""}><small>${data.nodes[a]} → ${data.nodes[b]}</small>${detail}</div>`)}
+  </div></div>
+  ${w.id !== "aster" ? example(w.id) : ""}
+  ${w.id === "codefledge" ? planningExample() : ""}
+  <h3>Implementation notes</h3><div class="diagram" role="group" aria-label="Architecture stages">${render(w.architecture, ([n, t], j) => `<details name="architecture" ${j === 0 ? "open" : ""}><summary><svg viewBox="0 0 72 48" aria-hidden="true">${icons[j]}</svg>0${j + 1} / ${n}</summary><p>${t}</p></details>`)}</div></div>
+  <div class="pair"><div><h3>Engineering decision</h3><p>${w.decision}</p><p>${data.compromise}</p></div><div><h3>What I learned</h3><p>${w.lesson}</p></div></div>
+  <div class="next-work"><small>What I’d improve next</small><p class="lead">${data.future}</p></div>
+  <a href="/projects/${next.id}/" class="gold">Next project · ${next.title} →</a></section>
+  <script type="module" src="/showcase.js"></script>`;
+}

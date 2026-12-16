@@ -223,6 +223,19 @@ if ($(".art")) {
   const rail = $(".rail");
   const cards = all(".rail .card");
   const indicator = $(".rail-controls output");
+  const projectButtons = all("[data-project]");
+  projectButtons.forEach((button, i) => {
+    button.onclick = () => {
+      const card = cards[i];
+      rail.scrollTo({
+        left: card.offsetLeft - cards[0].offsetLeft,
+        behavior: reduce ? "instant" : "smooth",
+      });
+      card.querySelector("a").focus({ preventScroll: true });
+      if (card.getBoundingClientRect().top > innerHeight * 0.7)
+        rail.scrollIntoView({ block: "start" });
+    };
+  });
   function updateRange() {
     const left = rail.getBoundingClientRect().left;
     const visible = cards.flatMap((card, index) => {
@@ -231,6 +244,10 @@ if ($(".art")) {
       return center >= 0 && center <= rail.clientWidth ? [index + 1] : [];
     });
     if (!visible.length) return;
+    projectButtons.forEach((button, i) => {
+      const state = String(visible.includes(i + 1));
+      if (button.dataset.visible !== state) button.dataset.visible = state;
+    });
     const text = visible.join("–") + " / " + cards.length;
     if (indicator.textContent !== text) indicator.textContent = text;
   }
@@ -297,12 +314,6 @@ if ($(".art")) {
   addEventListener("scroll", indicate, { passive: true });
   indicate();
 }
-if ($(".gallery")) {
-  const images = all("figure");
-  $(".gallery button").onclick = () =>
-    images.forEach((f) => (f.hidden = !f.hidden));
-}
-
 const contact = $("#contactForm");
 const [sender, message, prepared] = contact.querySelectorAll("input,textarea");
 const contactLink = contact.querySelector("a");

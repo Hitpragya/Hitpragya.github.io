@@ -23,6 +23,82 @@ export const profile = {
 };
 export const work = [
   {
+    id: "codefledge",
+    highlights: [
+      "Explore 2,230 projects and practice briefs",
+      "Plan a first release around your schedule",
+    ],
+    title: "CodeFledge",
+    area: "Education software · formerly BuildWise",
+    tag: "React / TypeScript / Supabase",
+    images: [
+      ["studio", "Studio project planner"],
+      ["explore", "Explore filters and project catalogue"],
+    ],
+    summary:
+      "I started BuildWise to help students pick a project. Its successor, CodeFledge, turns a skill list and a time budget into a first release plan.",
+    problem:
+      "I kept coming back to a simple question after learning a new skill. What could I build with it this weekend? A list of project titles left the hardest part unanswered.",
+    solution:
+      "Four answers about year, languages, skills and goals lead to ranked ideas. Each project has a starting scope, milestones and learning resources. Studio adds weekly time, team size and equipment constraints.",
+    architecture: [
+      [
+        "Catalogue",
+        "143 original projects, seven test bench projects and 2,080 practice briefs give 2,230 entries.",
+      ],
+      [
+        "TypeScript",
+        "The ranker scores skill overlap, language fit, goals and year. Similar practice briefs are grouped to keep results varied.",
+      ],
+      [
+        "Supabase",
+        "Authentication and PostgreSQL store progress for signed-in users. Guests can explore matches first.",
+      ],
+    ],
+    decision:
+      "I kept the ranking rules visible. Students can see which skill they’re missing and decide whether they want a stretch project. AI mentoring is a separate learning tool.",
+    lesson:
+      "Expanding the original BuildWise catalogue made near-duplicates more noticeable. Grouping variants by scenario helps students compare ideas before choosing a particular build.",
+    url: "https://codefledge.vercel.app/",
+    source: "Private repository",
+  },
+  {
+    id: "aster",
+    highlights: ["Wake with a double clap", "Run voice commands on Windows"],
+    title: "Aster",
+    area: "Desktop software",
+    tag: "C# / WPF / Local AI",
+    images: [
+      ["aster", "Voice-reactive particle view"],
+      ["session", "Conversation panel in listening mode"],
+    ],
+    summary:
+      "A Windows voice assistant that wakes to a double clap and listens for Hindi and English commands.",
+    problem:
+      "If I have to reach for the mouse to start listening and again to send a command, a voice assistant interrupts my work.",
+    solution:
+      "Aster listens for a wake signal, greets me, detects the end of a phrase and responds. I can keep a floating view open while working, set a focus timer or ask a follow-up.",
+    architecture: [
+      [
+        "Microphone",
+        "Clap timing and input levels control when a listening session starts.",
+      ],
+      [
+        "Recognition",
+        "The local speech engine decodes the captured utterance after a pause.",
+      ],
+      [
+        "Desktop",
+        "C# routes supported commands to local tools. The WPF window shows the conversation and responds to voice levels.",
+      ],
+    ],
+    decision:
+      "Separate pause lengths make it possible to trade a quicker reply for more thinking time. A new phrase cancels a pending submission.",
+    lesson:
+      "The first animation drew thousands of lines on the UI thread. Replacing the mesh with a reusable particle texture made it easier to keep the interface responsive while listening. Recognition in noisy rooms is still a work in progress.",
+    source: "Local Windows application",
+  },
+  {
     id: "peernest",
     highlights: [
       "Filter by skill and availability",
@@ -64,46 +140,6 @@ export const work = [
     repo: "PeerNest",
   },
   {
-    id: "codefledge",
-    highlights: [
-      "Explore 2,230 projects and practice briefs",
-      "Plan a first release around your schedule",
-    ],
-    title: "CodeFledge",
-    area: "Education software · formerly BuildWise",
-    tag: "React / TypeScript / Supabase",
-    images: [
-      ["studio", "Studio project planner"],
-      ["explore", "Explore filters and project catalogue"],
-    ],
-    summary:
-      "I started BuildWise to help students pick a project. Its successor, CodeFledge, turns a skill list and a time budget into a first release plan.",
-    problem:
-      "I kept coming back to a simple question after learning a new skill. What could I build with it this weekend? A list of project titles left the hardest part unanswered.",
-    solution:
-      "Four answers about year, languages, skills and goals lead to ranked ideas. Each project has a starting scope, milestones and learning resources. Studio adds weekly time, team size and equipment constraints.",
-    architecture: [
-      [
-        "Catalogue",
-        "143 original projects, seven test bench projects and 2,080 practice briefs give 2,230 entries.",
-      ],
-      [
-        "TypeScript",
-        "The ranker scores skill overlap, language fit, goals and year. Similar practice briefs are grouped to keep results varied.",
-      ],
-      [
-        "Supabase",
-        "Authentication and PostgreSQL store progress for signed-in users. Guests can explore matches first.",
-      ],
-    ],
-    decision:
-      "I kept the ranking rules visible. Students can see which skill they’re missing and decide whether they want a stretch project. AI mentoring is a separate learning tool.",
-    lesson:
-      "Expanding the original BuildWise catalogue made near-duplicates more noticeable. Grouping variants by scenario helps students compare ideas before choosing a particular build.",
-    url: "https://codefledge.vercel.app/",
-    source: "Private repository",
-  },
-  {
     id: "robot",
     highlights: [
       "Read distance scans from an RPLIDAR",
@@ -142,42 +178,6 @@ export const work = [
       "A moving platform changes what the scanner sees. Accounting for the robot’s own movement was a key limitation. Mapping and more robust obstacle avoidance remained future work.",
     team: "Hitpragya Rastogi, Anshu Kumar, Uday Singh Manhas and Prachi",
     source: "Physical prototype · JUIT, May–June 2026",
-  },
-  {
-    id: "aster",
-    highlights: ["Wake with a double clap", "Run voice commands on Windows"],
-    title: "Aster",
-    area: "Desktop software",
-    tag: "C# / WPF / Local AI",
-    images: [
-      ["aster", "Voice-reactive particle view"],
-      ["session", "Conversation panel in listening mode"],
-    ],
-    summary:
-      "A Windows voice assistant that wakes to a double clap and listens for Hindi and English commands.",
-    problem:
-      "If I have to reach for the mouse to start listening and again to send a command, a voice assistant interrupts my work.",
-    solution:
-      "Aster listens for a wake signal, greets me, detects the end of a phrase and responds. I can keep a floating view open while working, set a focus timer or ask a follow-up.",
-    architecture: [
-      [
-        "Microphone",
-        "Clap timing and input levels control when a listening session starts.",
-      ],
-      [
-        "Recognition",
-        "The local speech engine decodes the captured utterance after a pause.",
-      ],
-      [
-        "Desktop",
-        "C# routes supported commands to local tools. The WPF window shows the conversation and responds to voice levels.",
-      ],
-    ],
-    decision:
-      "Separate pause lengths make it possible to trade a quicker reply for more thinking time. A new phrase cancels a pending submission.",
-    lesson:
-      "The first animation drew thousands of lines on the UI thread. Replacing the mesh with a reusable particle texture made it easier to keep the interface responsive while listening. Recognition in noisy rooms is still a work in progress.",
-    source: "Local Windows application",
   },
 ];
 export const journey = [

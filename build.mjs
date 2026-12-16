@@ -1,3 +1,4 @@
+import { story } from "./journey.mjs";
 import {dashboard} from "./dashboard.mjs";
 import activity from "./languages.json" with {type:"json"};
 import { labPage } from "./lab/page.js";
@@ -33,6 +34,8 @@ for (const path of [
   "showcase.css",
   "showcase.js",
   "voice-demo.js",
+  "journey.js",
+  "journey.css",
   "dashboard.css",
   "dashboard.js",
   "app.js",
@@ -68,7 +71,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -77,7 +80,7 @@ ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context
 <footer id="contact"><div class="wrap"><small>Contact / Solan, India</small><h2>Let’s <em>talk</em><span>.</span></h2><div class="contactgrid"><div><p class="lead">I’m open to software engineering internships and student collaborations.</p>${link(p.links.LinkedIn, "Connect on LinkedIn ↗", "plain")}</div>
 <form id="contactForm"><label>Your name<input id="sender" maxlength="80" required autocomplete="name"></label><label>Message<textarea id="message" rows="4" maxlength="1500" required placeholder="Tell me about your idea or role."></textarea></label><button class="gold">Copy message ↓</button><small>Paste and send on LinkedIn. Nothing is sent automatically.</small>
 <output aria-live="polite"></output><textarea hidden readonly aria-label="Prepared message"></textarea><a class="plain" target="_blank" rel="noopener" href="${p.links.LinkedIn}" hidden>Open LinkedIn ↗</a></form></div><div class="row">${links}${link("#main", "Back to top ↑")}</div></div></footer>
-<dialog id="search" aria-label="Portfolio navigation"><form method="dialog"><input aria-label="Find a page" placeholder="Search pages or projects" autocomplete="off"><button>Esc</button></form><div>${list(Object.entries({ ...nav, "Computer Science Lab": "/playground/", Education: "/#education", "Currently building and learning": "/#now", Volunteering: "/#volunteering", BuildWise: "/projects/codefledge/", Home: "/", "Recruiter view & résumé": "/resume/", CV: "/cv/", "All projects": "/projects/", "Certificates & achievements": "/#records", "GitHub activity": "/#coding", ...Object.fromEntries(work.map((w) => [w.title, "/projects/" + w.id + "/"])) }), ([n, u]) => link(u, n))}</div><p hidden>No matching pages.</p></dialog></body></html>`,
+<dialog id="search" aria-label="Portfolio navigation"><form method="dialog"><input aria-label="Find a page" placeholder="Search pages or projects" autocomplete="off"><button>Esc</button></form><div>${list(Object.entries({ ...nav, "Computer Science Lab": "/playground/", Education: "/#education", "Engineering journey": "/#experience", "Currently building and learning": "/#now", Volunteering: "/#volunteering", BuildWise: "/projects/codefledge/", Home: "/", "Recruiter view & résumé": "/resume/", CV: "/cv/", "All projects": "/projects/", "Certificates & achievements": "/#records", "GitHub activity": "/#coding", ...Object.fromEntries(work.map((w) => [w.title, "/projects/" + w.id + "/"])) }), ([n, u]) => link(u, n))}</div><p hidden>No matching pages.</p></dialog></body></html>`,
   );
 }
 const section = (id, n, label, body) =>
@@ -144,7 +147,7 @@ ${section(
 <div class="pair" id="now"><div><small>Currently building</small><h3>${link("/projects/aster/", "Aster ↗")}</h3><p>${p.building}</p></div><div><small>Currently learning</small><h3>Algorithms & machine learning</h3><p>${p.learning}</p><p>GeeksforGeeks · Self-paced DSA course in progress (${p.course} · ${p.courseDate}).</p></div></div>`,
 )}
 ${section("projects", "02", "Projects", `<div class="row"><h2>Selected <em>work</em><span>.</span></h2><div class="rail-controls"><output aria-label="Visible projects"></output><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="project-index" role="group" aria-label="Jump to a project">${list(work, (w, i) => `<button data-project="${i}" aria-controls="project-rail"><span>0${i + 1}</span> ${w.title}</button>`)}</div><div id="project-rail" class="rail" tabindex="0" role="region" aria-label="Selected projects">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
-${section("experience", "03", "Engineering journey", `<h2>Experience<span>.</span></h2><div class="timeline">${list(journey, ([date, role, org, story], i) => `<details ${i === 0 ? "open" : ""}><summary><time>${date}</time><strong>${role}<em>${org}</em></strong></summary><p>${story}</p></details>`)}</div><div id="volunteering"><h3>Volunteering</h3>${membership}</div>`)}
+${section("experience", "03", "Experience & milestones", story() + `<div id="volunteering"><h3>Volunteering</h3>${membership}</div>`)}
 ${section("skills", "04", "Technical skills", `<h2>Skills in use<span>.</span></h2><p>Select a subject to see the tools and related projects.</p>${skillUI}`)}
 ${section(
   "coding",

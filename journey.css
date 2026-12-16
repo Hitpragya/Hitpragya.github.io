@@ -1,0 +1,221 @@
+.chapters {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 7%;
+  align-items: start;
+  margin-top: clamp(38px, 5vw, 80px);
+}
+.chapters aside {
+  position: sticky;
+  top: 110px;
+}
+.chapters aside p {
+  font:
+    400 clamp(22px, 2vw, 31px)/1.32 Display,
+    serif;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  margin: 0 0 32px;
+}
+.topics:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+}
+.topics small {
+  width: 100%;
+  margin-bottom: 5px;
+}
+.topics button {
+  padding: 7px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--soft);
+  font-size: 15px;
+}
+.topics button:hover,
+.topics button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.topics .expand {
+  flex-basis: 100%;
+  text-align: left;
+  border-top: var(--hairline);
+  padding-top: 16px;
+  margin-top: 14px;
+  color: var(--paper);
+}
+.topics output {
+  font:
+    12px Mono,
+    monospace;
+  color: var(--soft);
+}
+.chapters .timeline {
+  margin: 0;
+}
+.chapter:not([hidden]) ~ .chapter {
+  margin-top: 54px;
+}
+.chapter h3 {
+  font:
+    400 clamp(30px, 3.25vw, 52px)/1.08 Display,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+  padding-bottom: 18px;
+  border-bottom: var(--hairline);
+}
+.chapter h3 small {
+  margin-bottom: 12px;
+}
+.chapter details {
+  scroll-margin-top: 25px;
+}
+.chapter summary {
+  grid-template-columns: 24% 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+}
+.chapter summary strong {
+  font-size: clamp(20px, 1.7vw, 27px);
+  line-height: 1.24;
+}
+.chapter summary em {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.chapter summary time {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  display: block;
+  padding: 0;
+}
+.chapter summary small {
+  font:
+    500 13px/1.5 Body,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--soft);
+  margin-top: 4px;
+}
+.chapter .recollection {
+  margin: 0 0 30px;
+  padding-left: calc(24% + 14px);
+}
+.chapter .recollection p {
+  margin: 0;
+  line-height: 1.75;
+  font-size: 16px;
+  animation: none;
+}
+.chapter figure {
+  margin: 20px 0 0;
+}
+.chapter figure img {
+  display: block;
+  width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  background: var(--panel);
+}
+.chapter figcaption {
+  margin-top: 10px;
+  color: var(--soft);
+  letter-spacing: 0.035em;
+  font-size: 11px;
+}
+.recollection > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.recollection a {
+  font-size: 14px;
+  color: var(--gold);
+  padding: 12px 0 3px;
+  border-bottom: 1px solid #63533e;
+}
+.recollection a:hover {
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter [open] .recollection {
+    animation: read-in 0.32s ease-out;
+  }
+}
+@keyframes read-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 1050px), (max-height: 660px) {
+  .chapters {
+    display: block;
+  }
+  .chapters aside {
+    position: static;
+    margin-bottom: 36px;
+  }
+  .chapters aside p {
+    max-width: 620px;
+    margin-bottom: 18px;
+  }
+  .topics .expand {
+    flex-basis: auto;
+    border-top: 0;
+    margin: 0;
+    padding: 7px 0;
+  }
+  .topics output {
+    margin-left: auto;
+  }
+}
+@media (max-width: 720px) {
+  .chapter summary {
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+  }
+  .chapter summary > span {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .chapter .recollection {
+    padding: 0;
+  }
+  .chapter summary small {
+    margin: 0;
+  }
+  .chapter .recollection p {
+    font-size: 15px;
+  }
+  .chapter summary strong {
+    line-height: 1.35;
+  }
+  .chapter:not([hidden]) ~ .chapter {
+    margin-top: 38px;
+  }
+  .topics output {
+    margin-left: 0;
+  }
+  .chapter details {
+    padding-left: 17px;
+  }
+}
+@media print {
+  .topics {
+    display: none;
+  }
+  .chapters {
+    display: block;
+  }
+  .chapters aside {
+    position: static;
+  }
+}

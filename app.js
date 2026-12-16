@@ -394,7 +394,7 @@ if ($("#prompt")) {
         e.preventDefault();
         const img = modal.querySelector("img");
         img.src = a.href;
-        img.alt = a.querySelector("img").alt;
+        img.alt = a.querySelector("img")?.alt || a.textContent.trim();
         modal.showModal();
       }),
   );

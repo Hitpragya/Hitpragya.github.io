@@ -1,3 +1,5 @@
+import {dashboard} from "./dashboard.mjs";
+import activity from "./languages.json" with {type:"json"};
 import { labPage } from "./lab/page.js";
 import { showcase } from "./showcase.mjs";
 import {
@@ -15,7 +17,8 @@ import {
   skills,
   records,
 } from "./content.mjs";
-const gh = JSON.parse(readFileSync("github.json")).sort((a, b) =>
+const summaries = new Map(JSON.parse(readFileSync("github.json")).map(r=>[r.name,r.summary]));
+const gh = activity.repos.map(r=>({...r,summary:summaries.get(r.name)||""})).sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 const root = "https://hitpragya.github.io/";
@@ -30,6 +33,8 @@ for (const path of [
   "showcase.css",
   "showcase.js",
   "voice-demo.js",
+  "dashboard.css",
+  "dashboard.js",
   "app.js",
   "lab.js",
   "lab",
@@ -63,7 +68,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen"><script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -136,7 +141,7 @@ ${section(
 <div id="education" class="split education">
 <figure><img loading="lazy" src="/assets/juit-campus.webp" width="1400" height="622" alt="JUIT buildings and red rooftops on the wooded hillside at Waknaghat"><figcaption>Waknaghat · Himachal Pradesh</figcaption></figure>
 <div><small>Education &nbsp; / &nbsp; ${p.year}</small>${education}</div></div>
-<div class="pair" id="now"><div><small>Currently building</small><h3>${link("/projects/aster/", "Aster ↗")}</h3><p>${p.building}</p></div><div><small>Currently learning</small><h3>Algorithms & machine learning</h3><p>${p.learning}</p><p>GeeksforGeeks · Self-paced DSA course in progress (${p.course}).</p></div></div>`,
+<div class="pair" id="now"><div><small>Currently building</small><h3>${link("/projects/aster/", "Aster ↗")}</h3><p>${p.building}</p></div><div><small>Currently learning</small><h3>Algorithms & machine learning</h3><p>${p.learning}</p><p>GeeksforGeeks · Self-paced DSA course in progress (${p.course} · ${p.courseDate}).</p></div></div>`,
 )}
 ${section("projects", "02", "Projects", `<div class="row"><h2>Selected <em>work</em><span>.</span></h2><div class="rail-controls"><output aria-label="Visible projects"></output><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="project-index" role="group" aria-label="Jump to a project">${list(work, (w, i) => `<button data-project="${i}" aria-controls="project-rail"><span>0${i + 1}</span> ${w.title}</button>`)}</div><div id="project-rail" class="rail" tabindex="0" role="region" aria-label="Selected projects">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
 ${section("experience", "03", "Engineering journey", `<h2>Experience<span>.</span></h2><div class="timeline">${list(journey, ([date, role, org, story], i) => `<details ${i === 0 ? "open" : ""}><summary><time>${date}</time><strong>${role}<em>${org}</em></strong></summary><p>${story}</p></details>`)}</div><div id="volunteering"><h3>Volunteering</h3>${membership}</div>`)}
@@ -145,15 +150,7 @@ ${section(
   "coding",
   "05",
   "Competitive programming & DSA",
-  `<h2>Problem solving<span>.</span></h2><small>Snapshot · ${p.snapshot}</small><div class="numbers">${list(
-    [
-      [p.solved, "LeetCode problems"],
-      [p.rating, "Contest rating"],
-      [p.contests, "Contests"],
-      [gh.length, "Public project repositories"],
-    ],
-    ([v, t]) => `<div><strong>${v}</strong>${t}</div>`,
-  )}</div><div class="difficulty" role="group" aria-label="Solved LeetCode problems by difficulty">${list(Object.entries(p.difficulty), ([label, count]) => `<div style="flex-grow:${count}">${label} <strong>${count}</strong></div>`)}</div><p>My LeetCode solutions are mostly in C++. In my Computer Science Lab, you can trace C++ algorithms, build a graph and compare the steps on your own inputs.</p><div class="buttons">${link("/playground/", "Computer Science Lab ↗", "gold")}${link(p.links.LeetCode, "LeetCode profile ↗")}</div><h3>GitHub activity</h3><p>Public projects, excluding this site · <span id="sync">snapshot from ${p.snapshot}</span></p>${repos}<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
+  dashboard(p,link,repos) + `<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
 <a href="#coding"><span>${p.solved} <em>Solved</em></span><span>${p.rating} <em>Rating</em></span><span>${p.contests} <em>Contests</em></span></a>
 <form id="prompt"><label><span aria-hidden="true">$</span><input aria-label="Portfolio command, type help" autocomplete="off" spellcheck="false" placeholder="type help"></label><button aria-label="Run command">↵</button></form><output aria-live="polite"></output></div></details>`,
 )}
@@ -162,7 +159,7 @@ ${section("records", "06", "Certifications & achievements", `<h2>Certifications 
 page(
   "projects/",
   "All projects",
-  `<section><small>Portfolio / Project index</small><h1>All projects<span>.</span></h1><div class="pair">${cards}</div><h3>Public repositories</h3><p>${gh.length} projects · Last push dates as of ${p.snapshot}</p><div class="repos">${list(gh, (r) => link(p.links.GitHub + "/" + r.name, `<time>${r.date}</time><div><strong>${r.name}</strong><p>${r.summary}</p></div><span>${r.language || "Prototype"} ↗</span>`))}</div></section>`,
+  `<section><small>Portfolio / Project index</small><h1>All projects<span>.</span></h1><div class="pair">${cards}</div><h3>Public repositories</h3><p>${gh.length} projects · Last push dates as of ${activity.date}</p><div class="repos">${list(gh, (r) => link(p.links.GitHub + "/" + r.name, `<time>${r.date}</time><div><strong>${r.name}</strong><p>${r.summary}</p></div><span>${r.language || "Prototype"} ↗</span>`))}</div></section>`,
 );
 const icons = [
   '<rect x="5" y="4" width="60" height="39" rx="3"/><path d="M5 14h60M12 9h3m4 0h3M15 24h23M15 31h36"/>',

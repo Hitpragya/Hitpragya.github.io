@@ -1,3 +1,4 @@
+import practice from "./practice.json" with {type:"json"};
 export const profile = {
   name: "Hitpragya Rastogi",
   university: "Jaypee University of Information Technology",
@@ -10,11 +11,12 @@ export const profile = {
     GitHub: "https://github.com/Hitpragya",
     LeetCode: "https://leetcode.com/u/hitpragya2016/",
   },
-  snapshot: "16 Dec 2026",
-  solved: 459,
-  difficulty: { Easy: 191, Medium: 209, Hard: 59 },
-  rating: 1731,
-  contests: 17,
+  snapshot: new Date(practice.date).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),
+  solved: practice.solved,
+  difficulty: practice.difficulty,
+  rating: practice.contests.at(-1).rating,
+  contests: practice.contests.length,
+  courseDate: "16 Dec 2026",
   course: "71%",
   learning:
     "I’m studying graph algorithms and dynamic programming in C++ alongside my AI and machine learning coursework.",

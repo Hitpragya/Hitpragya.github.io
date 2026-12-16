@@ -1,0 +1,375 @@
+.dash {
+  margin: 30px 0 48px;
+  font-variant-numeric: tabular-nums;
+  --sage: #9bb7ad;
+  --rose: #d99478;
+}
+.drow,
+.dkey,
+.dring,
+.dring dl div,
+.dread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.drow {
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--soft);
+}
+.drow a,
+.dnotes p a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.dash a:hover {
+  color: var(--paper);
+}
+.dcols {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 5vw;
+  padding: 38px 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+}
+#coding .dash h3 {
+  font:
+    400 clamp(27px, 2.3vw, 38px)/1.18 Display,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 20px;
+  color: var(--paper);
+}
+#coding .dash small + h3 {
+  margin-top: 14px;
+}
+.dash h3 span,
+.dlang span,
+.dash li span {
+  color: var(--soft);
+}
+.dring {
+  justify-content: start;
+  gap: 7%;
+  padding-top: 10px;
+}
+.dring > div {
+  width: 50%;
+  max-width: 210px;
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font:
+    13px Mono,
+    monospace;
+  color: var(--soft);
+}
+.dring b {
+  font:
+    400 clamp(40px, 4vw, 62px)/1 Display,
+    serif;
+  color: var(--paper);
+}
+.dring svg,
+.dchart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.dring svg {
+  transform: rotate(-90deg);
+  stroke-width: 7;
+}
+.dring circle:first-child,
+.dring dl div:first-child {
+  stroke: var(--sage);
+  --mark: var(--sage);
+}
+.dring circle:nth-child(2),
+.dring dl div:nth-child(2) {
+  stroke: var(--gold);
+  --mark: var(--gold);
+}
+.dring circle:last-child,
+.dring dl div:last-child {
+  stroke: var(--rose);
+  --mark: var(--rose);
+}
+.dring dl {
+  flex: 1;
+  font-size: 15px;
+}
+.dring dl div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dring dt:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--mark);
+}
+.dring dd {
+  margin: 0;
+  font-family: Mono, monospace;
+}
+.dchart {
+  height: 158px;
+  position: relative;
+  background: repeating-linear-gradient(
+    transparent 0 38px,
+    var(--rule) 38px 39px
+  );
+}
+.dchart svg {
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+.dchart button {
+  position: absolute;
+  height: 100%;
+  width: 5.8%;
+  transform: translateX(-50%);
+}
+.dchart i {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+}
+.dchart button[aria-pressed="true"] i {
+  background: var(--paper);
+  box-shadow: 0 0 0 6px #dfc39333;
+}
+.dread {
+  justify-content: start;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.dread b {
+  font:
+    22px Mono,
+    monospace;
+  color: var(--gold);
+}
+.dash p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 10px 0 18px;
+}
+.dnotes {
+  margin-top: 0;
+}
+.dnotes small:not(:first-child) {
+  margin-top: 40px;
+}
+.dnotes a.gold {
+  display: inline-block;
+}
+.dnotes a.gold:hover {
+  color: var(--ink);
+}
+.dhead {
+  padding: 38px 0 18px;
+  border-top: 1px solid var(--rule);
+}
+#coding .dhead h3 {
+  margin: 0;
+}
+.dscroll {
+  overflow: auto;
+  padding: 6px;
+  margin: 12px -6px;
+  scrollbar-color: var(--rule) transparent;
+}
+.ddays {
+  display: grid;
+  min-width: 820px;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  grid-template-rows: 24px repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+.ddays:before {
+  content: "";
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+.ddays time {
+  align-self: center;
+  white-space: nowrap;
+}
+.ddays button {
+  min-width: 0;
+  min-height: 0;
+}
+.ddays button,
+.dkey i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #252523;
+}
+.ddays button {
+  width: 100%;
+}
+.ddays button:hover,
+.ddays button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 1px;
+}
+.dash [data-shade="1"] {
+  background: #65563e;
+}
+.dash [data-shade="2"] {
+  background: #96784e;
+}
+.dash [data-shade="3"] {
+  background: #c7a36b;
+}
+.dash [data-shade="4"] {
+  background: #fbe1ae;
+}
+.dkey {
+  gap: 4px;
+  font:
+    12px Mono,
+    monospace;
+}
+.dkey i {
+  width: 12px;
+}
+.dwork {
+  margin-top: 34px;
+}
+.dlang {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.dlang span {
+  float: right;
+  font-family: Mono, monospace;
+}
+.dbar {
+  background: var(--rule);
+  height: 5px;
+  margin: 8px 0 16px;
+}
+.dbar i {
+  display: block;
+  background: var(--gold);
+  height: 100%;
+  transform-origin: left;
+}
+.dash ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash li {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 115px auto 1fr;
+  gap: 10px;
+  font-size: 14px;
+}
+.dash li span {
+  text-align: right;
+  font-size: 13px;
+  color: var(--gold);
+}
+.dash .repos a {
+  grid-template-columns: auto 1fr auto;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  align-items: center;
+  padding: 14px 0;
+}
+@media (max-width: 1050px) {
+  .dash li {
+    grid-template-columns: 1fr auto;
+  }
+  .dash li time {
+    grid-column: 1/-1;
+  }
+  .dcols {
+    gap: 3vw;
+  }
+}
+@media (max-width: 850px) {
+  .dcols {
+    grid-template-columns: 100%;
+    gap: 34px;
+    padding: 30px 0;
+  }
+  .dring {
+    max-width: 420px;
+  }
+  .dash .repos a {
+    grid-template-columns: 1fr auto;
+  }
+  .dash .repos time {
+    grid-column: 1/-1;
+  }
+  .dread {
+    min-height: 70px;
+  }
+  .dring dl {
+    font-size: 13px;
+  }
+  .dring > div {
+    width: 45%;
+  }
+  .dring dl div {
+    gap: 4px;
+  }
+  .drow {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draw.dbar i {
+    animation: growbar 0.65s ease-out;
+  }
+  .draw.dring svg {
+    animation: turnring 0.8s ease-out;
+  }
+  .draw.dchart polyline {
+    animation: traceline 1s ease-out;
+  }
+}
+@keyframes growbar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes turnring {
+  from {
+    transform: rotate(-124deg);
+    opacity: 0.3;
+  }
+}
+@keyframes traceline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

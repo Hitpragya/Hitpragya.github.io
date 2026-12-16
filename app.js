@@ -402,14 +402,14 @@ if ($("#prompt")) {
   async function refresh() {
     try {
       const res = await fetch(
-        "https://api.github.com/users/Hitpragya/repos?sort=pushed&per_page=10",
+        "https://api.github.com/users/Hitpragya/repos?sort=pushed&per_page=100",
         { credentials: "omit", referrerPolicy: "no-referrer" },
       );
       if (!res.ok) return;
       const recent = (await res.json())
         .filter(
           (r) =>
-            !r.private &&
+            r.private === false && !r.fork &&
             r.name.toLowerCase() !== "hitpragya.github.io" &&
             r.pushed_at &&
             r.owner.login === "Hitpragya" &&

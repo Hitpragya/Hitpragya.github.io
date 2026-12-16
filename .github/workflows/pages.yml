@@ -2,6 +2,8 @@ name: Portfolio
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 5 * * 1'
   workflow_dispatch:
 permissions:
   actions: read
@@ -22,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - run: node refresh.mjs --github
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v6

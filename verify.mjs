@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { strict as assert } from "node:assert";
 import { profile, work } from "./content.mjs";
 
+import { lessons } from "./lab.js";
 const root = new URL("https://hitpragya.github.io/");
 const read = (path) => readFileSync("dist" + path, "utf8");
 const pages = new Map();
@@ -51,3 +52,15 @@ console.log(
   pages.size,
   "pages.",
 );
+
+const lab = pages.get("/playground/");
+for (const id of Object.keys(lessons))
+  assert(lab.includes(`value="${id}"`), id);
+for (const path of ["/lab.js", "/lab/ui.js"]) {
+  for (const [, ref] of read(path).matchAll(/from ["'](\.[^"']+)["']/g)) {
+    assert(
+      existsSync("dist" + new URL(ref, new URL(path, root)).pathname),
+      ref,
+    );
+  }
+}

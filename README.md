@@ -11,7 +11,7 @@ Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run bu
 - `github.json` is a dated snapshot of public repository names, short descriptions, primary languages and latest push dates from the GitHub users/repos API. Update from [public data](https://api.github.com/users/Hitpragya/repos?per_page=100). Check LeetCode and course totals on the same date before updating the snapshot. Exclude private projects and the portfolio itself.
 - `build.mjs` creates independent index pages, navigation, sitemap and crawler directives. Only static assets, browser code and generated pages enter dist. Paths assume a user site at the domain root.
 - `style.css` contains the base layout and print rules. `editorial.css` layers the screen typography, responsive sections, scroll effects and pointer interactions over that base. The campus photo is stored locally in `assets/juit-campus.webp`. `app.js` handles navigation, portrait grid, project galleries and skill links. Ctrl/Cmd K opens search. Type cpp outside an input to see layout guides.
-- `lab.js` generates immutable step snapshots from numeric arrays or undirected graph edges. No user code is evaluated.
+- `lab.js` registers the 24 Computer Science Lab lessons and records snapshots. The original numeric modes 0–4 still work. Use `run("avl", "30 10 20")` to inspect a trace in Node. No visitor code is executed.
 - `assets/` contains the full-colour portrait, internship prototype photos, app screenshots and local fonts with their licences. To regenerate the PDFs and preview after content changes, run `npm install --no-save --package-lock=false playwright` and `node export.cjs` with Chrome installed and the local server running. For visual changes alone, run `node export.cjs --preview-only` to update the sharing image without changing either PDF. Rebuild and inspect the results before committing.
 
 ## Deployment
@@ -28,3 +28,12 @@ Run `npm run build` to check internal links, anchors, heading counts, canonical 
 - `showcase.mjs` builds the gallery and interactive examples. `showcase.js` handles keyboard, touch, playback and the scoring and time examples. `showcase.css` only styles the project components. No server API is required.
 - The scoring examples use CodeFledge’s TypeScript recommendation and Studio rules and [PeerNest’s documented scoring](https://github.com/Hitpragya/PeerNest). The Studio example assumes a five-day project. The public BuildWise repository predates the current deployment.
 - `voice-demo.js` runs sample commands locally. Optional microphone access is for the level display only and ends on stop, page hide or timeout. It does not run the Windows application. The robot diagram uses the JUIT team report and distinguishes data acquisition from the programmed route.
+
+## Computer Science Lab
+
+Open `/playground/` or link directly to a lesson such as `/playground/?lesson=dijkstra`. Graphs use vertices A–H and undirected edges from weight 1 to 99. A single letter adds an isolated vertex. An omitted weight means 1. The editor retains the graph between algorithms. Input is local to the page.
+
+- `lab/arrays.js`, `structures.js`, `trees.js`, `graphs.js` and `techniques.js` pair teaching excerpts with explicit execution events. Line numbers are one-based. Keep them aligned when changing the C++ examples.
+- `lab/page.js` generates the page at build time. `lab/ui.js` owns playback, input and the graph editor. `lab/render.js` draws each captured state. Bounds exclude the trace and display. The comparison table counts only the explained events.
+- Run `npm test` for reference results, tree invariants, graph topologies and invalid inputs. If g++ is installed, the syntax test also checks the C++14 excerpts with surrounding declarations. They are teaching fragments, not standalone programs.
+- For a browser check, select each lesson, apply a sample, play, pause and scrub. In the graph editor test isolated vertices, weighted cycles, edge edits and disconnected minimum forests. Verify the same graph persists across algorithm switches.

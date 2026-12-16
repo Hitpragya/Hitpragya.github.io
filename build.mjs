@@ -1,3 +1,4 @@
+import { labPage } from "./lab/page.js";
 import { showcase } from "./showcase.mjs";
 import {
   mkdirSync,
@@ -31,6 +32,7 @@ for (const path of [
   "voice-demo.js",
   "app.js",
   "lab.js",
+  "lab",
 ])
   cpSync(path, "dist/" + path, { recursive: true });
 const list = (a, f) => a.map(f).join("");
@@ -70,7 +72,7 @@ ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context
 <footer id="contact"><div class="wrap"><small>Contact / Solan, India</small><h2>Let’s <em>talk</em><span>.</span></h2><div class="contactgrid"><div><p class="lead">I’m open to software engineering internships and student collaborations.</p>${link(p.links.LinkedIn, "Connect on LinkedIn ↗", "plain")}</div>
 <form id="contactForm"><label>Your name<input id="sender" maxlength="80" required autocomplete="name"></label><label>Message<textarea id="message" rows="4" maxlength="1500" required placeholder="Tell me about your idea or role."></textarea></label><button class="gold">Copy message ↓</button><small>Paste and send on LinkedIn. Nothing is sent automatically.</small>
 <output aria-live="polite"></output><textarea hidden readonly aria-label="Prepared message"></textarea><a class="plain" target="_blank" rel="noopener" href="${p.links.LinkedIn}" hidden>Open LinkedIn ↗</a></form></div><div class="row">${links}${link("#main", "Back to top ↑")}</div></div></footer>
-<dialog id="search" aria-label="Portfolio navigation"><form method="dialog"><input aria-label="Find a page" placeholder="Search pages or projects" autocomplete="off"><button>Esc</button></form><div>${list(Object.entries({ ...nav, Education: "/#education", "Currently building and learning": "/#now", Volunteering: "/#volunteering", BuildWise: "/projects/codefledge/", Home: "/", "Recruiter view & résumé": "/resume/", CV: "/cv/", "All projects": "/projects/", "Certificates & achievements": "/#records", "GitHub activity": "/#coding", ...Object.fromEntries(work.map((w) => [w.title, "/projects/" + w.id + "/"])) }), ([n, u]) => link(u, n))}</div><p hidden>No matching pages.</p></dialog></body></html>`,
+<dialog id="search" aria-label="Portfolio navigation"><form method="dialog"><input aria-label="Find a page" placeholder="Search pages or projects" autocomplete="off"><button>Esc</button></form><div>${list(Object.entries({ ...nav, "Computer Science Lab": "/playground/", Education: "/#education", "Currently building and learning": "/#now", Volunteering: "/#volunteering", BuildWise: "/projects/codefledge/", Home: "/", "Recruiter view & résumé": "/resume/", CV: "/cv/", "All projects": "/projects/", "Certificates & achievements": "/#records", "GitHub activity": "/#coding", ...Object.fromEntries(work.map((w) => [w.title, "/projects/" + w.id + "/"])) }), ([n, u]) => link(u, n))}</div><p hidden>No matching pages.</p></dialog></body></html>`,
   );
 }
 const section = (id, n, label, body) =>
@@ -151,7 +153,7 @@ ${section(
       [gh.length, "Public project repositories"],
     ],
     ([v, t]) => `<div><strong>${v}</strong>${t}</div>`,
-  )}</div><div class="difficulty" role="group" aria-label="Solved LeetCode problems by difficulty">${list(Object.entries(p.difficulty), ([label, count]) => `<div style="flex-grow:${count}">${label} <strong>${count}</strong></div>`)}</div><p>My LeetCode solutions are mostly in C++. The playground lets you step through five algorithms, change the inputs and watch how the result changes.</p><div class="buttons">${link("/playground/", "Algorithm playground ↗", "gold")}${link(p.links.LeetCode, "LeetCode profile ↗")}</div><h3>GitHub activity</h3><p>Public projects, excluding this site · <span id="sync">snapshot from ${p.snapshot}</span></p>${repos}<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
+  )}</div><div class="difficulty" role="group" aria-label="Solved LeetCode problems by difficulty">${list(Object.entries(p.difficulty), ([label, count]) => `<div style="flex-grow:${count}">${label} <strong>${count}</strong></div>`)}</div><p>My LeetCode solutions are mostly in C++. In my Computer Science Lab, you can trace C++ algorithms, build a graph and compare the steps on your own inputs.</p><div class="buttons">${link("/playground/", "Computer Science Lab ↗", "gold")}${link(p.links.LeetCode, "LeetCode profile ↗")}</div><h3>GitHub activity</h3><p>Public projects, excluding this site · <span id="sync">snapshot from ${p.snapshot}</span></p>${repos}<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
 <a href="#coding"><span>${p.solved} <em>Solved</em></span><span>${p.rating} <em>Rating</em></span><span>${p.contests} <em>Contests</em></span></a>
 <form id="prompt"><label><span aria-hidden="true">$</span><input aria-label="Portfolio command, type help" autocomplete="off" spellcheck="false" placeholder="type help"></label><button aria-label="Run command">↵</button></form><output aria-live="polite"></output></div></details>`,
 )}
@@ -191,8 +193,9 @@ for (const full of [false, true])
   );
 page(
   "playground/",
-  "Algorithms",
-  `<section id="lab"><small>Computer science / Step by step</small><h1>Playground<span>.</span></h1><label>Algorithm<select><option>Insertion sort</option><option>Binary search</option><option>Breadth-first search</option><option>Depth-first search</option><option>Dijkstra</option></select></label><form><label><span id="help"></span><input id="values" required maxlength="180"></label><button class="outline">Apply</button></form><p id="error" role="alert"></p><div id="chart"></div><p id="explain" aria-live="polite"></p><div class="controls"><button id="reset">Reset</button><button id="back">← Back</button><button id="play" class="gold">Play</button><button id="step">Step →</button></div></section><script type="module" src="/lab.js"></script>`,
+  "Computer Science Lab",
+  labPage,
+  "Explore sorting, searching, data structures, trees, graph algorithms, recursion, backtracking and dynamic programming through interactive C++ traces.",
 );
 save(
   "sitemap.xml",

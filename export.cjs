@@ -9,9 +9,14 @@ const { chromium } = require("playwright");
     const root = "http://127.0.0.1:4179/";
     await page.goto(root);
     await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({
+      content:
+        ".hero {padding: 28px 60px; min-height: 0; height:630px; width:1200px} .hero h1 {font-size:104px} .hero .intro p{font-size:17px} .visual{width:94%}",
+    });
+    await page.locator(".photo").evaluate((img) => img.decode());
     await page
       .locator(".hero")
-      .screenshot({ path: "assets/share-colour.jpg", quality: 92 });
+      .screenshot({ path: "assets/share-portrait.jpg", quality: 92 });
 
     for (const slug of ["resume", "cv"]) {
       await page.goto(root + slug + "/");

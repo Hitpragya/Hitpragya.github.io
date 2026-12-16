@@ -1,14 +1,14 @@
 # Hitpragya Rastogi
 [Portfolio](https://hitpragya.github.io/) · [Projects](https://hitpragya.github.io/projects/) · [Playground](https://hitpragya.github.io/playground/) · [Résumé](https://hitpragya.github.io/resume/)
 
-![Portfolio preview](assets/share-colour.jpg)
+![Portfolio preview](assets/share-portrait.jpg)
 
 ## Local setup
 Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run build` after edits to regenerate the static files, then refresh. Run `npm test` for the algorithm checks. The site build needs no package downloads.
 
 ## Structure
 - `content.mjs` contains education, dated practice metrics, links, roles, clubs, credentials, skills, project narratives and images. Use a unique lowercase project ID and two images per project. Skill rows reference project IDs. The résumé and CV use the same records.
-- `github.json` is a dated snapshot of public repository names, primary languages and latest push dates from the GitHub users/repos API. Update from [public data](https://api.github.com/users/Hitpragya/repos?per_page=100). Check LeetCode and course totals on the same date before updating the snapshot. Exclude private projects and the portfolio itself.
+- `github.json` is a dated snapshot of public repository names, short descriptions, primary languages and latest push dates from the GitHub users/repos API. Update from [public data](https://api.github.com/users/Hitpragya/repos?per_page=100). Check LeetCode and course totals on the same date before updating the snapshot. Exclude private projects and the portfolio itself.
 - `build.mjs` creates independent index pages, navigation, sitemap and crawler directives. Only static assets, browser code and generated pages enter dist. Paths assume a user site at the domain root.
 - `style.css` controls the palette, layout, print and reduced-motion modes. `app.js` handles navigation, portrait grid, project galleries and skill links. Ctrl/Cmd K opens search. Type cpp outside an input to see layout guides.
 - `lab.js` generates immutable step snapshots from numeric arrays or undirected graph edges. No user code is evaluated.
@@ -19,4 +19,5 @@ In Settings → Pages choose GitHub Actions. A push to main runs the tests, buil
 
 ## Sources
 [LinkedIn](https://www.linkedin.com/in/hitpragyarastogi/) · [LeetCode](https://leetcode.com/u/hitpragya2016/) · [PeerNest](https://github.com/Hitpragya/PeerNest) · [CodeFledge](https://codefledge.vercel.app/) · [JUIT student activities](https://www.juit.ac.in/student-activities) · [JUIT workshop report](https://www.juit.ac.in/attachments/Workshop_Report121125.pdf). Campus membership dates are self-reported. Prototype details are drawn from the team's ROS 2 summer school report. The underlying private code and personal documents are excluded.
-The home page refreshes public push dates when the activity section becomes visible. LeetCode uses the dated profile snapshot. The contact form prepares a message locally for visitors to send on LinkedIn. The terminal accepts help, clear and the listed navigation commands only.
+The home page refreshes public push dates when the activity section becomes visible. LeetCode uses the dated profile snapshot. The contact form prepares a message locally for visitors to send on LinkedIn. The terminal under Problem solving accepts help, clear and the listed navigation commands only.
+Run `npm run build` to check internal links, anchors, heading counts, canonical URLs and project data with `verify.mjs`. Keep the LeetCode difficulty breakdown in sync with the solved count. The portrait is a lossless copy framed using CSS. Newsreader, Manrope and IBM Plex Mono are served locally.

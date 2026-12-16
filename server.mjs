@@ -2,6 +2,7 @@ import "./build.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 const types = {
+  pdf: "application/pdf",
   html: "text/html",
   css: "text/css",
   js: "text/javascript",

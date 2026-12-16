@@ -1,1 +1,10 @@
-{"name":"hitpragya-portfolio","type":"module","private":true,"scripts":{"build":"node build.mjs","start":"node server.mjs","test":"node --test"}}
+{
+  "name": "hitpragya-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node verify.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

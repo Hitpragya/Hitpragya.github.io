@@ -12,6 +12,7 @@ export const profile = {
   },
   snapshot: "16 Dec 2026",
   solved: 459,
+  difficulty: { Easy: 191, Medium: 209, Hard: 59 },
   rating: 1731,
   contests: 17,
   course: "71%",
@@ -35,7 +36,7 @@ export const work = [
       ["board", "Project openings and requirements"],
     ],
     summary:
-      "A campus directory that matches teammates by skill, shared interests and availability.",
+      "A student skill and collaboration management system for finding teammates by skill, shared interests and availability.",
     problem:
       "A hackathon team might need someone who knows both React and TypeScript. A message in a busy group chat quickly gets buried, and a keyword search can’t tell you who is available.",
     solution:
@@ -69,14 +70,14 @@ export const work = [
       "Plan a first release around your schedule",
     ],
     title: "CodeFledge",
-    area: "Education software",
+    area: "Education software · formerly BuildWise",
     tag: "React / TypeScript / Supabase",
     images: [
       ["studio", "Studio project planner"],
       ["explore", "Explore filters and project catalogue"],
     ],
     summary:
-      "A project finder for students who want a first version they can actually finish.",
+      "I started BuildWise to help students pick a project. Its successor, CodeFledge, turns a skill list and a time budget into a first release plan.",
     problem:
       "I kept coming back to a simple question after learning a new skill. What could I build with it this weekend? A list of project titles left the hardest part unanswered.",
     solution:
@@ -108,7 +109,7 @@ export const work = [
       "Read distance scans from an RPLIDAR",
       "Test a repeatable route and buzzer alert",
     ],
-    title: "Patrol Robot",
+    title: "Autonomous Security Patrol Robot",
     area: "Robotics internship",
     tag: "ROS 2 / C++ / Arduino",
     images: [
@@ -257,7 +258,7 @@ export const skills = [
   [
     "CS fundamentals",
     "In use",
-    "DSA, OOP, DBMS, competitive programming",
+    "Data structures and algorithms, object-oriented programming, database management, competitive programming",
     "peernest",
   ],
   [

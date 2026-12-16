@@ -22,10 +22,28 @@ $("#cmd").onclick = () => {
 };
 search.oninput = filter;
 search.onkeydown = (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const matches = all("#search a:not([hidden])");
+    matches.at(e.key === "ArrowDown" ? 0 : -1)?.focus();
+    e.stopPropagation();
+  }
   if (e.key === "Enter") {
     e.preventDefault();
     $("#search a:not([hidden])")?.click();
   }
+};
+dialog.onkeydown = (event) => {
+  if (
+    !event.target.matches("a") ||
+    !["ArrowDown", "ArrowUp"].includes(event.key)
+  )
+    return;
+  event.preventDefault();
+  const matches = all("#search a:not([hidden])");
+  const next =
+    matches.indexOf(event.target) + (event.key === "ArrowDown" ? 1 : -1);
+  (matches[next] || search).focus();
 };
 dialog.onclick = (e) => {
   if (e.target.closest("a")) dialog.close();
@@ -69,11 +87,12 @@ if ($(".art")) {
     frame = 0;
     let w = c.clientWidth,
       h = c.clientHeight;
+    if (!w || !h) return;
     c.width = w * 2;
     c.height = h * 2;
     ctx.scale(2, 2);
     ctx.lineWidth = 0.65;
-    ctx.strokeStyle = "#8a92764a";
+    ctx.strokeStyle = "#cbb89123";
     function point(i, j) {
       const a = i - x,
         b = j - y,
@@ -90,10 +109,23 @@ if ($(".art")) {
       for (let i = 0; i < w; i += 8) point(i, j);
     }
     ctx.stroke();
-    ctx.strokeStyle = "#d6ae5877";
+    ctx.strokeStyle = "#d9c29985";
     ctx.setLineDash([2, 6]);
     ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.49, w * 0.467, 0, Math.PI * 2);
+    ctx.arc(w * 0.5, h * 0.48, w * 0.47, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#d9c29950";
+    ctx.beginPath();
+    // A family of phase-shifted curves around the portrait.
+    for (let i = 0; i < 23; i++) {
+      for (let t = 0; t <= 1.001; t += 0.005) {
+        const wave = Math.sin(t * 5 + i * 0.061 + (x < 0 ? 0 : (x / w) * 0.3));
+        const v = h * (0.48 + wave * 0.26 + i * 0.007);
+        if (t === 0) ctx.moveTo(0, v);
+        else ctx.lineTo(t * w, v);
+      }
+    }
     ctx.stroke();
   }
   new ResizeObserver(draw).observe(c);
@@ -121,17 +153,6 @@ if ($(".art")) {
       a.onpointerleave = () => (a.style.transform = "");
     }
   }
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 1024; i++) {
-    const j = Math.floor(i / 32),
-      k = i % 32,
-      noise = Math.abs(Math.sin(i * 61.9) * 271) % 1;
-    if (j < 25 && noise > 0.31) continue;
-    const b = document.createElement("b");
-    b.style.cssText = `grid-area:${j + 1}/${k + 1};animation-delay:${noise * 0.42}s;--end:${j > 25 && noise < (j - 25) * 0.135 ? 1 : 0}`;
-    frag.append(b);
-  }
-  $(".pixels").append(frag);
   const rail = $(".rail");
   function slide(dir) {
     const limit = rail.scrollWidth - rail.clientWidth;
@@ -282,11 +303,12 @@ if ($("#prompt")) {
         .filter(
           (r) =>
             !r.private &&
+            r.name.toLowerCase() !== "hitpragya.github.io" &&
             r.pushed_at &&
             r.owner.login === "Hitpragya" &&
             /^[\w.-]+$/.test(r.name),
         )
-        .slice(0, 6);
+        .slice(0, 10);
       if (!recent.length) return;
       const items = recent.map((r) => {
         const a = document.createElement("a");

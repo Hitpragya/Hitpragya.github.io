@@ -27,7 +27,7 @@ test("Skill shortcuts have evidence and keep punctuation in names", () => {
     assert(skills[group] && text && (ids || url));
     assert(commands.includes("?skill=" + encodeURIComponent(name) + "#skills"));
     if (ids)
-      for (const id of ids.split(" ")) assert(work.some((w) => w.id === id));
+      for (const id of ids.split(" ")) assert(id === "playground" || work.some((w) => w.id === id));
   }
 });
 test("Terminal routes stay local and notebook exercises resolve", () => {

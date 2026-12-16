@@ -24,7 +24,8 @@ The home page refreshes public push dates when the activity section becomes visi
 
 ### Portfolio navigation
 
-- Edit `explore.mjs` for skill paths, the portfolio map, recruiter introduction and allowed terminal destinations. Search uses the same paths, including encoded names such as C++.
+- Edit `career.mjs` for the recruiter pages. Shared education, projects, credentials and dates come from `content.mjs`. With the local server running, build, run `node export.cjs --pdf-only` and rebuild. Check the one-page résumé and two-page CV with `pdfinfo` and `pdftotext` before publishing.
+- Edit `explore.mjs` for skill paths, the portfolio map and allowed terminal destinations. Search uses the same paths, including encoded names such as C++.
 - Edit `notebook.mjs` for technical notes and chronological build updates. Project notes use the same algorithm and trade-off descriptions as the case studies. Lab exercises use the lesson ID from `lab.js`.
 - In `engineering.mjs`, each component has a responsibility at the same index as its node. Selecting a component pauses playback and highlights its first outgoing step, or the incoming step at the end of the route.
 Run `npm run build` to check internal links, anchors, heading counts, canonical URLs and project data with `verify.mjs`. Keep the LeetCode difficulty breakdown in sync with the solved count. The portrait is a lossless copy framed using CSS. Newsreader, Manrope and IBM Plex Mono are served locally.

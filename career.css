@@ -1,0 +1,157 @@
+.career {
+  overflow-wrap: anywhere;
+}
+.career a:not(.gold, .outline) {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #78674d;
+  text-underline-offset: 4px;
+}
+.career a:hover:not(.gold, .outline) {
+  color: var(--paper);
+  text-decoration-color: currentColor;
+}
+.career .reach {
+  font-size: 15px;
+}
+.career .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 24px 0 16px;
+}
+.career .index-links {
+  margin: 0 0 32px;
+}
+.career .index-links a {
+  border: 0;
+}
+.career h2 {
+  font:
+    400 clamp(30px, 3.2vw, 46px)/1.15 Display,
+    serif;
+  letter-spacing: -0.025em;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+  margin: 38px 0 16px;
+}
+.career h3 {
+  font:
+    650 clamp(18px, 1.55vw, 22px)/1.4 Body,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 20px 0 6px;
+}
+.career p {
+  max-width: 75ch;
+  line-height: 1.65;
+  margin: 8px 0 12px;
+}
+.career b {
+  color: var(--paper);
+}
+.career .career-intro span {color:inherit}
+.career .career-intro {
+  font-size: clamp(18px, 1.6vw, 23px);
+  max-width: 65ch;
+}
+.career .refs {
+  font-size: 14px;
+}
+.career article + article {
+  margin-top: 22px;
+}
+.folio {
+  display: none;
+}
+@media (max-width: 610px) {
+  .career .buttons {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .career .reach {
+    max-width: none;
+    font-size: 0;
+  }
+  .career .reach a {
+    display: block;
+    width: fit-content;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .career .buttons a,
+  .career .buttons button {
+    padding: 10px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 15mm;
+  }
+  .resume.career {
+    max-width: none;
+    font:
+      10.5pt/1.37 Arial,
+      sans-serif;
+  }
+  .career .screen-only,
+  .career .buttons,
+  .career .recruit {
+    display: none !important;
+  }
+  .career a:not(.gold, .outline) {
+    text-decoration: underline;
+    text-decoration-color: #777;
+    text-underline-offset: 1.5pt;
+  }
+  .career h1 {
+    font: 700 23pt/1.15 Arial;
+    letter-spacing: 0;
+    margin: 0 0 3pt;
+  }
+  .career h2 {
+    font: 700 12pt/1.2 Arial;
+    letter-spacing: 0;
+    margin: 12pt 0 5pt;
+    border: 0;
+    border-bottom: 0.6pt solid #888;
+    padding: 0 0 2pt;
+    break-after: avoid;
+  }
+  .career h3 {
+    font: 700 10.5pt/1.25 Arial;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .career p,
+  .career .career-intro,
+  .career .reach {
+    max-width: none;
+    font: 10.5pt/1.37 Arial;
+    margin: 3pt 0;
+  }
+  .career .refs {
+    font-size: 9.5pt;
+  }
+  .career article {
+    break-inside: avoid;
+  }
+  .career article + article {
+    margin-top: 8pt;
+  }
+  .career .folio {
+    display: block;
+    font-weight: 700;
+    font-size: 12pt;
+  }
+  .career .cv-page p {
+    margin: 5pt 0;
+    line-height: 1.42;
+  }
+  .career .cv-page h2 {
+    margin-top: 15pt;
+  }
+}

@@ -67,7 +67,78 @@ export const paths = [
     "Python",
     "",
     "I use Python to test ideas and studied it in the Complete 2026 Python Bootcamp.",
-    "/#records",
+    "/assets/python.jpg",
+  ],
+  [
+    1,
+    "Algorithms",
+    "peernest playground",
+    "I use inverted indexes in PeerNest and trace algorithms in the CS lab.",
+  ],
+  [
+    7,
+    "Java",
+    "",
+    "My Java lab coursework covers object-oriented programming.",
+    "/resume/#technical",
+  ],
+  [
+    7,
+    "JavaScript",
+    "playground",
+    "I wrote the algorithm visualisations and playback controls in JavaScript.",
+  ],
+  [
+    2,
+    "Node.js",
+    "peernest",
+    "The Express API runs on Node.js and coordinates database reads and matching.",
+  ],
+  [
+    2,
+    "WPF",
+    "aster",
+    "I built the Windows interface and its floating conversation view in WPF.",
+  ],
+  [
+    3,
+    "PostgreSQL",
+    "peernest codefledge",
+    "I use Neon PostgreSQL for PeerNest and Supabase for CodeFledge.",
+  ],
+  [
+    4,
+    "Linux",
+    "robot",
+    "The Raspberry Pi ran Linux during our ROS 2 internship.",
+    "/assets/linux.jpg",
+  ],
+  [4, "Arduino", "robot", "I programmed the motor and buzzer firmware."],
+  [
+    4,
+    "Raspberry Pi",
+    "robot",
+    "The Raspberry Pi 5 hosted ROS 2 and received the LiDAR measurements.",
+  ],
+  [
+    5,
+    "Machine learning",
+    "",
+    "I’m studying AI and machine learning as my B.Tech specialisation at JUIT.",
+    "/#education",
+  ],
+  [
+    6,
+    "Git and GitHub",
+    "peernest codefledge",
+    "I use Git for version control. My public repositories include PeerNest and the original BuildWise project.",
+    "/projects/",
+  ],
+  [
+    6,
+    "Deployment",
+    "peernest codefledge",
+    "Vercel hosts both frontends. The PeerNest Express service runs on Render.",
   ],
 ];
 export const skillPicker = `<div class="pick-skill"><label for="skill-node">Trace one skill</label><select id="skill-node"><option value="">Choose a skill or concept</option>${paths.map(([group, name, ids, text, url]) => `<option data-group="${group}" data-related="${ids}" data-text="${text}" data-url="${url || ""}">${name}</option>`).join("")}</select></div><div id="skill-evidence" aria-live="polite"></div>`;
@@ -107,7 +178,6 @@ const branches = [
 ];
 export const map = `<details id="map"><summary>Portfolio map</summary><div class="branches">${branches.map(([name, links]) => `<div><small>${name}</small>${links.map(([label, url]) => `<a href="${url}">${label} ↗</a>`).join("")}</div>`).join("")}</div></details>`;
 export const shortcuts = `<div class="index-links"><a href="/notebook/">Engineering notebook ↗</a><a href="/notebook/#log">Build log ↗</a><a href="/resume/">Recruiter mode ↗</a></div>`;
-export const recruiter = `<div class="recruit"><p>I’m a CSE student at JUIT looking for software engineering internships. I build tools for students and work on speech recognition and robotics.</p><div class="index-links"><a href="#work">Projects ↓</a><a href="#roles">Experience ↓</a><a href="/#records">Credentials ↗</a><a href="/#contact">Contact ↗</a></div></div>`;
 export function palette(routes) {
   const commands = [
     ...Object.entries(routes),

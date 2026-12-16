@@ -1,5 +1,6 @@
+import {career} from "./career.mjs";
 import {notebook} from "./notebook.mjs";
-import {palette,map,shortcuts,skillPicker,terminalLinks,recruiter} from "./explore.mjs";
+import {palette,map,shortcuts,skillPicker,terminalLinks} from "./explore.mjs";
 import { story } from "./journey.mjs";
 import {dashboard} from "./dashboard.mjs";
 import activity from "./languages.json" with {type:"json"};
@@ -40,6 +41,7 @@ for (const path of [
   "journey.css",
   "dashboard.css",
   "dashboard.js",
+  "career.css",
   "explore.css",
   "app.js",
   "lab.js",
@@ -60,7 +62,7 @@ const nav = {
 const links = list(Object.entries(p.links), ([key, url]) =>
   link(url, key + " ↗"),
 );
-const actions = `<button class="outline" onclick="print()">Print</button>`;
+
 function page(
   slug,
   title,
@@ -74,7 +76,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<link rel="stylesheet" href="/explore.css"><script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -126,16 +128,16 @@ const milestones = `<div class="proof">${list(
 ${link(p.links.LinkedIn + "details/certifications/", "View LinkedIn credentials ↗", "plain")}
 ${rows(records.filter((r) => !r[3]))}<dialog id="proof" aria-label="Certificate preview"><button type="button">Close ×</button><img alt="Course certificate"></dialog>`;
 const skillUI = `${skillPicker}<div class="network"><div>${list(skills, ([name, state, items, ...ids], i) => `<button data-ids="${ids.join(" ")}" aria-pressed="${!i}">${name}<small>${state}</small></button>`)}</div>
-<div class="connections"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div>${list(work, (w) => link("/projects/" + w.id + "/", w.title + " ↗", w.id))}</div></div></div>
+<div class="connections"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div>${list(work, (w) => link("/projects/" + w.id + "/", w.title + " ↗", w.id))}${link("/playground/", "Computer Science Lab ↗", "playground")}</div></div></div>
 <div aria-live="polite">${list(skills, ([n, s, v], i) => `<p class="skill" ${i ? "hidden" : ""}>${n} · ${v}</p>`)}</div>`;
 page(
   "",
   "Software & Robotics",
   `<div id="home">
-<div class="hero"><div class="intro"><small class="available">Available for internships</small>
+<div class="hero"><div class="intro"><small class="available">Open to software engineering internships</small>
 <h1><span>Hitpragya</span> <span>Rastogi</span></h1>
-<p>I study computer science at <strong>JUIT</strong>, specialising in AI and machine learning. I build software for students and work with robots in ROS 2.</p><div class="badges">${badges}</div>
-<div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "View résumé ↗", "plain")}</div></div>
+<p>I’m a second-year CSE student at <strong>JUIT</strong> specialising in AI and machine learning. I built CodeFledge with React, co-developed PeerNest with C++ and worked on a patrol robot during my ROS 2 internship.</p><div class="badges">${badges}</div>
+<div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "View résumé ↗", "plain")}${link("#contact", "Contact ↓", "plain")}</div></div>
 <div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="mount"><img class="photo" src="/assets/portrait-original.webp" width="1024" height="1536" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer on campus"></div>
 <div class="caption"><span>JUIT</span><span>Computer science · AI & ML</span></div></div></div></div>
 <div class="strip"><small>Solan, India &nbsp; / &nbsp; <time id="clock">IST</time></small><div>${links}</div>${link("#about", "Scroll to explore ↓")}</div></div>
@@ -184,15 +186,8 @@ for (const full of [false, true])
   page(
     full ? "cv/" : "resume/",
     full ? "CV" : "Recruiter view",
-    `<section class="resume"><small>${full ? "Curriculum vitae" : "Software & robotics"}</small><h1>${p.name}</h1>${full?"":recruiter}${education}<div class="row">${links}</div><div class="buttons">${link("/assets/Hitpragya-Rastogi-" + (full ? "cv" : "resume") + ".pdf", "Download PDF ↓", "gold")}${actions}${link(full ? "/resume/" : "/cv/", full ? "Short résumé" : "Full CV")}</div>
-<h3>Skills</h3>${list(
-      ["In use", "Experience", "Learning"],
-      (status) =>
-        `<p><b>${status}</b> — ${skills
-          .filter((row) => row[1] === status)
-          .map((row) => row[2])
-          .join(" · ")}</p>`,
-    )}<p><b>LeetCode · ${p.snapshot}</b> — ${p.solved} solved · ${p.rating} rating · ${p.contests} contests</p>${full?"":`<p class="recruit"><b>Selected achievements</b> · ${records[0][1]}, Team NeuroForces · ${records[1][1]} on LeetCode</p>`}<h3 id="work">Projects</h3>${list(work, (w) => `<p><b>${link("/projects/" + w.id + "/", w.title)}</b> — ${w.summary} ${full ? w.tag : ""}</p>`)}<h3 id="roles">Internship & student leadership</h3>${rows(journey)}${full ? "<h3 class='cv-page'>Campus engagement</h3>" + membership + "<h3>Certifications & achievements</h3>" + rows(records) : ""}</section>`,
+    career(full),
+    "Hitpragya Rastogi · Second-year CSE student specialising in AI and machine learning at JUIT. Projects, robotics internship, skills and contact details.",
   );
 page("notebook/", "Engineering notebook", notebook, "Notes on project architecture, algorithms and lessons from building software and robots at JUIT.");
 page(

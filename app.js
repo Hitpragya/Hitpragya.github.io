@@ -327,7 +327,9 @@ if ($(".art")) {
       if (choice.dataset.url) {
         const anchor = document.createElement("a");
         anchor.href = choice.dataset.url;
-        anchor.textContent = "View certificate ↗";
+        anchor.textContent = choice.dataset.url.endsWith(".jpg")
+          ? "View certificate ↗"
+          : "See context ↗";
         evidence.append(anchor);
       }
     }
@@ -336,7 +338,9 @@ if ($(".art")) {
     svg.replaceChildren();
     const box = svg.getBoundingClientRect();
     for (const a of all(".connections a")) {
-      const match = ids.includes(a.pathname.split("/")[2]);
+      const match = ids.includes(
+        a.pathname === "/playground/" ? "playground" : a.pathname.split("/")[2],
+      );
       a.classList.toggle("related", match);
       if (!match || !box.height) continue;
       const mid = (el) =>

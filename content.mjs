@@ -254,6 +254,7 @@ export const skills = [
     "Languages",
     "In use",
     "C++, Python, TypeScript, SQL",
+    "robot",
     "peernest",
     "codefledge",
   ],
@@ -262,6 +263,7 @@ export const skills = [
     "In use",
     "Data structures and algorithms, object-oriented programming, database management, competitive programming",
     "peernest",
+    "playground",
   ],
   [
     "Development",
@@ -292,5 +294,5 @@ export const skills = [
     "peernest",
     "codefledge",
   ],
-  ["Other languages", "Experience", "Java and JavaScript", "peernest"],
+  ["Other languages", "Experience", "Java in object-oriented programming labs and JavaScript in the CS lab", "playground"],
 ];

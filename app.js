@@ -1,6 +1,18 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let reduce = motion.matches;
+motion.addEventListener("change", () => {
+  reduce = motion.matches;
+});
+for (const surface of all(".card .screen")) {
+  surface.addEventListener("pointermove", (event) => {
+    if (reduce || event.pointerType !== "mouse") return;
+    const bounds = surface.getBoundingClientRect();
+    surface.style.setProperty("--px", event.clientX - bounds.left + "px");
+    surface.style.setProperty("--py", event.clientY - bounds.top + "px");
+  });
+}
 const dialog = $("#search"),
   search = $("#search input"),
   menu = $("#menu");
@@ -15,6 +27,7 @@ function filter() {
   $("#search p").hidden = n > 0;
 }
 $("#cmd").onclick = () => {
+  if ($("nav").classList.contains("open")) menu.click();
   search.value = "";
   filter();
   dialog.showModal();
@@ -48,8 +61,16 @@ dialog.onkeydown = (event) => {
 dialog.onclick = (e) => {
   if (e.target.closest("a")) dialog.close();
 };
-menu.onclick = () =>
-  menu.setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+menu.onclick = () => {
+  const open = $("nav").classList.toggle("open");
+  menu.setAttribute("aria-expanded", String(open));
+  if (open) $("nav a").focus({ preventScroll: true });
+  else menu.focus({ preventScroll: true });
+};
+document.addEventListener("pointerdown", (event) => {
+  if ($("nav").classList.contains("open") && !event.target.closest("header"))
+    menu.click();
+});
 $("nav").onclick = () => {
   if ($("nav").classList.contains("open")) menu.click();
 };
@@ -77,27 +98,34 @@ if ($(".art")) {
     ($("#clock").textContent = format.format(new Date()) + " IST");
   tick();
   setInterval(tick, 30000);
-  const c = $("canvas"),
+  const c = $(".art canvas"),
     ctx = c.getContext("2d"),
     art = $(".art");
   let x = -1,
     y = -1,
     frame = 0;
+  let phaseShift = 0;
   function draw() {
     frame = 0;
     let w = c.clientWidth,
       h = c.clientHeight;
     if (!w || !h) return;
-    c.width = w * 2;
-    c.height = h * 2;
-    ctx.scale(2, 2);
+    const scale = Math.min(devicePixelRatio, 2);
+    const width = Math.round(w * scale),
+      height = Math.round(h * scale);
+    if (c.width !== width || c.height !== height) {
+      c.width = width;
+      c.height = height;
+    }
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, w, h);
     ctx.lineWidth = 0.65;
-    ctx.strokeStyle = "#cbb89123";
+    ctx.strokeStyle = "#cbb89129";
     function point(i, j) {
       const a = i - x,
         b = j - y,
         d = x < 0 ? 0 : 0.28 * Math.exp(-(a * a + b * b) / 8300);
-      ctx.lineTo(i + a * d, j + b * d);
+      ctx.lineTo(i + a * d + phaseShift * Math.sin(j / 50) * 5, j + b * d);
     }
     ctx.beginPath();
     for (let i = 0; i < w; i += w / 14) {
@@ -109,10 +137,27 @@ if ($(".art")) {
       for (let i = 0; i < w; i += 8) point(i, j);
     }
     ctx.stroke();
+    // Two construction arcs echo the hills in the campus banner.
+    ctx.strokeStyle = "#dfbd80bc";
+    ctx.beginPath();
+    ctx.arc(w * 0.56, h * 0.48, h * 0.46, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#dfc393";
+    for (const angle of [Math.PI * 0.82, Math.PI * 1.77]) {
+      ctx.beginPath();
+      ctx.arc(
+        w * 0.56 + Math.cos(angle + phaseShift * 0.25) * h * 0.46,
+        h * 0.48 + Math.sin(angle + phaseShift * 0.25) * h * 0.46,
+        2.5,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
+    }
     ctx.strokeStyle = "#d9c29985";
     ctx.setLineDash([2, 6]);
     ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.48, w * 0.47, 0, Math.PI * 2);
+    ctx.arc(w * 0.56, h * 0.48, h * 0.485, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.strokeStyle = "#d9c29950";
@@ -120,28 +165,50 @@ if ($(".art")) {
     // A family of phase-shifted curves around the portrait.
     for (let i = 0; i < 23; i++) {
       for (let t = 0; t <= 1.001; t += 0.005) {
-        const wave = Math.sin(t * 5 + i * 0.061 + (x < 0 ? 0 : (x / w) * 0.3));
-        const v = h * (0.48 + wave * 0.26 + i * 0.007);
+        const phase = phaseShift * 0.55 + (x < 0 ? 0 : (x / w - 0.5) * 0.9);
+        const wave = Math.sin(t * 8.6 + i * 0.073 + phase);
+        const v =
+          h * (0.59 + wave * 0.155 + i * 0.006 + 0.12 * Math.cos(4 * t));
         if (t === 0) ctx.moveTo(0, v);
         else ctx.lineTo(t * w, v);
       }
     }
     ctx.stroke();
   }
-  new ResizeObserver(draw).observe(c);
-  if (!reduce && matchMedia("(pointer:fine)").matches) {
+  function queueDraw() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  new ResizeObserver(queueDraw).observe(c);
+  function followScroll() {
+    const next = reduce
+      ? 0
+      : Math.min(1, Math.max(0, scrollY / c.clientHeight));
+    if (phaseShift === next) return;
+    phaseShift = next;
+    queueDraw();
+  }
+  addEventListener("scroll", followScroll, { passive: true });
+  motion.addEventListener("change", () => {
+    x = -1;
+    followScroll();
+    queueDraw();
+  });
+  followScroll();
+  if (matchMedia("(pointer:fine)").matches) {
     art.onpointermove = (e) => {
+      if (reduce) return;
       const r = c.getBoundingClientRect();
       x = e.clientX - r.left;
       y = e.clientY - r.top;
-      if (!frame) frame = requestAnimationFrame(draw);
+      queueDraw();
     };
     art.onpointerleave = () => {
       x = -1;
-      draw();
+      queueDraw();
     };
     for (const a of all(".gold")) {
       a.onpointermove = (e) => {
+        if (reduce) return;
         const r = a.getBoundingClientRect();
         a.style.transform =
           "translate(" +
@@ -154,13 +221,36 @@ if ($(".art")) {
     }
   }
   const rail = $(".rail");
+  const cards = all(".rail .card");
+  const indicator = $(".rail-controls output");
+  function updateRange() {
+    const left = rail.getBoundingClientRect().left;
+    const visible = cards.flatMap((card, index) => {
+      const center =
+        card.getBoundingClientRect().left + card.offsetWidth / 2 - left;
+      return center >= 0 && center <= rail.clientWidth ? [index + 1] : [];
+    });
+    if (!visible.length) return;
+    const text = visible.join("–") + " / " + cards.length;
+    if (indicator.textContent !== text) indicator.textContent = text;
+  }
+  rail.addEventListener("scroll", updateRange, { passive: true });
+  new ResizeObserver(updateRange).observe(rail);
   function slide(dir) {
     const limit = rail.scrollWidth - rail.clientWidth;
-    let left = rail.scrollLeft + dir * ($(".card").offsetWidth + 28);
+    let left =
+      rail.scrollLeft + dir * (cards[1].offsetLeft - cards[0].offsetLeft);
     if (dir > 0 && rail.scrollLeft >= limit - 2) left = 0;
     if (dir < 0 && rail.scrollLeft < 1) left = limit;
     rail.scrollTo({ left, behavior: reduce ? "instant" : "smooth" });
   }
+  rail.onkeydown = (event) => {
+    if (event.target !== rail) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      slide(event.key === "ArrowRight" ? 1 : -1);
+    }
+  };
   $(".prev").onclick = () => slide(-1);
   $(".next").onclick = () => slide(1);
   const buttons = all("[data-ids]"),
@@ -196,7 +286,13 @@ if ($(".art")) {
     const id = markers
       .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.45)
       .pop()?.id;
-    for (const a of all("nav a")) a.classList.toggle("on", a.hash === "#" + id);
+    for (const a of all("nav a")) {
+      const active = a.hash === "#" + id;
+      if (active === a.classList.contains("on")) continue;
+      a.classList.toggle("on", active);
+      if (active) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
   }
   addEventListener("scroll", indicate, { passive: true });
   indicate();

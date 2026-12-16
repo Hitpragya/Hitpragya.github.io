@@ -21,7 +21,7 @@ const pages = [],
   save = (name, text) => writeFileSync("dist/" + name, text);
 rmSync("dist", { force: true, recursive: true });
 mkdirSync("dist");
-for (const path of ["assets", "style.css", "app.js", "lab.js"])
+for (const path of ["assets", "style.css", "editorial.css", "app.js", "lab.js"])
   cpSync(path, "dist/" + path, { recursive: true });
 const list = (a, f) => a.map(f).join("");
 const link = (href, text, cls = "") =>
@@ -51,13 +51,13 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0d10"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
-<nav>${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
-<div class="tools"><button id="cmd" aria-label="Search pages">⌕ <kbd>Ctrl K</kbd></button>${link("/resume/", "Résumé ↗", "outline")}<button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></div></header>
+<nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
+<div class="tools"><button id="cmd" aria-label="Search pages" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <kbd>Ctrl K</kbd></button>${link("/resume/", "Résumé ↗", "outline")}<button id="menu" aria-controls="primary" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></div></header>
 <main id="main" class="wrap">${content}</main>
-<footer id="contact"><div class="wrap"><small>Contact / Solan, India</small><h2>Let’s talk<span>.</span></h2><div class="contactgrid"><div><p class="lead">I’m open to software engineering internships and student collaborations.</p>${link(p.links.LinkedIn, "Connect on LinkedIn ↗", "plain")}</div>
+<footer id="contact"><div class="wrap"><small>Contact / Solan, India</small><h2>Let’s <em>talk</em><span>.</span></h2><div class="contactgrid"><div><p class="lead">I’m open to software engineering internships and student collaborations.</p>${link(p.links.LinkedIn, "Connect on LinkedIn ↗", "plain")}</div>
 <form id="contactForm"><label>Your name<input id="sender" maxlength="80" required autocomplete="name"></label><label>Message<textarea id="message" rows="4" maxlength="1500" required placeholder="Tell me about your idea or role."></textarea></label><button class="gold">Copy message ↓</button><small>Paste and send on LinkedIn. Nothing is sent automatically.</small>
 <output aria-live="polite"></output><textarea hidden readonly aria-label="Prepared message"></textarea><a class="plain" target="_blank" rel="noopener" href="${p.links.LinkedIn}" hidden>Open LinkedIn ↗</a></form></div><div class="row">${links}${link("#main", "Back to top ↑")}</div></div></footer>
 <dialog id="search" aria-label="Portfolio navigation"><form method="dialog"><input aria-label="Find a page" placeholder="Search pages or projects" autocomplete="off"><button>Esc</button></form><div>${list(Object.entries({ ...nav, Education: "/#education", "Currently building and learning": "/#now", Volunteering: "/#volunteering", BuildWise: "/projects/codefledge/", Home: "/", "Recruiter view & résumé": "/resume/", CV: "/cv/", "All projects": "/projects/", "Certificates & achievements": "/#records", "GitHub activity": "/#coding", ...Object.fromEntries(work.map((w) => [w.title, "/projects/" + w.id + "/"])) }), ([n, u]) => link(u, n))}</div><p hidden>No matching pages.</p></dialog></body></html>`,
@@ -81,7 +81,7 @@ const stack = (tags) =>
 const cards = list(
   work,
   (w, i) =>
-    `<article class="card"><a href="/projects/${w.id}/"><div class="screen"><img decoding="async" src="/assets/${w.images[0][0]}.webp" alt="${w.images[0][1]}"></div><small>0${i + 1} / ${w.area}</small><h3>${w.title} ↗</h3></a>${stack(w.tag.split(" / "))}<p>${w.summary}</p><ul class="notes">${list(w.highlights, (t) => `<li>${t}</li>`)}</ul>
+    `<article class="card"><a href="/projects/${w.id}/"><div class="screen"><img loading="lazy" decoding="async" src="/assets/${w.images[0][0]}.webp" alt="${w.images[0][1]}"></div><small>0${i + 1} / ${w.area}</small><h3>${w.title} ↗</h3></a>${stack(w.tag.split(" / "))}<p>${w.summary}</p><ul class="notes">${list(w.highlights, (t) => `<li>${t}</li>`)}</ul>
 <div class="actions">${link("/projects/" + w.id + "/", "Case study →")}${w.url ? link(w.url, "Live demo ↗") : ""}${w.repo ? link(p.links.GitHub + "/" + w.repo, "GitHub ↗") : ""}</div></article>`,
 );
 const badges = list(
@@ -110,21 +110,23 @@ page(
   "Software & Robotics",
   `<div id="home">
 <div class="hero"><div class="intro"><small class="available">Available for internships</small>
-<h1><span>Hitpragya</span><span>Rastogi</span></h1>
+<h1><span>Hitpragya</span> <span>Rastogi</span></h1>
 <p>I study computer science at <strong>JUIT</strong>, specialising in AI and machine learning. I build software for students and work with robots in ROS 2.</p><div class="badges">${badges}</div>
 <div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "View résumé ↗", "plain")}</div></div>
 <div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="mount"><img class="photo" src="/assets/portrait-original.webp" width="1024" height="1536" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer on campus"></div>
-<div class="caption"><span>Hitpragya Rastogi</span><span>JUIT · CSE</span></div></div></div></div>
-<div class="strip"><small>⌖ &nbsp; Solan, IN &nbsp; / &nbsp; <time id="clock">IST</time></small><div>${links}</div>${link("#about", "Scroll to explore ↓")}</div></div>
+<div class="caption"><span>JUIT</span><span>Computer science · AI & ML</span></div></div></div></div>
+<div class="strip"><small>Solan, India &nbsp; / &nbsp; <time id="clock">IST</time></small><div>${links}</div>${link("#about", "Scroll to explore ↓")}</div></div>
 ${section(
   "about",
   "01",
   "About me",
-  `<div class="split"><h2>How I learn<span>.</span></h2><div><p class="lead">I learn by turning a classroom idea into something I can test. In PeerNest, that meant deciding whose request a queue should prioritise. On our robot, it meant figuring out whether the scanner saw movement or the robot itself had moved.</p></div></div>
-<div id="education" class="split education"><h3>Education</h3><div><small>${p.year}</small>${education}</div></div>
+  `<div class="split"><h2>How I <em>learn</em><span>.</span></h2><div><p class="lead">I learn by turning a classroom idea into something I can test. In PeerNest, that meant deciding whose request a queue should prioritise. On our robot, it meant figuring out whether the scanner saw movement or the robot itself had moved.</p></div></div>
+<div id="education" class="split education">
+<figure><img loading="lazy" src="/assets/juit-campus.webp" width="1400" height="622" alt="JUIT buildings and red rooftops on the wooded hillside at Waknaghat"><figcaption>Waknaghat · Himachal Pradesh</figcaption></figure>
+<div><small>Education &nbsp; / &nbsp; ${p.year}</small>${education}</div></div>
 <div class="pair" id="now"><div><small>Currently building</small><h3>${link("/projects/aster/", "Aster ↗")}</h3><p>${p.building}</p></div><div><small>Currently learning</small><h3>Algorithms & machine learning</h3><p>${p.learning}</p><p>GeeksforGeeks · Self-paced DSA course in progress (${p.course}).</p></div></div>`,
 )}
-${section("projects", "02", "Projects", `<div class="row"><h2>Selected work<span>.</span></h2><div><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="rail">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
+${section("projects", "02", "Projects", `<div class="row"><h2>Selected <em>work</em><span>.</span></h2><div class="rail-controls"><output aria-label="Visible projects"></output><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div></div><div class="rail" tabindex="0" role="region" aria-label="Selected projects">${cards}</div>${link("/projects/", "All projects ↗", "plain")}`)}
 ${section("experience", "03", "Engineering journey", `<h2>Experience<span>.</span></h2><div class="timeline">${list(journey, ([date, role, org, story], i) => `<details ${i === 0 ? "open" : ""}><summary><time>${date}</time><strong>${role}<em>${org}</em></strong></summary><p>${story}</p></details>`)}</div><div id="volunteering"><h3>Volunteering</h3>${membership}</div>`)}
 ${section("skills", "04", "Technical skills", `<h2>Skills in use<span>.</span></h2><p>Select a subject to see the tools and related projects.</p>${skillUI}`)}
 ${section(
@@ -139,7 +141,7 @@ ${section(
       [gh.length, "Public project repositories"],
     ],
     ([v, t]) => `<div><strong>${v}</strong>${t}</div>`,
-  )}</div><div class="difficulty">${list(Object.entries(p.difficulty), ([label, count]) => `<div style="flex-grow:${count}">${label} <strong>${count}</strong></div>`)}</div><p>My LeetCode solutions are mostly in C++. The playground lets you step through five algorithms, change the inputs and watch how the result changes.</p><div class="buttons">${link("/playground/", "Algorithm playground ↗", "gold")}${link(p.links.LeetCode, "LeetCode profile ↗")}</div><h3>GitHub activity</h3><p>Public projects, excluding this site · <span id="sync">snapshot from ${p.snapshot}</span></p>${repos}<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
+  )}</div><div class="difficulty" role="group" aria-label="Solved LeetCode problems by difficulty">${list(Object.entries(p.difficulty), ([label, count]) => `<div style="flex-grow:${count}">${label} <strong>${count}</strong></div>`)}</div><p>My LeetCode solutions are mostly in C++. The playground lets you step through five algorithms, change the inputs and watch how the result changes.</p><div class="buttons">${link("/playground/", "Algorithm playground ↗", "gold")}${link(p.links.LeetCode, "LeetCode profile ↗")}</div><h3>GitHub activity</h3><p>Public projects, excluding this site · <span id="sync">snapshot from ${p.snapshot}</span></p>${repos}<details><summary>Keyboard shortcuts & terminal</summary><p>Press Ctrl or ⌘ + K to jump to a section, or type help below.</p><div class="terminal"><div><small><b>›_</b> LeetCode / practice</small><small>${p.snapshot}</small></div>
 <a href="#coding"><span>${p.solved} <em>Solved</em></span><span>${p.rating} <em>Rating</em></span><span>${p.contests} <em>Contests</em></span></a>
 <form id="prompt"><label><span aria-hidden="true">$</span><input aria-label="Portfolio command, type help" autocomplete="off" spellcheck="false" placeholder="type help"></label><button aria-label="Run command">↵</button></form><output aria-live="polite"></output></div></details>`,
 )}

@@ -16,12 +16,12 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #0c0d10;
-  --paper: #f5f2eb;
-  --gold: #d9c299;
-  --rule: #323338;
-  --soft: #bcbcc0;
-  --panel: #16171b;
+  --ink: #0c0c0d;
+  --paper: #f6f1e7;
+  --gold: #dfc393;
+  --rule: #34332f;
+  --soft: #bfbcb5;
+  --panel: #161615;
   scroll-behavior: smooth;
   scroll-padding-top: 102px;
 }

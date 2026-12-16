@@ -190,7 +190,7 @@ if (typeof document !== "undefined") {
       s.nodes
         .map((v) => {
           const [x, y] = pos(v);
-          return `<circle cx="${x}" cy="${y}" r="21" stroke="#d6ae58" fill="${s.current === v ? "#98431f" : s.seen.includes(v) ? "#535b39" : "#0c0e0b"}"/><text text-anchor="middle" font-size="13" x="${x}" y="${y + 5}" fill="white">${v}${s.dist ? " " + (s.dist[v] ?? "∞") : ""}</text>`;
+          return `<circle cx="${x}" cy="${y}" r="21" stroke="#dfc393" fill="${s.current === v ? "#805428" : s.seen.includes(v) ? "#504b42" : "#0c0c0d"}"/><text text-anchor="middle" font-size="13" x="${x}" y="${y + 5}" fill="white">${v}${s.dist ? " " + (s.dist[v] ?? "∞") : ""}</text>`;
         })
         .join("") +
       "</svg>";

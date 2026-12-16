@@ -18,6 +18,7 @@ const { chromium } = require("playwright");
       .locator(".hero")
       .screenshot({ path: "assets/share-portrait.jpg", quality: 92 });
 
+    if (process.argv.includes("--preview-only")) return;
     for (const slug of ["resume", "cv"]) {
       await page.goto(root + slug + "/");
       await page.evaluate(() => document.fonts.ready);

@@ -217,7 +217,7 @@
     stroke-dashoffset: -20;
   }
 }
-.flow-map b {
+.flow-map button {
   position: absolute;
   width: 34%;
   height: calc(55% / var(--rows));
@@ -235,11 +235,11 @@
     background 0.2s,
     border-color 0.2s;
 }
-.flow-map b.source {
+.flow-map button.source {
   border-color: currentColor;
   color: var(--accent);
 }
-.flow-map b.target {
+.flow-map button.target {
   background: var(--accent);
   color: var(--ink);
   font-weight: 700;
@@ -412,7 +412,7 @@
   .flow-map {
     height: calc(var(--rows) * 115px);
   }
-  .flow-map b {
+  .flow-map button {
     font-size: 12px;
   }
   .trace-info {

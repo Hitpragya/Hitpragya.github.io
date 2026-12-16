@@ -20,7 +20,13 @@ In Settings → Pages choose GitHub Actions. A push to main runs the tests, buil
 
 ## Sources
 [LinkedIn](https://www.linkedin.com/in/hitpragyarastogi/) · [LeetCode](https://leetcode.com/u/hitpragya2016/) · [PeerNest](https://github.com/Hitpragya/PeerNest) · [CodeFledge](https://codefledge.vercel.app/) · [JUIT student activities](https://www.juit.ac.in/student-activities) · [JUIT workshop report](https://www.juit.ac.in/attachments/Workshop_Report121125.pdf). Campus membership dates are self-reported. Prototype details are drawn from the team's ROS 2 summer school report. The underlying private code and personal documents are excluded.
-The home page refreshes public push dates when the activity section becomes visible. LeetCode uses the dated profile snapshot. The contact form prepares a message locally for visitors to send on LinkedIn. The terminal under Problem solving accepts help, clear and the listed navigation commands only.
+The home page refreshes public push dates when the activity section becomes visible. LeetCode uses the dated profile snapshot. The contact form prepares a message locally for visitors to send on LinkedIn. The terminal under Problem solving accepts help, clear and the listed navigation commands only. History contains recognised commands for the current page only.
+
+### Portfolio navigation
+
+- Edit `explore.mjs` for skill paths, the portfolio map, recruiter introduction and allowed terminal destinations. Search uses the same paths, including encoded names such as C++.
+- Edit `notebook.mjs` for technical notes and chronological build updates. Project notes use the same algorithm and trade-off descriptions as the case studies. Lab exercises use the lesson ID from `lab.js`.
+- In `engineering.mjs`, each component has a responsibility at the same index as its node. Selecting a component pauses playback and highlights its first outgoing step, or the incoming step at the end of the route.
 Run `npm run build` to check internal links, anchors, heading counts, canonical URLs and project data with `verify.mjs`. Keep the LeetCode difficulty breakdown in sync with the solved count. The portrait is a lossless copy framed using CSS. Newsreader, Manrope and IBM Plex Mono are served locally.
 
 ## Engineering showcase

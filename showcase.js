@@ -61,7 +61,25 @@ gallery.addEventListener(
 showImage(0);
 
 const steps = all("[data-step]");
-const nodes = all(".flow-map b");
+const nodes = all(".flow-map button");
+const responsibilities = all("[data-component]");
+function inspect(index) {
+  nodes.forEach((node, i) => node.setAttribute("aria-pressed", i === index));
+  responsibilities.forEach((p, i) => (p.hidden = i !== index));
+}
+nodes.forEach(
+  (node, index) =>
+    (node.onclick = () => {
+      stop();
+      const outgoing = steps.findIndex((s) => Number(s.dataset.from) === index);
+      highlight(
+        outgoing >= 0
+          ? outgoing
+          : steps.findIndex((s) => Number(s.dataset.to) === index),
+      );
+      inspect(index);
+    }),
+);
 const play = $("#run-flow");
 const descriptions = all(".step-copy");
 const info = document.createElement("div");
@@ -71,6 +89,7 @@ info.append(...descriptions);
 $(".flow-controls").append(info);
 
 function highlight(index) {
+  inspect(-1);
   const { from, to } = steps[index].dataset;
   steps.forEach((step, i) => {
     step.setAttribute("aria-pressed", String(i === index));

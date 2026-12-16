@@ -1,6 +1,12 @@
 // Node positions run clockwise from the upper left. Each step connects two nodes.
 export const engineering = {
   codefledge: {
+    responsibilities: [
+      "Collects the student’s year, languages, skills and goals for the matcher.",
+      "Scores ideas against that profile and uses missing skills to break ties.",
+      "Translates a chosen project, available hours and team size into a plan.",
+      "Handles sign-in and stores progress for registered students in PostgreSQL.",
+    ],
     feature: "Score a project",
     title: "From 2,230 entries to a first release",
     role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope.",
@@ -34,6 +40,12 @@ export const engineering = {
     ],
   },
   aster: {
+    responsibilities: [
+      "Supplies audio frames from the selected input device.",
+      "Checks clap timing and watches for quiet frames at the end of speech.",
+      "Transcribes the recorded phrase locally. A resumed phrase can invalidate an early draft.",
+      "Routes recognised commands to supported desktop actions.",
+    ],
     feature: "Try a voice command",
     title: "From two claps to a command",
     role: "I built the Windows interface and connected the microphone, clap detector, local transcription and command handling. I tuned the end-of-speech logic for the way I pause between words.",
@@ -67,6 +79,12 @@ export const engineering = {
     ],
   },
   peernest: {
+    responsibilities: [
+      "Collects search filters and displays candidate profiles.",
+      "Coordinates the database read and the ranking request.",
+      "Stores student records between requests.",
+      "Indexes skills by student ID and ranks the matching profiles.",
+    ],
     feature: "Compare matches",
     title: "A request through four components",
     role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory.",
@@ -119,6 +137,14 @@ export const engineering = {
     ],
   },
   robot: {
+    responsibilities: [
+      "Measures distances around the chassis.",
+      "Runs Linux and hosts ROS 2 on the robot.",
+      "Carries scan data on topics and coordinates the programmed route.",
+      "Interfaces with the drive hardware and handles low-level control.",
+      "Turn the wheels to move the chassis along the programmed route.",
+      "Supplies the motor drive signals under Arduino control.",
+    ],
     feature: "Trace the hardware",
     title: "A scan, a route and a motor command",
     role: "I programmed firmware for the motor and buzzer Arduino boards, helped integrate the hardware and tested the assembled prototype with the team.",

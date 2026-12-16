@@ -24,10 +24,10 @@ function architecture(data) {
       );
     return `<path data-route="${index}" d="M${x} ${y} L${x + (u - x) * end} ${y + (v - y) * end}" marker-end="url(#tip)"/>`;
   });
-  return `<div class="flow-map" style="--rows:${data.nodes.length / 2}" aria-hidden="true">
-    <svg viewBox="0 0 100 ${height}" preserveAspectRatio="none"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>${routes.join("")}</svg>
-    ${render(data.nodes, (name, i) => `<b style="left:${coordinates[i][0]}%;top:${(coordinates[i][1] * 100) / height}%">${name}</b>`)}
-  </div>`;
+  return `<div class="inspect"><small>Choose a component</small><div class="flow-map" style="--rows:${data.nodes.length / 2}" role="group" aria-label="System components">
+    <svg aria-hidden="true" viewBox="0 0 100 ${height}" preserveAspectRatio="none"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>${routes.join("")}</svg>
+    ${render(data.nodes, (name, i) => `<button type="button" aria-pressed="false" style="left:${coordinates[i][0]}%;top:${(coordinates[i][1] * 100) / height}%">${name}</button>`)}
+  </div><div aria-live="polite">${render(data.responsibilities,(text,i)=>`<p hidden data-component><b>${data.nodes[i]}</b> · ${text}</p>`)}</div></div>`;
 }
 
 const controls = (label, options) =>
@@ -115,7 +115,7 @@ export function showcase(w, index, next, github, icons) {
   </div></div>
   ${w.id !== "aster" ? example(w.id) : ""}
   ${w.id === "codefledge" ? planningExample() : ""}
-  <h3>Implementation notes</h3><div class="diagram" role="group" aria-label="Architecture stages">${render(w.architecture, ([n, t], j) => `<details name="architecture" ${j === 0 ? "open" : ""}><summary><svg viewBox="0 0 72 48" aria-hidden="true">${icons[j]}</svg>0${j + 1} / ${n}</summary><p>${t}</p></details>`)}</div></div>
+  <a class="plain" href="/notebook/#note-${w.id}">Read my engineering note ↗</a><h3>Implementation notes</h3><div class="diagram" role="group" aria-label="Architecture stages">${render(w.architecture, ([n, t], j) => `<details name="architecture" ${j === 0 ? "open" : ""}><summary><svg viewBox="0 0 72 48" aria-hidden="true">${icons[j]}</svg>0${j + 1} / ${n}</summary><p>${t}</p></details>`)}</div></div>
   <div class="pair"><div><h3>Engineering decision</h3><p>${w.decision}</p><p>${data.compromise}</p></div><div><h3>What I learned</h3><p>${w.lesson}</p></div></div>
   <div class="next-work"><small>What I’d improve next</small><p class="lead">${data.future}</p></div>
   <a href="/projects/${next.id}/" class="gold">Next project · ${next.title} →</a></section>

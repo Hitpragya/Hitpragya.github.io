@@ -1,0 +1,256 @@
+.index-links,
+.pick-skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  margin: 26px 0;
+  font-size: 15px;
+}
+.index-links a,
+.book li a,
+#skill-evidence a {
+  color: var(--gold);
+  border-bottom: 1px solid #675b46;
+  padding: 4px 0;
+}
+.index-links a:hover,
+.book li a:hover,
+#skill-evidence a:hover {
+  color: var(--paper);
+}
+#map {
+  border-top: var(--hairline);
+  margin-top: 28px;
+}
+#map summary,
+.book summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+}
+#map summary:after,
+.book summary:after {
+  content: "+";
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--gold);
+}
+#map[open] summary:after,
+.book details[open] summary:after {
+  content: "−";
+}
+.branches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 0 32px;
+}
+.branches > div {
+  position: relative;
+  border-top: 1px solid #75674c;
+  padding: 22px 8px 0 0;
+}
+.branches > div:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.branches small {
+  margin-bottom: 12px;
+}
+.branches a {
+  display: block;
+  position: relative;
+  padding: 6px 0 6px 24px;
+  border-left: var(--hairline);
+  font-size: 15px;
+}
+.branches a:before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  left: 0;
+  top: 50%;
+  border-top: var(--hairline);
+}
+.branches a:is(:hover, :focus-visible):before {
+  border-color: var(--gold);
+}
+#search input {
+  min-width: 0;
+  width: 100%;
+}
+#search a {
+  scroll-margin-top: 74px;
+  font-size: 15px;
+}
+#match-count {
+  margin-top: 18px;
+  letter-spacing: 0.03em;
+}
+#search form {
+  z-index: 1;
+}
+.pick-skill label,
+.book label {
+  color: var(--soft);
+}
+.pick-skill select,
+.book select {
+  width: auto;
+  max-width: 100%;
+  color: var(--paper);
+  font:
+    15px Body,
+    sans-serif;
+}
+#skill-evidence {
+  max-width: 66ch;
+  line-height: 1.7;
+}
+#command-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 6px 15px;
+  padding: 12px 0;
+}
+#command-list a {
+  font:
+    14px Mono,
+    monospace;
+  padding: 5px 0;
+}
+#command-list a:hover {
+  color: var(--gold);
+}
+.inspect > small {
+  margin-bottom: 12px;
+}
+.inspect .flow-map button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.inspect [data-component] {
+  font:
+    15px/1.65 Body,
+    sans-serif;
+  margin: 20px 0 0;
+}
+.inspect [data-component] b {
+  color: var(--accent);
+}
+.book {
+  max-width: 1020px;
+  margin: auto;
+}
+.book h1 span {
+  display: inline;
+  color: var(--gold);
+}
+.book h1 em {
+  margin-left: .08em;
+}
+.book h1 {
+  font-size: clamp(42px, 7vw, 108px);
+  margin: 28px 0;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.book .index-links {
+  margin-bottom: 56px;
+}
+.book details {
+  scroll-margin-top: 16px;
+}
+.book summary {
+  padding: 30px 0;
+}
+.book summary small {
+  flex: 0 0 26%;
+  font-size: 12px;
+}
+.book summary strong {
+  font:
+    400 clamp(23px, 2.2vw, 34px)/1.18 Display,
+    serif;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+.book details > div {
+  margin: 0 0 40px calc(26% + 16px);
+  max-width: 60ch;
+}
+.book details p {
+  line-height: 1.75;
+  margin: 0 0 20px;
+}
+.book details p:first-child {
+  color: var(--paper);
+  border-left: 2px solid var(--gold);
+  padding-left: 20px;
+}
+.book details small {
+  margin-bottom: 6px;
+}
+.book ol {
+  padding: 0;
+  list-style: none;
+  margin-top: 32px;
+}
+.book li {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 16px;
+  border-top: var(--hairline);
+  padding: 28px 0;
+}
+.book li p {
+  margin: 12px 0 0;
+  max-width: 58ch;
+}
+#log-filter {
+  margin-left: 10px;
+}
+@media (max-width: 780px) {
+  .branches {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+  .branches a {
+    font-size: 14px;
+    padding-left: 15px;
+  }
+  .branches a:before {
+    width: 8px;
+  }
+  .book summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .book summary small {
+    grid-column: 1/-1;
+  }
+  .book li {
+    grid-template-columns: 1fr;
+  }
+  .book details > div {
+    margin-left: 0;
+  }
+  #log-filter {
+    display: block;
+    margin: 8px 0;
+  }
+}
+@media print {
+  .recruit {
+    display: none !important;
+  }
+}

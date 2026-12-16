@@ -16,16 +16,58 @@ for (const surface of all(".card .screen")) {
 const dialog = $("#search"),
   search = $("#search input"),
   menu = $("#menu");
+const normal = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+const routes = all("#search a");
 function filter() {
-  let n = 0;
-  for (const a of all("#search a")) {
-    a.hidden = !a.textContent
-      .toLowerCase()
-      .includes(search.value.toLowerCase().trim());
-    if (!a.hidden) n++;
-  }
-  $("#search p").hidden = n > 0;
+  const terms = normal(search.value).split(/\s+/);
+  const matches = routes.filter((a) => {
+    const haystack = normal(a.textContent + " " + a.dataset.keywords);
+    a.hidden = !terms.every((term) => haystack.includes(term));
+    return !a.hidden;
+  });
+  // Prefer title matches over secondary keywords. Preserve the original order on ties.
+  const score = (a) => {
+    const title = normal(a.textContent);
+    return (
+      Number(title.startsWith(terms.join(" "))) +
+      terms.filter((t) => title.includes(t)).length
+    );
+  };
+  matches.sort((a, b) => score(b) - score(a));
+  $("#search > div").append(...matches);
+  $("#search p").hidden = matches.length > 0;
+  $("#match-count").textContent =
+    matches.length + " results · ↑ ↓ navigate · Enter open";
+  dialog.scrollTop = 0;
 }
+function openAnchor() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches("#terminal,#map,.book details")) {
+    target.open = true;
+    target.scrollIntoView({ block: "start" });
+    (target.id === "terminal"
+      ? $("#prompt input")
+      : target.querySelector("summary")
+    ).focus({ preventScroll: true });
+  }
+}
+window.addEventListener("hashchange", openAnchor);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (a && a.href === location.href && a.hash)
+    requestAnimationFrame(openAnchor);
+});
+openAnchor();
+if ($("#log-filter"))
+  $("#log-filter").onchange = (e) => {
+    for (const item of all("[data-log]"))
+      item.hidden = !!e.target.value && item.dataset.log !== e.target.value;
+  };
 $("#cmd").onclick = () => {
   if ($("nav").classList.contains("open")) menu.click();
   search.value = "";
@@ -272,11 +314,25 @@ if ($(".art")) {
   $(".next").onclick = () => slide(1);
   const buttons = all("[data-ids]"),
     svg = $(".connections svg");
+  const picker = $("#skill-node");
+  const evidence = $("#skill-evidence");
   function connect(i) {
     const btn = buttons[i],
-      ids = btn.dataset.ids.split(" ");
+      choice = picker.selectedOptions[0],
+      fine = picker.selectedIndex > 0,
+      ids = (fine ? choice.dataset.related : btn.dataset.ids).split(" ");
+    evidence.replaceChildren();
+    if (fine) {
+      evidence.append(choice.dataset.text + " ");
+      if (choice.dataset.url) {
+        const anchor = document.createElement("a");
+        anchor.href = choice.dataset.url;
+        anchor.textContent = "View certificate ↗";
+        evidence.append(anchor);
+      }
+    }
     buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-    all(".skill").forEach((p, j) => (p.hidden = i !== j));
+    all(".skill").forEach((p, j) => (p.hidden = fine || i !== j));
     svg.replaceChildren();
     const box = svg.getBoundingClientRect();
     for (const a of all(".connections a")) {
@@ -296,7 +352,22 @@ if ($(".art")) {
     }
   }
   let active = 0;
-  buttons.forEach((b, i) => (b.onclick = () => connect((active = i))));
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        picker.selectedIndex = 0;
+        connect((active = i));
+      }),
+  );
+  picker.onchange = () => {
+    active = Number(picker.selectedOptions[0].dataset.group ?? active);
+    connect(active);
+  };
+  const requestedSkill = new URL(location.href).searchParams.get("skill");
+  if ([...picker.options].some((o) => o.value === requestedSkill)) {
+    picker.value = requestedSkill;
+    picker.dispatchEvent(new Event("change"));
+  }
   new ResizeObserver(() => connect(active)).observe($(".network"));
   const markers = all("section,footer");
   function indicate() {
@@ -346,14 +417,21 @@ if ($("#prompt")) {
   const prompt = $("#prompt"),
     field = prompt.querySelector("input"),
     out = $(".terminal output");
-  const paths = new Map([
-    ["projects", "#projects"],
-    ["skills", "#skills"],
-    ["contact", "#contact"],
-    ["resume", "/resume/"],
-    ["play", "/playground/"],
-    ["stats", "#coding"],
-  ]);
+  const commands = $("#command-list");
+  const paths = new Map(
+    all("#command-list a").map((a) => [a.textContent, a.getAttribute("href")]),
+  );
+  const recent = [];
+  let position = 0;
+  field.onkeydown = (e) => {
+    if (!["ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    position = Math.max(
+      0,
+      Math.min(recent.length, position + (e.key === "ArrowUp" ? -1 : 1)),
+    );
+    field.value = recent[position] || "";
+  };
   if (!reduce) {
     const example = "type help";
     let n = 0;
@@ -366,25 +444,33 @@ if ($("#prompt")) {
   prompt.onsubmit = (e) => {
     e.preventDefault();
     const word = field.value.trim().toLowerCase();
-    if (paths.has(word)) {
-      field.value = "";
-      out.textContent = "";
-      location.assign(paths.get(word));
+    field.value = "";
+    commands.hidden = true;
+    out.textContent = "";
+    if (word === "clear") {
+      recent.length = position = 0;
       return;
     }
-    out.textContent =
-      word === "clear"
-        ? ""
-        : (word && word !== "help" ? "Try " : "") +
-          [...paths.keys(), "clear"].join(" · ");
-    field.value = "";
+    if (word === "help" || paths.has(word)) {
+      recent.push(word);
+      if (recent.length > 20) recent.shift();
+      position = recent.length;
+    }
+    if (paths.has(word)) {
+      location.assign(paths.get(word));
+    } else if (word === "help") {
+      commands.hidden = false;
+      out.textContent =
+        "Choose a destination or type its name. Clear resets history.";
+    } else out.textContent = "Unknown command. Type help to list destinations.";
   };
   all("[data-tech]").forEach(
     (a) =>
-      (a.onclick = () =>
-        all("[data-ids]")[
-          { React: 2, TypeScript: 0, "ROS 2": 4 }[a.dataset.tech] || 0
-        ].click()),
+      (a.onclick = () => {
+        const picker = $("#skill-node");
+        picker.value = a.dataset.tech;
+        picker.dispatchEvent(new Event("change"));
+      }),
   );
   const modal = $("#proof");
   modal.querySelector("button").onclick = () => modal.close();
@@ -409,7 +495,8 @@ if ($("#prompt")) {
       const recent = (await res.json())
         .filter(
           (r) =>
-            r.private === false && !r.fork &&
+            r.private === false &&
+            !r.fork &&
             r.name.toLowerCase() !== "hitpragya.github.io" &&
             r.pushed_at &&
             r.owner.login === "Hitpragya" &&

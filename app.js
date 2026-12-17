@@ -221,7 +221,13 @@ if ($(".art")) {
   function queueDraw() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
-  new ResizeObserver(queueDraw).observe(c);
+  // Read the canvas size after layout instead of forcing a page reflow on scroll.
+  let artHeight = 0;
+  new ResizeObserver(([entry]) => {
+    artHeight = entry.contentRect.height;
+    followScroll();
+    queueDraw();
+  }).observe(c);
   let artVisible = true;
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
@@ -230,10 +236,10 @@ if ($(".art")) {
     }).observe(art);
   }
   function followScroll() {
-    if (!artVisible) return;
+    if (!artVisible || !artHeight) return;
     const next = reduce
       ? 0
-      : Math.min(1, Math.max(0, scrollY / c.clientHeight));
+      : Math.min(1, Math.max(0, scrollY / artHeight));
     if (phaseShift === next) return;
     phaseShift = next;
     queueDraw();
@@ -244,7 +250,6 @@ if ($(".art")) {
     followScroll();
     queueDraw();
   });
-  followScroll();
   if (matchMedia("(pointer:fine)").matches) {
     art.onpointermove = (e) => {
       if (reduce) return;
@@ -413,7 +418,7 @@ if ($(".art")) {
       indicate();
     });
   }, { passive: true });
-  indicate();
+  requestAnimationFrame(indicate);
 }
 const contact = $("#contactForm");
 const [sender, message, prepared] = contact.querySelectorAll("input,textarea");

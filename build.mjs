@@ -142,7 +142,7 @@ const milestones = `<div class="proof">${list(
     `<a href="/assets/${file}.jpg" data-preview><img src="/assets/${file}.jpg" alt="${t} certificate preview" loading="lazy"><small>${kind}</small><h3>${t} ↗</h3><p>${issuer}</p></a>`,
 )}</div>
 ${link(p.links.LinkedIn + "details/certifications/", "View LinkedIn credentials ↗", "plain")}
-${rows(records.filter((r) => !r[3]))}<dialog id="proof" aria-label="Certificate preview"><button type="button">Close ×</button><img alt="Course certificate"><a class="plain" target="_blank" rel="noopener">Open full certificate ↗</a></dialog>`;
+${rows(records.filter((r) => !r[3]))}<dialog id="proof" aria-label="Certificate preview"><button type="button">Close ×</button><img alt="Course certificate"><a class="plain" href="/assets/${records.find(r => r[3])[3]}.jpg" target="_blank" rel="noopener">Open full certificate ↗</a></dialog>`;
 const skillUI = `${skillPicker}<div class="network"><div>${list(skills, ([name, state, items, ...ids], i) => `<button data-ids="${ids.join(" ")}" aria-pressed="${!i}">${name}<small>${state}</small></button>`)}</div>
 <div class="connections"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div>${list(work, (w) => link("/projects/" + w.id + "/", w.title + " ↗", w.id))}${link("/playground/", "Computer Science Lab ↗", "playground")}</div></div></div>
 <div aria-live="polite">${list(skills, ([n, s, v], i) => `<p class="skill" ${i ? "hidden" : ""}>${n} · ${v}</p>`)}</div>`;

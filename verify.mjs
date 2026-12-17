@@ -12,6 +12,9 @@ for (const [, address] of read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
   const html = read(pathname + "index.html");
   assert(html.includes('rel="canonical" href="' + address + '"'), address);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, address);
+  for (const [anchor] of html.matchAll(/<a\s[^>]*>/g)) {
+    assert(/\shref="[^"]+"/.test(anchor), "Missing link destination on " + pathname);
+  }
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert(description && !descriptions.has(description), "Missing or duplicate description on "+pathname);
   descriptions.add(description);

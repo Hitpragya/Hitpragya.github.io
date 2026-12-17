@@ -45,3 +45,11 @@ Open `/playground/` or link directly to a lesson such as `/playground/?lesson=di
 - `lab/page.js` generates the page at build time. `lab/ui.js` owns playback, input and the graph editor. `lab/render.js` draws each captured state. Bounds exclude the trace and display. The comparison table counts only the explained events.
 - Run `npm test` for reference results, tree invariants, graph topologies and invalid inputs. If g++ is installed, the syntax test also checks the C++14 excerpts with surrounding declarations. They are teaching fragments, not standalone programs.
 - For a browser check, select each lesson, apply a sample, play, pause and scrub. In the graph editor test isolated vertices, weighted cycles, edge edits and disconnected minimum forests. Verify the same graph persists across algorithm switches.
+
+### Silent project recordings
+
+Place a real, privacy-reviewed screen recording in `assets/` and supply the optional
+`walkthrough` fields in `content.mjs`. Use a lowercase MP4 or WebM filename, a short
+title and an equivalent text description. Leave the field out for projects without
+recordings. The native player loads on demand and pauses when collapsed. The first
+recording shows a search in the public CodeFledge catalogue on 17 December 2026.

@@ -26,6 +26,11 @@ export const profile = {
 export const work = [
   {
     id: "codefledge",
+    walkthrough: {
+      file: "library.mp4",
+      title: "From search to a project brief",
+      description: "I type “Realtime Chat” into Explore. The catalogue narrows to one result. Opening Realtime Chat Platform shows the JavaScript and TypeScript stack, a seven-day first version and a two-to-three-week estimate for the full build.",
+    },
     highlights: [
       "Explore 2,230 projects and practice briefs",
       "Plan a first release around your schedule",

@@ -5,6 +5,12 @@ const gallery = $(".gallery");
 const figures = all(".gallery figure");
 const zoom = $("#zoom");
 let slide = 0;
+const recording = $(".walkthrough");
+recording?.addEventListener("toggle", () => {
+  if (!recording.open) recording.querySelector("video").pause();
+});
+$("#zoom [data-back]").onclick = () => showImage(-1);
+$("#zoom [data-forward]").onclick = () => showImage(1);
 
 function showImage(delta) {
   slide = (slide + delta + figures.length) % figures.length;
@@ -14,6 +20,7 @@ function showImage(delta) {
   if (zoom.open) {
     $("#zoom img").src = current.src;
     $("#zoom img").alt = current.alt;
+    $("#zoom p").textContent = (slide + 1) + " / " + figures.length + " · " + current.alt;
   }
 }
 function enlarge() {

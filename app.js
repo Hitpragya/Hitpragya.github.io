@@ -512,6 +512,7 @@ if ($("#prompt")) {
         e.preventDefault();
         const img = modal.querySelector("img");
         img.src = a.href;
+          modal.querySelector("a").href = a.href;
         img.alt = a.querySelector("img")?.alt || a.textContent.trim();
         modal.showModal();
       }),

@@ -53,6 +53,11 @@ assert.deepEqual(
 );
 for (const project of work) {
   assert(project.images.length >= 2, project.id);
+  if (project.walkthrough) {
+    const { file, title, description } = project.walkthrough;
+    assert(title && description && /^[a-z0-9-]+\.(mp4|webm)$/.test(file));
+    assert(existsSync("dist/assets/" + file), "Missing demo for " + project.id);
+  }
   const html = pages.get("/projects/" + project.id + "/");
   assert(html.includes('id="architecture"'));
   for (const [image] of project.images)

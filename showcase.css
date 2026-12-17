@@ -82,7 +82,7 @@
 .case .gallery img {
   display: block;
   background: var(--surface);
-  padding: clamp(10px, 2.4vw, 38px);
+  padding: clamp(3px, .65vw, 10px);
   cursor: zoom-in;
   max-height: 680px;
 }
@@ -124,9 +124,18 @@
 #zoom::backdrop {
   background: #000e;
 }
+.walkthrough {
+  border-block: var(--hairline);
+  padding: 1em 0;
+  margin: 1.5em 0;
+}
+.walkthrough summary { cursor: pointer; color: var(--gold); }
+.walkthrough video { display: block; width: 100%; aspect-ratio: 8/5; margin: 1em auto; }
+.zoom-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#zoom button:first-child { margin-right: auto }
 #zoom button {
-  display: block;
-  margin: 0 0 12px auto;
+  padding: 10px 6px;
+  margin-bottom: 12px;
 }
 .case #zoom img {
   height: auto;

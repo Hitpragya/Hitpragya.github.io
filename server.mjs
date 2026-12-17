@@ -2,6 +2,8 @@ import "./build.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 const types = {
+  webm: "video/webm",
+  mp4: "video/mp4",
   pdf: "application/pdf",
   html: "text/html",
   css: "text/css",

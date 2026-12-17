@@ -103,9 +103,15 @@ export function showcase(w, index, next, github, icons) {
   <div class="gallery" role="region" aria-label="Project gallery" tabindex="0">
   ${render(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><a href="/assets/${id}.webp" aria-label="Enlarge — ${t}"><img src="/assets/${id}.webp" alt="${t}"></a><figcaption>${t}</figcaption></figure>`)}
   <div class="gallery-tools"><button class="outline" data-next>Next image →</button><button class="outline" data-prev aria-label="Previous image">←</button><output></output><button data-zoom>Enlarge ↗</button></div></div>
-  <dialog id="zoom" aria-label="Full project image"><button class="outline">Close ×</button><img alt=""></dialog>
+  ${w.walkthrough ? `<details class="walkthrough">
+    <summary>Watch the demo · ${w.walkthrough.title}</summary>
+    <video controls playsinline preload="none" aria-label="${w.walkthrough.title}" aria-describedby="recording-description" src="/assets/${w.walkthrough.file}"></video>
+    <p id="recording-description">Silent screen recording · ${w.walkthrough.description}</p>
+    <a class="plain" href="/assets/${w.walkthrough.file}">Open recording ↗</a>
+  </details>` : ""}
+  <dialog id="zoom" aria-label="Full project image"><div class="zoom-tools"><button class="outline">Close ×</button><button data-back>← Previous</button><button data-forward>Next →</button></div><img alt=""><p aria-live="polite"></p></dialog>
   <h2 class="sr-heading">Project overview</h2><div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
-  <div class="role"><div><small>My contribution</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
+  <div class="role"><div><small>${w.id === "peernest" ? "Shared implementation" : "My contribution"}</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
   <div id="architecture"><small>Interactive architecture</small><h2>${data.title}</h2>
   ${w.id === "codefledge" ? '<div class="catalogue"><div><b>143</b>Original projects</div><div><b>7</b>Test bench projects</div><div><b>2,080</b>Practice briefs</div></div>' : ""}
   ${w.id === "aster" ? example(w.id) : ""}
@@ -116,7 +122,7 @@ export function showcase(w, index, next, github, icons) {
   ${w.id !== "aster" ? example(w.id) : ""}
   ${w.id === "codefledge" ? planningExample() : ""}
   <a class="plain" href="/notebook/#note-${w.id}">Read my engineering note ↗</a><h3>Implementation notes</h3><div class="diagram" role="group" aria-label="Architecture stages">${render(w.architecture, ([n, t], j) => `<details name="architecture" ${j === 0 ? "open" : ""}><summary><svg viewBox="0 0 72 48" aria-hidden="true">${icons[j]}</svg>0${j + 1} / ${n}</summary><p>${t}</p></details>`)}</div></div>
-  <div class="pair"><div><h3>Engineering decision</h3><p>${w.decision}</p><p>${data.compromise}</p></div><div><h3>What I learned</h3><p>${w.lesson}</p></div></div>
+  <div class="pair"><div><h3>Engineering decision</h3><p>${w.decision}</p><p><strong>Limitation</strong> · ${data.compromise}</p></div><div><h3>What I learned</h3><p>${w.lesson}</p></div></div>
   <div class="next-work"><small>What I’d improve next</small><p class="lead">${data.future}</p></div>
   <a href="/projects/${next.id}/" class="gold">Next project · ${next.title} →</a></section>
   <script type="module" src="/showcase.js"></script>`;

@@ -142,7 +142,7 @@ const milestones = `<div class="proof">${list(
     `<a href="/assets/${file}.jpg" data-preview><img src="/assets/${file}.jpg" alt="${t} certificate preview" loading="lazy"><small>${kind}</small><h3>${t} ↗</h3><p>${issuer}</p></a>`,
 )}</div>
 ${link(p.links.LinkedIn + "details/certifications/", "View LinkedIn credentials ↗", "plain")}
-${rows(records.filter((r) => !r[3]))}<dialog id="proof" aria-label="Certificate preview"><button type="button">Close ×</button><img alt="Course certificate"></dialog>`;
+${rows(records.filter((r) => !r[3]))}<dialog id="proof" aria-label="Certificate preview"><button type="button">Close ×</button><img alt="Course certificate"><a class="plain" target="_blank" rel="noopener">Open full certificate ↗</a></dialog>`;
 const skillUI = `${skillPicker}<div class="network"><div>${list(skills, ([name, state, items, ...ids], i) => `<button data-ids="${ids.join(" ")}" aria-pressed="${!i}">${name}<small>${state}</small></button>`)}</div>
 <div class="connections"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div>${list(work, (w) => link("/projects/" + w.id + "/", w.title + " ↗", w.id))}${link("/playground/", "Computer Science Lab ↗", "playground")}</div></div></div>
 <div aria-live="polite">${list(skills, ([n, s, v], i) => `<p class="skill" ${i ? "hidden" : ""}>${n} · ${v}</p>`)}</div>`;
@@ -152,10 +152,10 @@ page(
   `<div id="home">
 <div class="hero"><div class="intro"><small class="available">Open to software engineering internships</small>
 <h1><span>Hitpragya</span> <span>Rastogi</span></h1>
-<p>I’m a second-year CSE student at <strong>JUIT</strong> specialising in AI and machine learning. I built CodeFledge with React, co-developed PeerNest with C++ and worked on a patrol robot during my ROS 2 internship.</p><div class="badges">${badges}</div>
-<div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "View résumé ↗", "plain")}${link("#contact", "Contact ↓", "plain")}</div></div>
+<p>I’m a second-year <strong>CSE student at JUIT</strong> specialising in AI and machine learning. I built <a href="/projects/codefledge/">CodeFledge</a> to help students pick a project. During my <a href="/projects/robot/">ROS 2 internship</a>, I programmed the boards that drive a patrol robot’s motors and buzzer.</p><div class="badges">${badges}</div>
+<div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "Recruiter view ↗", "plain")}${link("#contact", "Contact ↓", "plain")}</div></div>
 <div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="mount"><img class="photo" src="/assets/portrait-campus-800.webp" srcset="/assets/portrait-campus-416.webp 416w, /assets/portrait-campus-800.webp 800w" sizes="(max-width:740px) 56vw, (max-width:1600px) 28vw, 420px" width="1664" height="2214" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer on campus"></div>
-<div class="caption"><span>JUIT</span><span>Computer science · AI & ML</span></div></div></div></div>
+<div class="caption"><a class="plain" href="#coding" title="LeetCode · ${p.snapshot}">${p.solved} solved on LeetCode ↓</a></div></div></div></div>
 <div class="strip"><small>Solan, India &nbsp; / &nbsp; <time id="clock">IST</time></small><div>${links}</div>${link("#about", "Scroll to explore ↓")}</div></div>
 ${section(
   "about",

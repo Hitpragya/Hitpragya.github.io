@@ -7,11 +7,11 @@
     ],
     [
       "C++",
-      282245
+      284778
     ],
     [
       "JavaScript",
-      121974
+      56982
     ],
     [
       "CSS",
@@ -50,19 +50,9 @@
       "date": "2026-12-17"
     },
     {
-      "name": "MailFlow",
-      "language": "JavaScript",
-      "date": "2026-05-21"
-    },
-    {
       "name": "PeerNest",
       "language": "TypeScript",
       "date": "2026-12-15"
-    },
-    {
-      "name": "SubPool",
-      "language": null,
-      "date": "2026-05-22"
     }
   ]
 }

@@ -12,21 +12,9 @@
     "summary": "LeetCode solutions grouped by topic, primarily in C++."
   },
   {
-    "name": "MailFlow",
-    "language": "JavaScript",
-    "date": "2026-05-21",
-    "summary": "An email campaign project with six AI agents for planning, content and analytics."
-  },
-  {
     "name": "PeerNest",
     "language": "TypeScript",
     "date": "2026-12-15",
     "summary": "A campus directory with a C++17 matching engine."
-  },
-  {
-    "name": "SubPool",
-    "language": null,
-    "date": "2026-05-22",
-    "summary": "An early prototype for sharing AI subscriptions."
   }
 ]

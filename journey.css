@@ -149,7 +149,6 @@
 }
 @keyframes read-in {
   from {
-    opacity: 0.2;
     transform: translateY(-5px);
   }
 }

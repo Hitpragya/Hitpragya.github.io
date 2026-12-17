@@ -30,7 +30,7 @@ for (const full of [false, true]) {
         assert(html.includes(text), text);
       }
       assert.equal(html.split(pdf).length, 3);
-      assert(html.includes('onclick="print()"'));
+      assert(html.includes('id="print-document"'));
       assert(!html.includes("undefined"));
       if (full) {
         for (const [, club] of clubs) assert(html.includes(club));

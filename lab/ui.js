@@ -134,6 +134,9 @@ function play() {
   );
 }
 $("play").onclick = () => (timer ? pause() : play());
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden) pause();
+});
 $("reset").onclick = () => go(0);
 $("back").onclick = () => go(index - 1);
 $("step").onclick = () => go(index + 1);

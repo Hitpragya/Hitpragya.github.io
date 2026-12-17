@@ -7,10 +7,11 @@
   const visible = () => entries.filter((e) => !e.hidden);
   function update() {
     const shown = visible();
-    expand.textContent = shown.every((e) => e.open)
-      ? "Collapse all"
-      : "Expand all";
-    panel.querySelector("output").textContent = shown.length + " milestones";
+    const label = shown.every((e) => e.open) ? "Collapse all" : "Expand all";
+    if (expand.textContent !== label) expand.textContent = label;
+    const output=panel.querySelector("output");
+    const count=shown.length+" milestones";
+    if(output.textContent!==count) output.textContent=count;
   }
   function select(button) {
     filters.forEach((f) => f.setAttribute("aria-pressed", f === button));

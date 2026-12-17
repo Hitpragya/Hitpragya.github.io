@@ -9,7 +9,8 @@ import days from "./calendar.json" with { type: "json" };
 test("Ranked contests, badges and calendar render from the same snapshots", () => {
   const html = dashboard(profile, (_, text) => text, "");
   assert.equal(html.match(/data-score=/g).length, profile.contests);
-  assert.equal(html.match(/data-shade=/g).length, days.counts.length + 5);
+  assert(html.includes(`data-counts="${days.counts.join(",")}"`));
+  assert(html.includes(`data-levels="${days.levels}"`));
   assert.equal(days.levels.length, days.counts.length);
   for (const badge of scores.awards) assert(html.includes(badge.title));
   assert.equal(profile.rating, scores.contests.at(-1).rating);

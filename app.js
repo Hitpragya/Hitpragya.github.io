@@ -1,5 +1,7 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
+const printButton = $("#print-document");
+if (printButton) printButton.onclick = () => window.print();
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let reduce = motion.matches;
 motion.addEventListener("change", () => {
@@ -149,10 +151,9 @@ if ($(".art")) {
   let phaseShift = 0;
   function draw() {
     frame = 0;
-    let w = c.clientWidth,
-      h = c.clientHeight;
+    const w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.min(devicePixelRatio, w < 480 ? 1.5 : 2);
     const width = Math.round(w * scale),
       height = Math.round(h * scale);
     if (c.width !== width || c.height !== height) {
@@ -206,8 +207,8 @@ if ($(".art")) {
     ctx.beginPath();
     // A family of phase-shifted curves around the portrait.
     for (let i = 0; i < 23; i++) {
-      for (let t = 0; t <= 1.001; t += 0.005) {
-        const phase = phaseShift * 0.55 + (x < 0 ? 0 : (x / w - 0.5) * 0.9);
+      const phase = phaseShift * 0.55 + (x < 0 ? 0 : (x / w - 0.5) * 0.9);
+      for (let t = 0; t <= 1.001; t += 0.01) {
         const wave = Math.sin(t * 8.6 + i * 0.073 + phase);
         const v =
           h * (0.59 + wave * 0.155 + i * 0.006 + 0.12 * Math.cos(4 * t));
@@ -221,7 +222,15 @@ if ($(".art")) {
     if (!frame) frame = requestAnimationFrame(draw);
   }
   new ResizeObserver(queueDraw).observe(c);
+  let artVisible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      artVisible=entry.isIntersecting;
+      if(artVisible) followScroll();
+    }).observe(art);
+  }
   function followScroll() {
+    if (!artVisible) return;
     const next = reduce
       ? 0
       : Math.min(1, Math.max(0, scrollY / c.clientHeight));
@@ -294,7 +303,7 @@ if ($(".art")) {
     if (indicator.textContent !== text) indicator.textContent = text;
   }
   rail.addEventListener("scroll", updateRange, { passive: true });
-  new ResizeObserver(updateRange).observe(rail);
+  new ResizeObserver(() => requestAnimationFrame(updateRange)).observe(rail);
   function slide(dir) {
     const limit = rail.scrollWidth - rail.clientWidth;
     let left =
@@ -372,8 +381,17 @@ if ($(".art")) {
     picker.value = requestedSkill;
     picker.dispatchEvent(new Event("change"));
   }
-  new ResizeObserver(() => connect(active)).observe($(".network"));
-  const markers = all("section,footer");
+  const network = $(".network");
+  const resizer = new ResizeObserver(() => requestAnimationFrame(() => connect(active)));
+  if ("IntersectionObserver" in window) {
+    const startGraph = new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      startGraph.disconnect();
+      resizer.observe(network);
+    }, {rootMargin:"500px"});
+    startGraph.observe(network);
+  } else resizer.observe(network);
+  const markers = all("main > section,footer");
   function indicate() {
     const id = markers
       .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.45)
@@ -386,7 +404,15 @@ if ($(".art")) {
       else a.removeAttribute("aria-current");
     }
   }
-  addEventListener("scroll", indicate, { passive: true });
+  let pending = false;
+  addEventListener("scroll", () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      indicate();
+    });
+  }, { passive: true });
   indicate();
 }
 const contact = $("#contactForm");
@@ -401,6 +427,7 @@ contact.oninput = () => {
 contact.onsubmit = async (event) => {
   event.preventDefault();
   if (!sender.value.trim() || !message.value.trim()) {
+    (sender.value.trim() ? message : sender).focus();
     feedback.textContent = "Enter your name and message.";
     return;
   }
@@ -412,6 +439,7 @@ contact.onsubmit = async (event) => {
   } catch {
     prepared.value = text;
     prepared.hidden = false;
+    prepared.focus();
     prepared.select();
     feedback.textContent =
       "Copy the selected text, then paste it into LinkedIn.";

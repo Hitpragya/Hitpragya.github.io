@@ -6,14 +6,35 @@ import { lessons } from "./lab.js";
 const root = new URL("https://hitpragya.github.io/");
 const read = (path) => readFileSync("dist" + path, "utf8");
 const pages = new Map();
+const descriptions = new Set();
 for (const [, address] of read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
   const { pathname } = new URL(address);
   const html = read(pathname + "index.html");
   assert(html.includes('rel="canonical" href="' + address + '"'), address);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, address);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(description && !descriptions.has(description), "Missing or duplicate description on "+pathname);
+  descriptions.add(description);
+  assert(html.includes('property="og:url" content="'+address+'"'));
+  assert(html.includes('property="og:image" content="'+root+'assets/share-portrait.jpg"'));
+  assert(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert(!/\son\w+="/i.test(html), "Unexpected inline event on "+pathname);
+  for(const [,set] of html.matchAll(/srcset="([^"]+)"/g)){
+    for(const option of set.split(",")){
+      const src=option.trim().split(" ")[0];
+      assert(existsSync("dist"+src),src);
+    }
+  }
+  for(const [tag] of html.matchAll(/<img [^>]*src="[^"]+"[^>]*>/g)){
+    assert(tag.includes('alt="') && tag.includes('width="') && tag.includes('height="'),tag);
+  }
   pages.set(pathname, html);
 }
 
+const schema=JSON.parse(pages.get("/").match(/<script type="application\/ld\+json">([^<]+)/)[1]);
+assert.equal(schema.mainEntity.name,profile.name);
+assert.deepEqual(schema.mainEntity.sameAs,Object.values(profile.links));
+assert(existsSync("dist/assets/share-portrait.jpg"));
 for (const [path, html] of pages) {
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref, new URL(path, root));

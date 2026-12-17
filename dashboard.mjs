@@ -50,10 +50,10 @@ function rating() {
     92 - (84 * (c.rating - min)) / (max - min),
   ]);
   const last = contests.at(-1);
-  return `<div class="dchart" role="group" aria-label="Rating by contest. Select a point or use the arrow keys."><svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polyline points="${points.join(" ")}" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+  return `<div class="score-window"><div class="dchart" style="min-width:${27*contests.length}px" role="group" aria-label="Rating by contest. Select a point or use the arrow keys."><svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polyline points="${points.join(" ")}" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
   ${points.map(([x, y], i) => `<button type="button" style="left:${x}%;width:${96 / Math.max(1, contests.length - 1)}%" aria-label="${result(contests[i])} · Rating ${contests[i].rating}" aria-pressed="${i === points.length - 1}" data-score="${contests[i].rating}" data-info="${result(contests[i])}"><i style="top:${y}%"></i></button>`).join("")}</div>
-  <div class="drow"><time>${fmt(contests[0].date)}</time><time>${fmt(last.date)}</time></div>
-  <div class="dread"><b>${last.rating}</b> <span>${result(last)}</span></div>`;
+  <div class="drow"><time>${fmt(contests[0].date)}</time><time>${fmt(last.date)}</time></div></div>
+  <div class="dread" aria-live="polite"><b>${last.rating}</b> <span>${result(last)}</span></div>`;
 }
 function dates() {
   const { counts, levels, start } = calendar;
@@ -64,16 +64,8 @@ function dates() {
     counts[i] +
     " contribution" +
     (counts[i] === 1 ? "" : "s");
-  let months = "";
-  const cells = counts
-    .map((n, i) => {
-      if (date(i).getUTCDate() === 1 && i < counts.length - 16)
-        months += `<time style="grid-column:${1 + Math.floor(i / 7)};grid-row:1">${fmt(date(i), { month: "short" })}</time>`;
-      return `<button type="button" tabindex="${i === counts.length - 1 ? 0 : -1}" aria-label="${caption(i)}" data-shade="${levels[i]}"></button>`;
-    })
-    .join("");
   return `<div class="drow"><strong>${sum(counts).toLocaleString("en-US")} contributions · ${counts.filter(Boolean).length} active days</strong><time>${fmt(start)} – ${fmt(date(counts.length - 1))}</time></div>
-  <div class="dscroll"><div class="ddays" role="group" aria-label="GitHub contributions by day. Use arrow keys to explore.">${months + cells}</div></div>
+  <div class="calendar-window"><div class="dscroll"><div class="ddays" data-start="${start}" data-counts="${counts.join(",")}" data-levels="${levels}" role="group" aria-label="GitHub contributions by day. Use arrow keys to explore."></div></div></div>
   <div class="drow"><span class="dday">${caption(counts.length - 1)}</span><span class="dkey">Less ${[0, 1, 2, 3, 4].map((i) => `<i data-shade="${i}"></i>`).join("")} More</span></div>`;
 }
 function languages() {

@@ -63,6 +63,20 @@ const links = list(Object.entries(p.links), ([key, url]) =>
   link(url, key + " ↗"),
 );
 
+// Natural sizes keep the case studies and timeline stable before lazy images load.
+const sizes = {
+  aster:[1130,700], session:[1130,700], board:[1400,900], peer:[1400,900],
+  studio:[1360,900], explore:[1360,900], robot:[1362,1100], lidar:[1523,1100],
+  "juit-campus":[1400,622], linux:[1348,613], python:[1360,655]
+};
+function sizeImages(markup){
+  return markup.replace(/<img [^>]*src="\/assets\/([\w-]+)\.(webp|jpg)"[^>]*>/g,(tag,key)=>{
+    if(key==="juit-campus")tag=tag.replace('src=', 'srcset="/assets/juit-campus-640.webp 640w, /assets/juit-campus.webp 1400w" sizes="(max-width: 740px) 90vw, 48vw" src=');
+    if(tag.includes("width="))return tag;
+    const [width,height]=sizes[key];
+    return tag.replace("<img ",`<img width="${width}" height="${height}" `);
+  });
+}
 function page(
   slug,
   title,
@@ -73,15 +87,17 @@ function page(
   mkdirSync("dist/" + slug, { recursive: true });
   save(
     slug + "index.html",
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
+    `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-portrait.jpg"><meta property="og:image:width" content="1201"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${root}assets/share-portrait.jpg"><meta name="twitter:title" content="${title} · Hitpragya Rastogi"><meta name="twitter:description" content="${desc}"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-original.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen"><link rel="stylesheet" href="/showcase.css" media="screen">${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen">${work.some(w=>slug==="projects/"+w.id+"/")?'<link rel="stylesheet" href="/showcase.css" media="screen">':""}${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
-<div class="tools"><button id="cmd" aria-label="Search pages" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <kbd>Ctrl K</kbd></button>${link("/resume/", "Résumé ↗", "outline")}<button id="menu" aria-controls="primary" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></div></header>
-<main id="main" class="wrap">${content}</main>
+<div class="tools"><button id="cmd" aria-label="Ctrl K — Search pages" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <kbd>Ctrl K</kbd></button>${link("/resume/", "Résumé ↗", "outline")}<button id="menu" aria-controls="primary" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></div></header>
+<main id="main" class="wrap">${sizeImages(content)}</main>
 <footer id="contact"><div class="wrap"><small>Contact / Solan, India</small><h2>Let’s <em>talk</em><span>.</span></h2><div class="contactgrid"><div><p class="lead">I’m open to software engineering internships and student collaborations.</p>${link(p.links.LinkedIn, "Connect on LinkedIn ↗", "plain")}</div>
 <form id="contactForm"><label>Your name<input id="sender" maxlength="80" required autocomplete="name"></label><label>Message<textarea id="message" rows="4" maxlength="1500" required placeholder="Tell me about your idea or role."></textarea></label><button class="gold">Copy message ↓</button><small>Paste and send on LinkedIn. Nothing is sent automatically.</small>
 <output aria-live="polite"></output><textarea hidden readonly aria-label="Prepared message"></textarea><a class="plain" target="_blank" rel="noopener" href="${p.links.LinkedIn}" hidden>Open LinkedIn ↗</a></form></div><div class="row">${links}${link("#main", "Back to top ↑")}</div></div></footer>
@@ -138,7 +154,7 @@ page(
 <h1><span>Hitpragya</span> <span>Rastogi</span></h1>
 <p>I’m a second-year CSE student at <strong>JUIT</strong> specialising in AI and machine learning. I built CodeFledge with React, co-developed PeerNest with C++ and worked on a patrol robot during my ROS 2 internship.</p><div class="badges">${badges}</div>
 <div class="buttons">${link("#projects", "Explore projects <b>↓</b>", "gold")}${link("/resume/", "View résumé ↗", "plain")}${link("#contact", "Contact ↓", "plain")}</div></div>
-<div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="mount"><img class="photo" src="/assets/portrait-original.webp" width="1024" height="1536" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer on campus"></div>
+<div class="visual"><div class="art"><canvas aria-hidden="true"></canvas><div class="mount"><img class="photo" src="/assets/portrait-original-800.webp" srcset="/assets/portrait-original-416.webp 416w, /assets/portrait-original-800.webp 800w" sizes="(max-width:740px) 56vw, (max-width:1600px) 28vw, 420px" width="1024" height="1536" fetchpriority="high" alt="Hitpragya Rastogi in a navy blazer on campus"></div>
 <div class="caption"><span>JUIT</span><span>Computer science · AI & ML</span></div></div></div></div>
 <div class="strip"><small>Solan, India &nbsp; / &nbsp; <time id="clock">IST</time></small><div>${links}</div>${link("#about", "Scroll to explore ↓")}</div></div>
 ${section(
@@ -167,7 +183,8 @@ ${section("records", "06", "Certifications & achievements", `<h2>Certifications 
 page(
   "projects/",
   "All projects",
-  `<section><small>Portfolio / Project index</small><h1>All projects<span>.</span></h1><div class="pair">${cards}</div><h3>Public repositories</h3><p>${gh.length} projects · Last push dates as of ${activity.date}</p><div class="repos">${list(gh, (r) => link(p.links.GitHub + "/" + r.name, `<time>${r.date}</time><div><strong>${r.name}</strong><p>${r.summary}</p></div><span>${r.language || "Prototype"} ↗</span>`))}</div></section>`,
+  `<section><small>Portfolio / Project index</small><h1>All projects<span>.</span></h1><h2 class="sr-heading">Case studies</h2><div class="pair">${cards}</div><h3>Public repositories</h3><p>${gh.length} projects · Last push dates as of ${activity.date}</p><div class="repos">${list(gh, (r) => link(p.links.GitHub + "/" + r.name, `<time>${r.date}</time><div><strong>${r.name}</strong><p>${r.summary}</p></div><span>${r.language || "Prototype"} ↗</span>`))}</div></section>`,
+  "Explore Hitpragya Rastogi’s software projects and robotics prototype through case studies, diagrams and public repositories.",
 );
 const icons = [
   '<rect x="5" y="4" width="60" height="39" rx="3"/><path d="M5 14h60M12 9h3m4 0h3M15 24h23M15 31h36"/>',
@@ -187,7 +204,7 @@ for (const full of [false, true])
     full ? "cv/" : "resume/",
     full ? "CV" : "Recruiter view",
     career(full),
-    "Hitpragya Rastogi · Second-year CSE student specialising in AI and machine learning at JUIT. Projects, robotics internship, skills and contact details.",
+    full ? "Hitpragya Rastogi’s detailed CV with projects, robotics internship, technical coursework, campus roles and certificates." : "One-page résumé for Hitpragya Rastogi, a second-year CSE student specialising in AI and machine learning at JUIT. Preview, print or download.",
   );
 page("notebook/", "Engineering notebook", notebook, "Notes on project architecture, algorithms and lessons from building software and robots at JUIT.");
 page(
@@ -205,5 +222,5 @@ save(
 save("robots.txt", "User-agent: *\nAllow: /\nSitemap: " + root + "sitemap.xml");
 save(
   "404.html",
-  '<!doctype html><title>Page missing</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h1>404</h1><a href="/">Return home →</a></main>',
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page missing</title><link rel="stylesheet" href="/style.css"><main class="wrap"><h1>404</h1><a href="/">Return home →</a></main>',
 );

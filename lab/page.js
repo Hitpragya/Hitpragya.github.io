@@ -37,7 +37,7 @@ export const labPage = `<link rel="stylesheet" href="/lab/lab.css">
 <p id="explain" aria-live="polite"></p>
 <input type="range" id="seek" aria-label="Execution step" min="0" step="1" value="0">
 <div class="controls">
-<button id="reset">Restart</button><button id="back" aria-label="Previous step">← Back</button><button id="play" class="gold">Play</button><button id="step">Step →</button>
+<button id="reset">Restart</button><button id="back" aria-label="Back one step">← Back</button><button id="play" class="gold">Play</button><button id="step">Step →</button>
 <label>Speed<select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
 </div>
 <aside class="listing"><div class="lab-row"><small>C++ &nbsp; / &nbsp; Algorithm excerpt</small><span id="line"></span></div>

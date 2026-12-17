@@ -90,7 +90,7 @@ export function career(full) {
  <h1>${p.name}</h1>
  <p class="career-intro">${p.year.replace(" ", "-")} computer science student at JUIT seeking a software engineering internship.<span class="screen-only"> I built CodeFledge, co-developed PeerNest and programmed Arduino firmware as a robotics intern.</span></p>
  <p class="reach">${link(LinkedIn, "linkedin.com/in/hitpragyarastogi")} · ${link(GitHub, "github.com/Hitpragya")} · ${link("/", "hitpragya.github.io")}</p>
- <div class="buttons"><a class="gold" href="${pdf}" download>Download PDF ↓</a><a class="outline" href="${pdf}" target="_blank" rel="noopener">Preview PDF ↗</a><button class="outline" onclick="print()">Print</button>${link(full ? "/resume/" : "/cv/", full ? "One-page résumé" : "Detailed CV")}</div>
+ <div class="buttons"><a class="gold" href="${pdf}" download>Download PDF ↓</a><a class="outline" href="${pdf}" target="_blank" rel="noopener">Preview PDF ↗</a><button class="outline" id="print-document">Print</button>${link(full ? "/resume/" : "/cv/", full ? "One-page résumé" : "Detailed CV")}</div>
  <div class="recruit index-links">${link("#work", "Projects ↓")}${link("#roles", "Leadership ↓")}${link(full ? "#credentials" : "/cv/#credentials", "Credentials")}${link("/#contact", "Contact")}</div>
  <h2>Education</h2>
  <p><b>${p.university}</b> · Waknaghat, India · ${p.period} (expected)<br>${p.degree} · ${p.specialty}</p>

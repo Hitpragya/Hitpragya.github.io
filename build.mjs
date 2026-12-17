@@ -32,6 +32,8 @@ rmSync("dist", { force: true, recursive: true });
 mkdirSync("dist");
 for (const path of [
   "assets",
+  "calendar.json",
+  "languages.json",
   "style.css",
   "editorial.css",
   "showcase.css",
@@ -44,6 +46,7 @@ for (const path of [
   "career.css",
   "explore.css",
   "app.js",
+  "notes.js",
   "lab.js",
   "lab",
 ])
@@ -90,7 +93,7 @@ function page(
     `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-campus.jpg"><meta property="og:image:width" content="1201"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${root}assets/share-campus.jpg"><meta name="twitter:title" content="${title} · Hitpragya Rastogi"><meta name="twitter:description" content="${desc}"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
+<title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-campus.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta name="twitter:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${root}assets/share-campus.jpg"><meta name="twitter:title" content="${title} · Hitpragya Rastogi"><meta name="twitter:description" content="${desc}"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-campus.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
 <meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen">${work.some(w=>slug==="projects/"+w.id+"/")?'<link rel="stylesheet" href="/showcase.css" media="screen">':""}${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>

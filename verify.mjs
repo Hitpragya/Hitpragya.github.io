@@ -56,12 +56,15 @@ assert.deepEqual(
 );
 for (const project of work) {
   assert(project.images.length >= 2, project.id);
+  const html = pages.get("/projects/" + project.id + "/");
+  assert(html.includes('id="demo"'));
   if (project.walkthrough) {
-    const { file, title, description } = project.walkthrough;
+    const { file, title, description, poster } = project.walkthrough;
+    assert(/^[a-z0-9-]+\.(webp|jpg)$/.test(poster) && existsSync("dist/assets/" + poster), "Missing demo poster");
+    assert(html.includes("controls playsinline") && !html.includes("autoplay"));
     assert(title && description && /^[a-z0-9-]+\.(mp4|webm)$/.test(file));
     assert(existsSync("dist/assets/" + file), "Missing demo for " + project.id);
   }
-  const html = pages.get("/projects/" + project.id + "/");
   assert(html.includes('id="architecture"'));
   for (const [image] of project.images)
     assert(html.includes("/assets/" + image + ".webp"));

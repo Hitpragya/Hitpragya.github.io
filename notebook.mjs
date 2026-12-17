@@ -1,6 +1,8 @@
 import { work } from "./content.mjs";
 import { engineering } from "./engineering.mjs";
 
+import { article, tools } from "./publishing.mjs";
+
 const questions = {
   codefledge: [
     "How do I break a tie between two projects?",
@@ -31,6 +33,7 @@ export const notes = work
     action: "Explore the components",
   }))
   .concat([
+    // Add standalone notes here. See the article template in MAINTENANCE.md.
     {
       id: "dijkstra",
       topic: "Shortest paths",
@@ -112,10 +115,11 @@ const titles = {
 };
 export const notebook = `<section class="book"><small>Field notes / 01</small><h1>Engineering <em>notebook</em><span>.</span></h1><p class="lead">Decisions I’ve had to make, with small examples you can try.</p>
 <div class="index-links"><a href="#log">Build log ↓</a><a href="/#skills">Skill graph ↗</a><a href="/#map">Portfolio map ↗</a></div>
-${notes.map((n, i) => `<details id="note-${n.id}" ${i === 0 ? "open" : ""}><summary><small>0${i + 1} / ${n.topic}</small><strong>${n.question}</strong></summary><div><p>${n.example}</p><p>${n.idea}</p><small>Where it gets tricky</small><p>${n.limit}</p><a class="plain" href="${n.url}">${n.action} →</a></div></details>`).join("")}</section>
+${tools}
+${notes.map(article).join("")}</section>
 <section class="book" id="log"><small>Field notes / 02</small><h2>Build log<span>.</span></h2><p>Selected changes, starting with the earliest prototype.</p><label>Show updates for <select id="log-filter"><option value="">All projects</option>${Object.entries(
   titles,
 )
   .map(([k, v]) => `<option value="${k}">${v}</option>`)
   .join("")}</select></label>
-<ol>${log.map(([date, key, text, url]) => `<li data-log="${key}"><time>${date}</time><div><a href="${url}">${titles[key]} ↗</a><p>${text}</p></div></li>`).join("")}</ol></section>`;
+<ol>${log.map(([date, key, text, url]) => `<li data-log="${key}"><time>${date}</time><div><a href="${url}">${titles[key]} ↗</a><p>${text}</p></div></li>`).join("")}</ol></section><script defer src="/notes.js"></script>`;

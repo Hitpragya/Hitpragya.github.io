@@ -7,7 +7,13 @@ const zoom = $("#zoom");
 let slide = 0;
 const recording = $(".walkthrough");
 recording?.addEventListener("toggle", () => {
-  if (!recording.open) recording.querySelector("video").pause();
+  const video = recording.querySelector("video");
+  if (!recording.open) return video.pause();
+  if (!video.hasAttribute("src")) {
+    video.poster = recording.querySelector("img").src;
+    video.src = recording.querySelector("a").href;
+    video.hidden = false;
+  }
 });
 $("#zoom [data-back]").onclick = () => showImage(-1);
 $("#zoom [data-forward]").onclick = () => showImage(1);

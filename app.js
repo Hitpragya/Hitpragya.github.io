@@ -50,6 +50,8 @@ function filter() {
 function openAnchor() {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.matches("#terminal,#map,.book details")) {
+    if (target.hidden) document.querySelector("#note-tools")?.reset();
+    target.hidden = false;
     target.open = true;
     target.scrollIntoView({ block: "start" });
     (target.id === "terminal"
@@ -557,7 +559,7 @@ if ($("#prompt")) {
         return a;
       });
       $("#coding .repos").replaceChildren(...items);
-      sync.textContent = "Live from GitHub";
+      sync.textContent = "Checked " + new Date().toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
     } catch {}
   }
   if ("IntersectionObserver" in window) {

@@ -1,12 +1,14 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const today = day(Date.now());
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
-const save = (file, data) =>
-  writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+function save(file, data) {
+  writeFileSync(file + ".tmp", JSON.stringify(data, null, 2) + "\n");
+  renameSync(file + ".tmp", file);
+}
 async function request(url, opts) {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000), ...opts });
   if (!res.ok) throw Error(String(res.status));
@@ -69,16 +71,6 @@ export function practice(data) {
   assert(awards.length && awards.every((b) => b.title && b.date));
   return { date: today, solved, difficulty, contests, awards };
 }
-async function leetcode() {
-  const query =
-    '{matchedUser(username:"hitpragya2016"){badges{displayName creationDate} submitStatsGlobal{acSubmissionNum{difficulty count}}} userContestRanking(username:"hitpragya2016"){rating attendedContestsCount} userContestRankingHistory(username:"hitpragya2016"){attended rating ranking problemsSolved totalProblems contest{title startTime}}}';
-  const response = await request("https://leetcode.com/graphql/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query }),
-  });
-  save("practice.json", practice((await response.json()).data));
-}
 async function github() {
   const api = "https://api.github.com";
   const list = await (
@@ -107,11 +99,11 @@ async function github() {
     repos.push({ name: r.name, language: r.language, date: day(r.pushed_at) });
   }
   assert(totals.size);
-  save("languages.json", {
+  return {
     date: today,
     languages: [...totals].sort((a, b) => b[1] - a[1]),
     repos,
-  });
+  };
 }
 async function contributions() {
   const data = calendar(
@@ -126,21 +118,91 @@ async function contributions() {
         Date.parse(today),
     ) <= 86400000,
   );
-  save("calendar.json", data);
+  return { ...data, date: today };
 }
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
-  for (const task of process.argv.includes("--github")
-    ? [contributions, github]
-    : [leetcode, contributions, github]) {
-    try {
-      await task();
-      console.log(task.name, "updated", today);
-    } catch (error) {
-      console.warn(task.name, "retaining dated snapshot", error.message);
-      if (!process.argv.includes("--github")) process.exitCode = 1;
+
+function validDay(date) {
+  assert(/^\d{4}-\d\d-\d\d$/.test(date) && day(Date.parse(date)) === date && date <= today);
+}
+const integer = n => Number.isSafeInteger(n) && n >= 0;
+const plain = s => typeof s === "string" && s.length > 0 && !/[<>"&]/.test(s);
+
+export function validate(file, data) {
+  validDay(data.date);
+  if (file === "calendar.json") {
+    validDay(data.start);
+    assert(data.counts.length >= 365 && data.counts.length <= 371);
+    assert(data.counts.every(integer) && /^[0-4]+$/.test(data.levels));
+    assert.equal(data.levels.length, data.counts.length);
+    assert(Math.abs(Date.parse(data.start) + (data.counts.length-1)*86400000 - Date.parse(data.date)) <= 86400000);
+  } else if (file === "languages.json") {
+    assert(data.languages.length && data.repos.length);
+    for (const [lang, bytes] of data.languages) assert(plain(lang) && integer(bytes) && bytes > 0);
+    for (const r of data.repos) {
+      validDay(r.date);
+      assert(typeof r.name === "string" && /^[\w.-]+$/.test(r.name));
+      assert(r.language === null || plain(r.language));
+    }
+  } else {
+    assert.equal(file, "practice.json");
+    const counts = ["Easy","Medium","Hard"].map(k => data.difficulty[k]);
+    assert(counts.every(integer) && data.solved === counts.reduce((a,b)=>a+b) && data.solved > 0);
+    assert.equal(Object.keys(data.difficulty).length, 3);
+    assert(data.contests.length && data.awards.length);
+    for (const group of [data.contests, data.awards]) {
+      let previous = "";
+      for (const record of group) {
+        validDay(record.date);
+        assert(record.date >= previous && record.date <= data.date && plain(record.title));
+        previous = record.date;
+      }
+    }
+    for (const c of data.contests) {
+      assert([c.rank,c.rating,c.total,c.solved].every(integer));
+      assert(c.rank && c.rating && c.total && c.solved <= c.total);
+    }
+  }
+  return data;
+}
+
+// A fresh Actions checkout can be older than last Monday's successful deployment.
+async function fallback(file) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  try {
+    const response = await request("https://hitpragya.github.io/" + file);
+    const last = validate(file, await response.json());
+    if (last.date >= read(file).date) save(file, last);
+  } catch {
+    console.warn("Using checked-in backup for", file);
+  }
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const arg = process.argv.indexOf("--import");
+  if (arg !== -1) {
+    const file = "practice.json";
+    const input = read(process.argv[arg+1]);
+    // Only import public display fields, never account metadata.
+    const next = validate(file, {
+      date: input.date, solved: input.solved,
+      difficulty: Object.fromEntries(["Easy","Medium","Hard"].map(k => [k, input.difficulty[k]])),
+      contests: input.contests.map(({date,title,rating,rank,solved,total}) => ({date,title,rating,rank,solved,total})),
+      awards: input.awards.map(({date,title}) => ({date,title})),
+    });
+    const old = read(file);
+    assert(next.date >= old.date && next.contests.length >= old.contests.length &&
+      next.solved >= old.solved && next.awards.length >= old.awards.length, "Incomplete or older snapshot");
+    save(file, next);
+    console.log("Imported verified practice data dated", next.date);
+  } else {
+    for (const [file, task] of [["calendar.json",contributions],["languages.json",github]]) {
+      try {
+        save(file, validate(file, await task()));
+        console.log(file, "updated", today);
+      } catch (error) {
+        await fallback(file);
+        console.warn(file, "retained", read(file).date, error.message);
+        if (!process.argv.includes("--github")) process.exitCode = 1;
+      }
     }
   }
 }

@@ -103,12 +103,13 @@ function milestones() {
 export function dashboard(p, link, repos) {
   return `<h2>Problem solving<span>.</span></h2>
   <div class="dash">
-  <div class="drow"><small>LeetCode · ${p.snapshot}</small>${link(p.links.LeetCode, "LeetCode profile ↗")}</div>
+  <div class="drow"><small>LeetCode · Verified ${p.snapshot}</small>${link(p.links.LeetCode, "LeetCode profile ↗")}</div>
   <div class="dcols"><div><h3>Practice by difficulty</h3>${ring(p)}</div>
   <div><h3>${p.rating} rating <span>· ${p.contests} rated contests</span></h3>${rating()}</div></div>
   <div class="dcols dnotes"><div><small>Best finish</small><h3>Rank ${best.rank} · ${safe(best.title)}</h3><p>I solved ${best.solved} of ${best.total} problems that day. My highest rating was ${peak.rating} after ${safe(peak.title)}.</p></div>
   <div><small>Practice in C++</small><p>Most of my LeetCode solutions are in C++. In the lab, trace the code, change the input and compare how many operations each algorithm takes.</p>${link("/playground/", "Computer Science Lab ↗", "gold")}</div></div>
   <div class="drow dhead"><h3>GitHub activity</h3>${link(p.links.GitHub, "GitHub profile ↗")}</div>
+  <p>Calendar updated ${fmt(calendar.date)}</p>
   ${dates()}
   <div class="dcols dwork"><div><h3>Languages</h3><p>Share of code bytes across ${activity.repos.length} public projects, excluding forks and this site · ${fmt(activity.date)}</p>${languages()}</div>
   <div><h3>Recent pushes</h3><p>Public projects, excluding forks and this site · <span id="sync">snapshot from ${fmt(activity.date)}</span></p>${repos}</div></div>

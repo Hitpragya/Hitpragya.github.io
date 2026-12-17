@@ -103,12 +103,15 @@ export function showcase(w, index, next, github, icons) {
   <div class="gallery" role="region" aria-label="Project gallery" tabindex="0">
   ${render(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><a href="/assets/${id}.webp" aria-label="Enlarge — ${t}"><img src="/assets/${id}.webp" alt="${t}"></a><figcaption>${t}</figcaption></figure>`)}
   <div class="gallery-tools"><button class="outline" data-next>Next image →</button><button class="outline" data-prev aria-label="Previous image">←</button><output></output><button data-zoom>Enlarge ↗</button></div></div>
-  ${w.walkthrough ? `<details class="walkthrough">
-    <summary>Watch the demo · ${w.walkthrough.title}</summary>
-    <video controls playsinline preload="none" aria-label="${w.walkthrough.title}" aria-describedby="recording-description" src="/assets/${w.walkthrough.file}"></video>
+  ${w.walkthrough ? `<details class="walkthrough" id="demo">
+    <summary><img width="104" height="65" loading="lazy" alt="" class="clip-preview" src="/assets/${w.walkthrough.poster}">Watch the demo · ${w.walkthrough.title}</summary>
+    <video controls playsinline preload="none" hidden aria-label="${w.walkthrough.title}" aria-describedby="recording-description"></video>
     <p id="recording-description">Silent screen recording · ${w.walkthrough.description}</p>
     <a class="plain" href="/assets/${w.walkthrough.file}">Open recording ↗</a>
-  </details>` : ""}
+  </details>` : `<aside id="demo" class="demo-note" aria-label="Project demonstration">
+    <div><small>Video · Not yet published</small><p>${w.demoTopic}</p></div>
+    <a class="plain" href="#architecture">${w.id === "aster" ? "Try the simulation" : "Trace the system"} ↓</a>
+  </aside>`}
   <dialog id="zoom" aria-label="Full project image"><div class="zoom-tools"><button class="outline">Close ×</button><button data-back>← Previous</button><button data-forward>Next →</button></div><img alt=""><p aria-live="polite"></p></dialog>
   <h2 class="sr-heading">Project overview</h2><div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
   <div class="role"><div><small>${w.id === "peernest" ? "Shared implementation" : "My contribution"}</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>

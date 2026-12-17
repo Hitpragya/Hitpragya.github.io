@@ -10,14 +10,34 @@ const { chromium } = require("playwright");
     if (!process.argv.includes("--pdf-only")) {
       await page.goto(root);
       await page.evaluate(() => document.fonts.ready);
-      await page.addStyleTag({
-        content:
-          ".hero {padding: 28px 60px; min-height: 0; height:630px; width:1200px} .hero h1 {font-size:104px} .hero .intro p{font-size:17px} .visual{width:94%}",
+      // Render a dedicated share card without navigation, counters or page controls.
+      await page.setViewportSize({width:1200, height:630});
+      await page.evaluate(() => {
+        const heading = document.querySelector(".hero h1").cloneNode(true);
+        const portrait = document.querySelector(".photo").cloneNode(true);
+        const card = document.createElement("div");
+        card.className = "share";
+        card.innerHTML = "<div><small>Software &amp; Robotics</small><p>Computer Science · AI &amp; ML at JUIT</p><small>hitpragya.github.io</small></div>";
+        card.querySelector("p").before(heading);
+        card.append(portrait);
+        document.body.replaceChildren(card);
       });
-      await page.locator(".photo").evaluate((img) => img.decode());
-      await page
-        .locator(".hero")
-        .screenshot({ path: "assets/share-portrait.jpg", quality: 92 });
+      await page.addStyleTag({content: `
+        .share {display:flex;align-items:center;justify-content:space-between;
+          width:1200px;height:630px;padding:70px 94px;background:#0c0c0d}
+        .share * {animation:none!important}
+        .share small {color:var(--gold);font:19px Mono;letter-spacing:.12em}
+        .share h1 {font:108px/1 Display;letter-spacing:-.04em;margin:48px 0 22px}
+        .share h1 span {display:block}
+        .share h1 span+span {font-style:italic;color:var(--gold)}
+        .share p {font-size:25px;margin:0 0 48px}
+        .share img {width:350px;height:438px;object-fit:cover;outline:1px solid var(--gold);outline-offset:10px}
+      `});
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await document.querySelector(".share img").decode();
+      });
+      await page.screenshot({path:"assets/share-campus.jpg", quality:92});
     }
     if (process.argv.includes("--preview-only")) return;
     for (const slug of ["resume", "cv"]) {

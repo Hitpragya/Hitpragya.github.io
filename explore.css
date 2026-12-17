@@ -254,3 +254,27 @@
     display: none !important;
   }
 }
+
+/* Notebook controls and text-first illustrations */
+#note-tools:not([hidden]) {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+#note-tools label { display: grid; gap: 8px; flex: 1 1 210px; min-width: 0; margin: 0; }
+#note-tools :is(input,select) {
+  width: 100%; min-width: 0; height: 46px;
+  border: 1px solid var(--soft); background: var(--ink); color: var(--paper);
+  font: inherit; margin: 0; padding: 0 12px;
+}
+#note-tools output { flex-basis: 100%; font-size: 14px; color: var(--soft); }
+.book pre, .book .equation {
+  padding: 16px; background: var(--panel); color: var(--paper);
+  font: 14px/1.7 Mono; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.book code b, .book .equation { color: var(--gold); }
+.book .note-flow { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.book .note-flow li { display: flex; padding: 0; border: 0; gap: 10px; }
+.note-flow li:not(:last-child)::after { content: "→"; color: var(--gold); }

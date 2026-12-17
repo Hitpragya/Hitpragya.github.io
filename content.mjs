@@ -28,6 +28,7 @@ export const work = [
     id: "codefledge",
     walkthrough: {
       file: "library.mp4",
+      poster: "library-preview.jpg",
       title: "From search to a project brief",
       description: "I type “Realtime Chat” into Explore. The catalogue narrows to one result. Opening Realtime Chat Platform shows the JavaScript and TypeScript stack, a seven-day first version and a two-to-three-week estimate for the full build.",
     },
@@ -71,6 +72,7 @@ export const work = [
   },
   {
     id: "aster",
+    demoTopic: "Voice input and the command pipeline",
     highlights: ["Wake with a double clap", "Run voice commands on Windows"],
     title: "Aster",
     area: "Desktop software",
@@ -107,6 +109,7 @@ export const work = [
   },
   {
     id: "peernest",
+    demoTopic: "Skill matching and the request inbox",
     highlights: [
       "Filter by skill and availability",
       "Rank matches with a C++ worker",
@@ -148,6 +151,7 @@ export const work = [
   },
   {
     id: "robot",
+    demoTopic: "Hardware integration and the patrol sequence",
     highlights: [
       "Read distance scans from an RPLIDAR",
       "Test a repeatable route and buzzer alert",

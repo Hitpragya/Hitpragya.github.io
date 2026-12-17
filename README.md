@@ -1,7 +1,9 @@
 # Hitpragya Rastogi
 [Portfolio](https://hitpragya.github.io/) · [Projects](https://hitpragya.github.io/projects/) · [Playground](https://hitpragya.github.io/playground/) · [Résumé](https://hitpragya.github.io/resume/)
 
-![Portfolio preview](assets/share-portrait.jpg)
+![Portfolio preview](assets/share-campus.jpg)
+
+[Content and maintenance guide](MAINTENANCE.md) · [Recording checklist](RECORDING.md)
 
 ## Local setup
 Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run build` after edits to regenerate the static files, then refresh. Run `npm test` for the algorithm checks. The site build needs no package downloads.
@@ -9,7 +11,7 @@ Use Node.js 24. Run `npm start` and open http://127.0.0.1:4179/. Run `npm run bu
 ## Structure
 - `content.mjs` contains education, dated practice metrics, links, roles, clubs, credentials, skills, project narratives and images. Use a unique lowercase project ID and at least two images per project. Skill rows reference project IDs. The résumé and CV use the same records.
 - `dashboard.mjs` renders the charts at build time. The Pages workflow runs `node refresh.mjs --github` each Monday and on deployment. It reads the public GitHub profile calendar and repository language bytes without credentials. Failed requests leave the checked-in snapshots intact. `github.json` provides editorial summaries only. Push dates, languages and public project membership come from `languages.json`.
-- Run `node refresh.mjs` locally to update all three snapshots including LeetCode. Review the dates, run the build, regenerate **both** PDFs as described below and rebuild before publishing. The homepage, résumé and CV share `practice.json`. Only ranked appearances enter the series. Update course progress and its date manually in `content.mjs`.
+- Import your own dated LeetCode data with `node refresh.mjs --import path/to/snapshot.json` as described in MAINTENANCE.md. Regenerate both PDFs before release. The dashboard, résumé and CV use the same source.
 - `build.mjs` creates independent index pages, navigation, sitemap and crawler directives. Only static assets, browser code and generated pages enter dist. Paths assume a user site at the domain root.
 - `style.css` contains the base layout and print rules. `editorial.css` layers the screen typography, responsive sections, scroll effects and pointer interactions over that base. The campus photo is stored locally in `assets/juit-campus.webp`. `app.js` handles navigation, portrait grid, project galleries and skill links. Ctrl/Cmd K opens search. Type cpp outside an input to see layout guides.
 - `lab.js` registers the 24 Computer Science Lab lessons and records snapshots. The original numeric modes 0–4 still work. Use `run("avl", "30 10 20")` to inspect a trace in Node. No visitor code is executed.
@@ -49,7 +51,7 @@ Open `/playground/` or link directly to a lesson such as `/playground/?lesson=di
 ### Silent project recordings
 
 Place a real, privacy-reviewed screen recording in `assets/` and supply the optional
-`walkthrough` fields in `content.mjs`. Use a lowercase MP4 or WebM filename, a short
+`walkthrough` fields in `content.mjs`. Use a lowercase MP4 or WebM filename, a matching JPG or WebP poster, a short
 title and an equivalent text description. Leave the field out for projects without
 recordings. The native player loads on demand and pauses when collapsed. The first
 recording shows a search in the public CodeFledge catalogue on 17 December 2026.

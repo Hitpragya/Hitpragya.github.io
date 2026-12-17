@@ -16,7 +16,7 @@ for (const [, address] of read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
   assert(description && !descriptions.has(description), "Missing or duplicate description on "+pathname);
   descriptions.add(description);
   assert(html.includes('property="og:url" content="'+address+'"'));
-  assert(html.includes('property="og:image" content="'+root+'assets/share-portrait.jpg"'));
+  assert(html.includes('property="og:image" content="'+root+'assets/share-campus.jpg"'));
   assert(html.includes('name="twitter:card" content="summary_large_image"'));
   assert(!/\son\w+="/i.test(html), "Unexpected inline event on "+pathname);
   for(const [,set] of html.matchAll(/srcset="([^"]+)"/g)){
@@ -34,7 +34,7 @@ for (const [, address] of read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
 const schema=JSON.parse(pages.get("/").match(/<script type="application\/ld\+json">([^<]+)/)[1]);
 assert.equal(schema.mainEntity.name,profile.name);
 assert.deepEqual(schema.mainEntity.sameAs,Object.values(profile.links));
-assert(existsSync("dist/assets/share-portrait.jpg"));
+assert(existsSync("dist/assets/share-campus.jpg"));
 for (const [path, html] of pages) {
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(ref, new URL(path, root));

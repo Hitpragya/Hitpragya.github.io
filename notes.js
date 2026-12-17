@@ -14,7 +14,6 @@
     }
     form.querySelector("output").value = total ? total + (total === 1 ? " note" : " notes") : "No matches. Try clearing the filters.";
   }
-  form.hidden = false;
   form.oninput = filterNotes;
   form.onsubmit = event => event.preventDefault();
   form.onreset = () => queueMicrotask(filterNotes);

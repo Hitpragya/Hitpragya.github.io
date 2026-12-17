@@ -256,7 +256,7 @@
 }
 
 /* Notebook controls and text-first illustrations */
-#note-tools:not([hidden]) {
+#note-tools {
   display: flex;
   align-items: end;
   gap: 16px;
@@ -269,7 +269,13 @@
   border: 1px solid var(--soft); background: var(--ink); color: var(--paper);
   font: inherit; margin: 0; padding: 0 12px;
 }
-#note-tools output { flex-basis: 100%; font-size: 14px; color: var(--soft); }
+@media (scripting: none) { #note-tools { display: none; } }
+@media (max-width: 620px) {
+  .book h1 em { display: block; margin-left: 0; }
+  .book .index-links { display: grid; gap: 10px; justify-items: start; margin-bottom: 32px; }
+  .book summary small { overflow-wrap: anywhere; }
+}
+#note-tools output { min-height: 1.8em; flex-basis: 100%; font-size: 14px; color: var(--soft); }
 .book pre, .book .equation {
   padding: 16px; background: var(--panel); color: var(--paper);
   font: 14px/1.7 Mono; white-space: pre-wrap; overflow-wrap: anywhere;

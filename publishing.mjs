@@ -21,7 +21,7 @@ const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").repla
 export function highlight(code) {
   return escape(code).replace(/\b(if|int|while|else|return|for|bool|auto|const|void|double|\d+)\b/g, "<b>$1</b>");
 }
-export const tools = `<form id="note-tools" hidden>
+export const tools = `<form id="note-tools">
   <label>Search notes<input type="search" placeholder="Topic, project or phrase" autocomplete="off"></label>
   <label>Category<select><option value="">All categories</option>${categories.map(c=>`<option>${c}</option>`).join("")}</select></label>
   <button type="reset" class="outline">Clear</button>

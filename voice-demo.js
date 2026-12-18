@@ -27,21 +27,32 @@ export function startVoiceDemo(run, stop) {
     } else if (preview) level = 0.45 + 0.3 * Math.sin(time / 185);
     if (reduced.matches) level = 0;
     ctx.clearRect(0, 0, 500, 320);
-    for (let layer = 0; layer < 10; layer++) {
-      ctx.strokeStyle = "rgba(93,186,255," + (0.11 + 0.04 * layer) + ")";
-      ctx.beginPath();
-      for (let i = 0; i <= 240; i++) {
-        const angle = (i * Math.PI) / 120;
-        const phase = time * 0.002 + layer * 0.21;
-        const r =
-          95 +
-          layer * 1.4 +
-          level * 24 +
-          (6 + level * 15) * Math.sin(5 * angle + phase) +
-          4 * Math.cos(3 * angle - phase);
-        ctx.lineTo(250 + r * Math.cos(angle), 160 + r * Math.sin(angle));
+    const phase = time * 0.00036;
+    const radius = 116 + level * 16;
+    const glow = ctx.createRadialGradient(250,160,0,250,160,radius);
+    glow.addColorStop(0, "#fff6cb");
+    glow.addColorStop(.055, "#ffaf48");
+    glow.addColorStop(.26, "#e56c1844");
+    glow.addColorStop(1, "#db691400");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0,0,500,320);
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      const angle = phase + i * Math.PI / 4;
+      const minor = radius * (.27 + level * .14);
+      for (let j = -1; j <= 1; j++) {
+        ctx.strokeStyle = j ? "#ff9b353b" : "#ffb24eac";
+        ctx.beginPath();
+        ctx.ellipse(250,160,radius + j * 3,minor + j * 3,angle,0,2 * Math.PI);
+        ctx.stroke();
       }
-      ctx.stroke();
+      const x = radius * Math.cos(phase * 5 + i);
+      const y = minor * Math.sin(phase * 5 + i);
+      ctx.fillStyle = "#ffe1aa";
+      ctx.beginPath();
+      ctx.arc(250 + x * Math.cos(angle) - y * Math.sin(angle),
+        160 + x * Math.sin(angle) + y * Math.cos(angle), 2 + level * 2, 0, 2 * Math.PI);
+      ctx.fill();
     }
     if (!reduced.matches && (preview || analyser))
       frame = requestAnimationFrame(paint);
@@ -56,7 +67,7 @@ export function startVoiceDemo(run, stop) {
     stream?.getTracks().forEach((track) => track.stop());
     context?.close().catch(() => {});
     stream = context = analyser = samples = null;
-    mic.textContent = "Use mic for ring";
+    mic.textContent = "Use mic for orbit";
     state.textContent = "Microphone off.";
     refresh();
   }

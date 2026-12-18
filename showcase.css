@@ -22,7 +22,7 @@
   color: var(--paper);
 }
 .card[data-case="aster"] .screen {
-  background-color: #08101d;
+  background-color: #100e0d;
 }
 .card[data-case="peernest"] .screen {
   background-color: #201c27;
@@ -59,8 +59,8 @@
   --surface: #15192a;
 }
 [data-case="aster"] {
-  --accent: #83ceff;
-  --surface: #081421;
+  --accent: #ffbf72;
+  --surface: #12100e;
 }
 [data-case="peernest"] {
   --accent: #ceb6fd;
@@ -456,4 +456,22 @@
   .case .gallery {
     margin-top: 30px;
   }
+}
+
+.aster-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);
+  gap: clamp(32px, 7vw, 112px);
+  align-items: center;
+  margin-block: clamp(48px, 8vw, 104px);
+  padding-block: 48px;
+  border-block: var(--hairline);
+}
+.aster-desktop h2 { margin: 12px 0 24px; }
+.aster-desktop h3 { margin-top: 30px; }
+.aster-desktop img { display: block; max-width: 100%; height: auto; }
+.aster-desktop div img { width: min(100%, 440px); margin-top: 24px; }
+.aster-desktop a { width: min(100%, 368px); margin: auto; cursor: zoom-in; }
+@media (max-width: 760px) {
+  .aster-desktop { grid-template-columns: 1fr; }
 }

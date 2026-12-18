@@ -53,18 +53,35 @@ function planningExample() {
     [0.8, "Advanced"],
   ])}<output></output></div></div>`;
 }
+function asterDesktop() {
+  return `<div id="desktop" class="aster-desktop">
+    <div><small>Windows app · Interface captures</small>
+      <h2>Beside my work<span>.</span></h2>
+      <p>When I’m writing code, I press F10 to shrink Aster to a floating bar. I can still see whether the microphone is active and reopen the full window.</p>
+      <img loading="lazy" src="/assets/aster-mini.webp" alt="Aster’s floating bar in standby with microphone, sidebar, expand and quit controls">
+      <h3>What can Aster see?</h3>
+      <p>Ctrl + Alt + S opens the sidebar. I can approve a one-time read of a selection or up to 3,000 characters of visible browser text. I can check the text before asking a question. Images and live area sharing have separate controls.</p>
+      <p>The window and sidebar each have three backgrounds. I use clear glass over a quiet desktop and solid over dense text. Ctrl + Alt + X stops pending work, mutes the mic and clears the sidebar capture.</p>
+      <h3>Where did that answer come from?</h3>
+      <p>I choose the files to index. Aster encrypts excerpts on my Windows account, ranks them by matching words and passes up to three to the local model. It lists filenames and text offsets so I can check the answer. A question with different wording can miss a relevant passage.</p>
+      <p>From the command finder, I can also review Git changes, draft tests, make a quiz from notes or check my internship applications.</p>
+    </div>
+    <a href="/assets/aster-side.webp"><img loading="lazy" src="/assets/aster-side.webp" alt="Open full-size sidebar capture showing the amber waveform, sharing options and no screen shared"></a>
+  </div>`;
+}
+
 function example(id) {
   if (id === "aster")
     return `<div class="voice">
     <canvas width="500" height="320" aria-hidden="true"></canvas>
-    <div><small>Browser simulation</small><h3>Try a spoken phrase</h3>
-    <p>Choose a sample to follow its path. The optional mic drives the ring locally for 15 seconds. No audio is saved, uploaded or transcribed. No desktop commands run.</p>
+    <div><small>Browser simulation</small><h3>Follow a sample command</h3>
+    <p>Choose a sample to follow its path. The optional mic drives the amber orbit locally for 15 seconds. No audio is saved, uploaded or transcribed. No desktop commands run.</p>
     ${controls("Sample command", [
       ["Open calculator", "Open the calculator"],
       ["Start a five-minute timer", "Set the timer for five minutes"],
       ["Open Spotify", "Spotify kholo"],
     ])}
-    <div class="buttons"><button class="gold" id="sample">Run sample</button><button class="outline" id="mic">Use mic for ring</button></div>
+    <div class="buttons"><button class="gold" id="sample">Run sample</button><button class="outline" id="mic">Use mic for orbit</button></div>
     <output id="voice-state">Choose Run sample to begin.</output><output id="mic-state"></output></div></div>`;
   if (id === "robot")
     return `<aside class="field-note"><small>Test observation</small><h3>What changed on a turn?</h3><p>Even in the same room, a turn changed the scanner’s viewpoint. Testing the drives separately gave us a way to reproduce that change before interpreting a full run.</p></aside>`;
@@ -115,6 +132,7 @@ export function showcase(w, index, next, github, icons) {
   <dialog id="zoom" aria-label="Full project image"><div class="zoom-tools"><button class="outline">Close ×</button><button data-back>← Previous</button><button data-forward>Next →</button></div><img alt=""><p aria-live="polite"></p></dialog>
   <h2 class="sr-heading">Project overview</h2><div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
   <div class="role"><div><small>${w.id === "peernest" ? "Shared implementation" : "My contribution"}</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
+  ${w.id === "aster" ? asterDesktop() : ""}
   <div id="architecture"><small>Interactive architecture</small><h2>${data.title}</h2>
   ${w.id === "codefledge" ? '<div class="catalogue"><div><b>143</b>Original projects</div><div><b>7</b>Test bench projects</div><div><b>2,080</b>Practice briefs</div></div>' : ""}
   ${w.id === "aster" ? example(w.id) : ""}

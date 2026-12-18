@@ -16,8 +16,8 @@ const projectNotes = {
     "Broke scoring ties by favouring projects with fewer missing skills. Grouped related practice briefs so variations of one idea don’t fill the shortlist. Used Supabase Auth and PostgreSQL to save progress for signed-in students.",
   ],
   aster: [
-    "Built a Windows assistant in C# and WPF. Connected a double-clap detector to local Whisper transcription and desktop commands.",
-    "Used quiet audio frames to detect the end of a request and discarded draft transcripts when speech resumed. I’m testing mixed Hindi and English commands.",
+    "Built a C# and WPF assistant with double-clap activation, local Whisper transcription and Windows commands.",
+    "Added permission-based browser text reading and encrypted note search with source references. Cancelled draft transcripts when speech resumed.",
   ],
   peernest: [
     "Co-developed a student directory with Mohd Saif. Connected React and Express to PostgreSQL and a C++17 worker that indexes students by skill.",

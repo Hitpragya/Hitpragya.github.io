@@ -21,7 +21,7 @@ export const profile = {
   learning:
     "I’m studying graph algorithms and dynamic programming in C++ alongside my AI and machine learning coursework.",
   building:
-    "I’m tuning Aster’s voice controls for Hindi and English, and measuring how much work its animation leaves for speech recognition.",
+    "I’m testing how Aster handles pauses in Hindi and English commands. I’ve also added a sidebar for questions about selected text and a searchable library for my notes.",
 };
 export const work = [
   {
@@ -72,21 +72,21 @@ export const work = [
   },
   {
     id: "aster",
-    demoTopic: "Voice input and the command pipeline",
-    highlights: ["Wake with a double clap", "Run voice commands on Windows"],
+    demoTopic: "From a double clap to a Windows command, then a question about selected text",
+    highlights: ["Wake with a double clap", "Ask about a selected passage"],
     title: "Aster",
     area: "Desktop software",
     tag: "C# / WPF / Local AI",
     images: [
-      ["aster", "Voice-reactive particle view"],
-      ["session", "Conversation panel in listening mode"],
+      ["aster", "The amber voice interface in standby with quick actions and device readings"],
+      ["session", "The command finder with pinned actions for notes, Git changes and clap calibration"],
     ],
     summary:
-      "A Windows voice assistant that wakes to a double clap and listens for Hindi and English commands.",
+      "My Windows assistant takes voice commands, explains text I share and answers questions from an encrypted library of my notes.",
     problem:
       "If I have to reach for the mouse to start listening and again to send a command, a voice assistant interrupts my work.",
     solution:
-      "Aster listens for a wake signal, greets me, detects the end of a phrase and responds. I can keep a floating view open while working, set a focus timer or ask a follow-up.",
+      "I can clap twice, say “Spotify kholo” and pause. Aster submits the phrase when I stop speaking. When I’m reading, I can open a sidebar and ask about a passage without leaving the page.",
     architecture: [
       [
         "Microphone",
@@ -102,7 +102,7 @@ export const work = [
       ],
     ],
     decision:
-      "Separate pause lengths make it possible to trade a quicker reply for more thinking time. A new phrase cancels a pending submission.",
+      "I made the pause adjustable. The quick setting waits 480 ms, balanced waits 680 ms and long waits 1,100 ms. If I start speaking again, Aster drops the unfinished draft.",
     lesson:
       "The first animation drew thousands of lines on the UI thread. Replacing the mesh with a reusable particle texture made it easier to keep the interface responsive while listening. Recognition in noisy rooms is still a work in progress.",
     source: "Local Windows application",

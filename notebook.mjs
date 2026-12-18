@@ -108,6 +108,12 @@ export const log = [
     "I connected rated contest history and public contributions to my practice dashboard.",
     "/#coding",
   ],
+  [
+    "18 Dec 2026",
+    "aster",
+    "I added a sidebar for selected text, an encrypted notes library and adjustable glass backgrounds. I can switch to a solid panel over a busy page.",
+    "/projects/aster/#desktop",
+  ],
 ];
 const titles = {
   practice: "Practice",

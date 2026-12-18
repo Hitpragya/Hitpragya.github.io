@@ -68,7 +68,7 @@ const links = list(Object.entries(p.links), ([key, url]) =>
 
 // Natural sizes keep the case studies and timeline stable before lazy images load.
 const sizes = {
-  aster:[1130,700], session:[1130,700], board:[1400,900], peer:[1400,900],
+  aster:[1130,700], "aster-side":[400,852], "aster-mini":[440,64], session:[1130,700], board:[1400,900], peer:[1400,900],
   studio:[1360,900], explore:[1360,900], robot:[1362,1100], lidar:[1523,1100],
   "juit-campus":[1400,622], linux:[1348,613], python:[1360,655]
 };

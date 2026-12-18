@@ -44,12 +44,12 @@ export const engineering = {
       "Supplies audio frames from the selected input device.",
       "Checks clap timing and watches for quiet frames at the end of speech.",
       "Transcribes the recorded phrase locally. A resumed phrase can invalidate an early draft.",
-      "Routes recognised commands to supported desktop actions.",
+      "Handles supported actions, including timers and local library searches. Screen reads require a separate approval.",
     ],
     feature: "Try a voice command",
     title: "From two claps to a command",
-    role: "I built the Windows interface and connected the microphone, clap detector, local transcription and command handling. I tuned the end-of-speech logic for the way I pause between words.",
-    tools: "C#, WPF, local Whisper CLI and Windows audio input",
+    role: "I wired the clap detector to local transcription and Windows commands. I built three WPF views around the same session and added a permission check before the sidebar reads browser text.",
+    tools: "C#, WPF, Whisper CLI, Windows UI Automation and Windows data protection (DPAPI)",
     algorithm:
       "A running estimate of background noise helps distinguish a sharp peak from steady sound. The detector checks the timing of two peaks. After wake-up, quiet frames mark a possible end of speech.",
     compromise:

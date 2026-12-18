@@ -220,7 +220,7 @@ export const chapters = [
         "In development",
         "Teaching Aster when to listen",
         "Windows voice assistant · Hindi and English",
-        "My first test was simple. Could I clap twice, speak a command and get a response without touching the keyboard? Aster sometimes missed the claps or misheard the name of an app. I’m working on speech recognition and keeping the animation light enough to leave room for listening.",
+        "My first test was simple. Could I clap twice, speak a command and get a response without touching the keyboard? Aster sometimes missed the claps or misheard the name of an app. I added adjustable pauses and a floating bar so I could keep working while Aster listened. I’m still testing mixed Hindi and English in noisy rooms.",
         [["/projects/aster/", "Try the voice interface"]],
         project("aster", 1),
       ),

@@ -223,3 +223,10 @@ if ($("#scan")) {
   const { setupScan } = await import("./scan.js");
   setupScan($("#scan"));
 }
+
+const benchmark = $("#benchmark");
+benchmark?.addEventListener("change", () => {
+  const [full, partial] = benchmark.value.split(",").map(Number);
+  $("#median").textContent = "Median lookup · Full sort " + full.toFixed(2) +
+    " ms · Partial sort " + partial.toFixed(2) + " ms";
+});

@@ -1,3 +1,5 @@
+import { engineering } from "./engineering.mjs";
+import {asterPage} from "./aster.mjs";
 import {career} from "./career.mjs";
 import {notebook} from "./notebook.mjs";
 import {palette,map,shortcuts,skillPicker,terminalLinks} from "./explore.mjs";
@@ -38,7 +40,7 @@ for (const path of [
   "editorial.css",
   "showcase.css",
   "showcase.js",
-  "voice-demo.js",
+  "voice-demo.js","aster.js","aster.css",
   "scan.js",
   "journey.js",
   "journey.css",
@@ -96,7 +98,7 @@ function page(
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Hitpragya Rastogi</title><meta name="description" content="${desc}"><link rel="canonical" href="${root + slug}"><meta property="og:site_name" content="Hitpragya Rastogi"><meta property="og:title" content="${title} · Hitpragya Rastogi"><meta property="og:description" content="${desc}"><meta property="og:image" content="${root}assets/share-campus.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta name="twitter:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${root}assets/share-campus.jpg"><meta name="twitter:title" content="${title} · Hitpragya Rastogi"><meta name="twitter:description" content="${desc}"><meta property="og:image:alt" content="Hitpragya Rastogi, software and robotics portfolio"><meta property="og:type" content="website"><meta name="author" content="Hitpragya Rastogi">
 ${slug === "" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProfilePage", url: root, mainEntity: { "@type": "Person", name: p.name, url: root, image: root + "assets/portrait-campus.webp", sameAs: Object.values(p.links), affiliation: { "@type": "CollegeOrUniversity", name: p.university } } })}</script>` : ""}
-<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen">${work.some(w=>slug==="projects/"+w.id+"/")?'<link rel="stylesheet" href="/showcase.css" media="screen">':""}${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}${slug==="notebook/"?'<link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-italic.woff2"><link rel="preload" as="font" crossorigin href="/assets/ibm-plex-mono-latin-400-normal.woff2">':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
+<meta property="og:url" content="${root + slug}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0c0d"><link rel="icon" href="/assets/hr.svg"><link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-normal.woff2"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css" media="screen">${slug==="aster/"?'<link rel="stylesheet" href="/aster.css">':work.some(w=>slug==="projects/"+w.id+"/")?'<link rel="stylesheet" href="/showcase.css" media="screen">':""}${slug===""?'<link rel="stylesheet" href="/journey.css"><script defer src="/journey.js"></script><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>':""}${slug==="notebook/"?'<link rel="preload" as="font" crossorigin href="/assets/newsreader-latin-400-italic.woff2"><link rel="preload" as="font" crossorigin href="/assets/ibm-plex-mono-latin-400-normal.woff2">':""}<link rel="stylesheet" href="/explore.css">${["resume/","cv/"].includes(slug)?'<link rel="stylesheet" href="/career.css">':""}<script defer src="/app.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="/" aria-label="Hitpragya Rastogi home"><img width="48" height="48" alt="HR" src="/assets/hr.svg"></a>
 <nav id="primary" aria-label="Main">${list(Object.entries(nav), ([name, url]) => link(url, name))}</nav>
@@ -203,6 +205,11 @@ work.forEach((w, i) =>
     w.summary,
   ),
 );
+for (const w of work) {
+  const notes = [w.title, w.summary, engineering[w.id].role, w.problem, w.solution,
+    w.decision, w.lesson, w.url, root + "projects/" + w.id + "/"];
+  save("projects/" + w.id + "/notes.txt", notes.filter(Boolean).join("\n\n") + "\n");
+}
 for (const full of [false, true])
   page(
     full ? "cv/" : "resume/",
@@ -210,6 +217,7 @@ for (const full of [false, true])
     career(full),
     full ? "Hitpragya Rastogi’s detailed CV with projects, robotics internship, technical coursework, campus roles and certificates." : "One-page résumé for Hitpragya Rastogi, a second-year CSE student specialising in AI and machine learning at JUIT. Preview, print or download.",
   );
+page("aster/","Aster for Windows",asterPage,"Explore Aster, a personal Windows voice assistant with local transcription, encrypted note search and opt-in browser reading.");
 page("notebook/", "Engineering notebook", notebook, "Notes on project architecture, algorithms and lessons from building software and robots at JUIT.");
 page(
   "playground/",

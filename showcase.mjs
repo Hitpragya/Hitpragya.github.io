@@ -56,7 +56,7 @@ function planningExample() {
 function asterDesktop() {
   return `<div id="desktop" class="aster-desktop">
     <div><small>Windows app · Interface captures</small>
-      <h2>Beside my work<span>.</span></h2>
+      <h2>Beside my work<span>.</span></h2><a class="plain" href="/aster/">Explore Aster and browse commands ↗</a>
       <p>When I’m writing code, I press F10 to shrink Aster to a floating bar. I can still see whether the microphone is active and reopen the full window.</p>
       <img loading="lazy" src="/assets/aster-mini.webp" alt="Aster’s floating bar in standby with microphone, sidebar, expand and quit controls">
       <h3>What can Aster see?</h3>
@@ -70,7 +70,7 @@ function asterDesktop() {
   </div>`;
 }
 
-function example(id) {
+export function example(id) {
   if (id === "aster")
     return `<div class="voice">
     <canvas width="500" height="320" aria-hidden="true"></canvas>
@@ -129,6 +129,7 @@ export function showcase(w, index, next, github, icons) {
   return `<section class="case" data-case="${w.id}"><div class="row"><a href="/projects/">← All projects</a><small>0${index + 1} / ${w.area}</small></div>
   <h1>${w.title}<span>.</span></h1><p class="lead">${w.summary}</p><small>${w.tag}</small>
   <div class="buttons"><a class="gold" href="#architecture">${data.feature} ↓</a>${w.url ? `<a href="${w.url}">Live demo ↗</a>` : ""}${w.repo ? `<a href="${github}/${w.repo}">GitHub ↗</a>` : w.source}
+  <a download="${w.id}-notes.txt" href="/projects/${w.id}/notes.txt">Download project notes ↓</a>
   ${w.id === "codefledge" ? `<a href="${github}/BuildWise-AI">Original BuildWise repository ↗</a>` : ""}</div>
   <div id="gallery" class="gallery" role="region" aria-label="Project gallery" tabindex="0">
   ${render(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><a href="/assets/${id}.webp" aria-label="Enlarge — ${t}"><img src="/assets/${id}.webp" alt="${t}"></a><figcaption>${t}</figcaption></figure>`)}
@@ -146,7 +147,13 @@ export function showcase(w, index, next, github, icons) {
   <h2 class="sr-heading">Project overview</h2><div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
   <div class="role"><div><small>${w.id === "peernest" ? "Shared implementation" : "My contribution"}</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
   ${w.id === "aster" ? asterDesktop() : ""}
-  ${w.id === "peernest" ? `<aside class="field-note"><small>Local C++ benchmark · 18 Dec 2026</small><h3>Returning ten matches</h3><p>I compared the original full sort with partial sorting and copying only the returned profiles. With 50,000 synthetic matches, median lookup time fell from 180.07 ms to 63.99 ms. At 10,000 matches it fell from 25.15 ms to 5.84 ms.</p><p>I timed 11 runs after two warm-ups per version using C++17 and GCC -O2 on my laptop. These figures exclude loading the student store, the database and network requests.</p><a class="plain" href="https://github.com/Hitpragya/PeerNest/blob/b4ba0dcc89a77370995a04f4ee64d8e14e0c58ec/engine/tests/benchmark.cpp">Inspect the benchmark ↗</a></aside>` : ""}
+  ${w.id === "peernest" ? `<aside class="field-note"><small>Local C++ benchmark · 18 Dec 2026</small><h3>Returning ten matches</h3><p>I compared the original full sort with partial sorting and copying only the returned profiles. The measurements use synthetic profiles.</p>
+  <label>Synthetic matches <select id="benchmark">
+    <option value="1.3299,0.506">1,000</option>
+    <option value="25.1463,5.8428">10,000</option>
+    <option selected value="180.07,63.9948">50,000</option>
+  </select></label>
+  <p><output for="benchmark" id="median">Median lookup · Full sort 180.07 ms · Partial sort 63.99 ms</output></p><p>I timed 11 runs after two warm-ups per version using C++17 and GCC -O2 on my laptop. These figures exclude loading the student store, the database and network requests.</p><a class="plain" href="https://github.com/Hitpragya/PeerNest/blob/b4ba0dcc89a77370995a04f4ee64d8e14e0c58ec/engine/tests/benchmark.cpp">Inspect the benchmark ↗</a></aside>` : ""}
   <div id="architecture"><small>Interactive architecture</small><h2>${data.title}</h2>
   ${w.id === "codefledge" ? '<div class="catalogue"><div><b>143</b>Original projects</div><div><b>7</b>Test bench projects</div><div><b>2,080</b>Practice briefs</div></div>' : ""}
   ${w.id === "aster" ? example(w.id) : ""}

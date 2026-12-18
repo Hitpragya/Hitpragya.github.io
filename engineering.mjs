@@ -9,7 +9,7 @@ export const engineering = {
     ],
     feature: "Score a project",
     title: "From 2,230 entries to a first release",
-    role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope.",
+    role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope. I added a downloadable study plan for one to seven days, a way to hide and restore suggestions, and an optional check for common files at the root of a public GitHub repository.",
     tools: "React, TypeScript, Supabase Auth and PostgreSQL",
     algorithm:
       "The ranker matches required skills against a prepared profile, adds language, goal and year bonuses, then sorts by score. On a tie, the project with fewer missing skills comes first.",
@@ -87,7 +87,7 @@ export const engineering = {
     ],
     feature: "Compare matches",
     title: "A request through four components",
-    role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory.",
+    role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory. I added saved filters and shortlists on this device. Once two students accept a request, they can exchange messages and endorse each other. Either can block or report an account.",
     tools:
       "React, TanStack Start, Express, Node.js, C++17, Neon PostgreSQL, Vercel and Render",
     algorithm:

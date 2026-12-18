@@ -1,0 +1,20 @@
+.aster-site{--gold:#ffbd70;--accent:var(--gold);--paper:#fff7ea}
+.aster-site section{padding:clamp(40px,7vw,96px) 0;border-bottom:var(--hairline);scroll-margin-top:76px}
+.as-hero,.as-split,.aster-site .voice {display:grid;align-items:center;grid-template-columns: .86fr 1.14fr;gap:clamp(24px,4vw,68px)}
+.as-hero h1{font-size:clamp(80px,11vw,164px);letter-spacing:-.065em;line-height:1;margin:22px 0}
+.aster-site h2{font-size:clamp(38px,5vw,72px);line-height:1.1;margin:20px 0}
+.aster-site p{line-height:1.7;max-width:60ch}
+.aster-site .buttons{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:24px 0}
+.aster-site img,.aster-site video,.aster-site canvas{display:block;width:100%;height:auto}
+.as-art{padding:12% 0;background:radial-gradient(ellipse,#9c4b1f44,transparent 68%)}
+.as-art img:last-child{width:66%;margin:-3% auto 0;position:relative}
+.as-split{grid-template-columns:1.35fr .65fr}
+.as-split>img{max-width:340px;justify-self:center}
+.aster-site video{aspect-ratio:1130/700;margin-top:30px;border:var(--hairline);border-radius:14px}
+.aster-site kbd{font:13px Mono,monospace;color:var(--gold)}
+.aster-site summary{cursor:pointer;padding:17px 0;color:var(--gold)}
+.aster-site details{border-bottom:var(--hairline)}
+.aster-site li{margin:10px 0}
+.aster-site output,.aster-site label{display:block;margin-top:10px;font-size:14px}
+.aster-site :is(input,select){display:block;color:var(--paper);background:#141312;max-width:100%;width:100%;border:1px solid #807461;padding:14px;margin:10px 0}
+@media(max-width:800px){.as-split,.as-hero,.aster-site .voice{grid-template-columns:minmax(0,1fr)}.as-art{padding:0}}

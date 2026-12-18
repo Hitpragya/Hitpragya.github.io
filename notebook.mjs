@@ -114,6 +114,24 @@ export const log = [
     "I added a sidebar for selected text, an encrypted notes library and adjustable glass backgrounds. I can switch to a solid panel over a busy page.",
     "/projects/aster/#desktop",
   ],
+  [
+    "18 Dec 2026",
+    "codefledge",
+    "I split a recommended project into study days and added an export so a student can keep the plan offline.",
+    "/projects/codefledge/",
+  ],
+  [
+    "18 Dec 2026",
+    "peernest",
+    "I added a conversation to each accepted request and tested that blocking cuts off access in both directions.",
+    "/projects/peernest/",
+  ],
+  [
+    "18 Dec 2026",
+    "aster",
+    "I published Aster’s command guide with a browser preview that lets visitors try the voice interface without installing the Windows app.",
+    "/aster/",
+  ],
 ];
 const titles = {
   practice: "Practice",

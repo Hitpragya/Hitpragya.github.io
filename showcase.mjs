@@ -146,6 +146,7 @@ export function showcase(w, index, next, github, icons) {
   <h2 class="sr-heading">Project overview</h2><div class="pair"><div><h3>Problem</h3><p>${w.problem}</p></div><div><h3>Solution</h3><p>${w.solution}</p></div></div>
   <div class="role"><div><small>${w.id === "peernest" ? "Shared implementation" : "My contribution"}</small><p>${data.role}</p>${w.team ? `<p>Team · ${w.team}</p>` : ""}</div><div><small>Implementation</small><p>${data.tools}</p><p>${data.algorithm}</p></div></div>
   ${w.id === "aster" ? asterDesktop() : ""}
+  ${w.id === "peernest" ? `<aside class="field-note"><small>Local C++ benchmark · 18 Dec 2026</small><h3>Returning ten matches</h3><p>I compared the original full sort with partial sorting and copying only the returned profiles. With 50,000 synthetic matches, median lookup time fell from 180.07 ms to 63.99 ms. At 10,000 matches it fell from 25.15 ms to 5.84 ms.</p><p>I timed 11 runs after two warm-ups per version using C++17 and GCC -O2 on my laptop. These figures exclude loading the student store, the database and network requests.</p><a class="plain" href="https://github.com/Hitpragya/PeerNest/blob/b4ba0dcc89a77370995a04f4ee64d8e14e0c58ec/engine/tests/benchmark.cpp">Inspect the benchmark ↗</a></aside>` : ""}
   <div id="architecture"><small>Interactive architecture</small><h2>${data.title}</h2>
   ${w.id === "codefledge" ? '<div class="catalogue"><div><b>143</b>Original projects</div><div><b>7</b>Test bench projects</div><div><b>2,080</b>Practice briefs</div></div>' : ""}
   ${w.id === "aster" ? example(w.id) : ""}

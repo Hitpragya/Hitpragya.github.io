@@ -72,6 +72,12 @@ export const work = [
   },
   {
     id: "aster",
+    walkthrough: {
+      file: "aster-finder.mp4",
+      poster: "aster-finder.jpg",
+      title: "Finding library and Git tools",
+      description: "An automated walkthrough of my Windows app opens the command finder and filters its actions by library, then Git. It shows the interface with the microphone off. No files are opened or commands executed.",
+    },
     demoTopic: "From a double clap to a Windows command, then a question about selected text",
     highlights: ["Wake with a double clap", "Ask about a selected passage"],
     title: "Aster",

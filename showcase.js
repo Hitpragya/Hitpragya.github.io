@@ -4,7 +4,13 @@ const all = (selector) => [...document.querySelectorAll(selector)];
 const gallery = $(".gallery");
 const figures = all(".gallery figure");
 const zoom = $("#zoom");
-let slide = 0;
+const imageLink = $("[data-image-link]");
+function readSlide() {
+  const n = Number(new URLSearchParams(location.search).get("image"));
+  return Number.isInteger(n) && n > 0 && n <= figures.length ? n - 1 : 0;
+}
+let slide = readSlide();
+
 const recording = $(".walkthrough");
 recording?.addEventListener("toggle", () => {
   const video = recording.querySelector("video");
@@ -21,6 +27,7 @@ $("#zoom [data-forward]").onclick = () => showImage(1);
 function showImage(delta) {
   slide = (slide + delta + figures.length) % figures.length;
   figures.forEach((figure, i) => (figure.hidden = i !== slide));
+  imageLink.href = "?image=" + (slide + 1) + "#gallery";
   const current = figures[slide].querySelector("img");
   $(".gallery output").textContent = slide + 1 + " / " + figures.length;
   if (zoom.open) {
@@ -210,4 +217,9 @@ if (plan.length) {
 if ($(".voice")) {
   const { startVoiceDemo } = await import("./voice-demo.js");
   startVoiceDemo(run, stop);
+}
+
+if ($("#scan")) {
+  const { setupScan } = await import("./scan.js");
+  setupScan($("#scan"));
 }

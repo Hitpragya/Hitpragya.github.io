@@ -84,7 +84,20 @@ function example(id) {
     <div class="buttons"><button class="gold" id="sample">Run sample</button><button class="outline" id="mic">Use mic for orbit</button></div>
     <output id="voice-state">Choose Run sample to begin.</output><output id="mic-state"></output></div></div>`;
   if (id === "robot")
-    return `<aside class="field-note"><small>Test observation</small><h3>What changed on a turn?</h3><p>Even in the same room, a turn changed the scanner’s viewpoint. Testing the drives separately gave us a way to reproduce that change before interpreting a full run.</p></aside>`;
+    return `<div class="scan-view" id="scan">
+    <div><small>Offline tool · Synthetic example</small><h3>Inspect a LiDAR scan</h3>
+    <p>Paste one LaserScan message as JSON. Use radians for angles, metres for ranges and null for missing returns. The plot skips readings outside the sensor limits and circles the nearest valid return.</p>
+    <label for="scan-data">Scan JSON</label>
+    <textarea id="scan-data" spellcheck="false" autocomplete="off" maxlength="400000" rows="7">{
+  "angle_min": -1.5, "angle_increment": 0.15,
+  "range_min": 0.12, "range_max": 8,
+  "ranges": [2.2,2,1.9,1.8,null,2.7,2.5,2.4,2.3,2.2,2.2,2.2,2.3,0.9,0.8,1,2.8,3,3.4,9,3.8]
+}</textarea>
+    <div class="buttons"><button data-draw class="gold">Plot scan</button><button data-reset class="outline">Reset example</button></div>
+    <output aria-live="polite"></output></div>
+    <div><canvas width="480" height="480" aria-label="Top view with the sensor at the centre and forward at the top"></canvas>
+    <p>Processed in this tab. This tool has no connection to the motors. A missing return does not establish free space.</p></div>
+  </div><aside class="field-note"><small>Test observation</small><h3>What changed on a turn?</h3><p>Even in the same room, a turn changed the scanner’s viewpoint. Testing the drives separately gave us a way to reproduce that change before interpreting a full run.</p></aside>`;
   const count = [
     [0, "None"],
     [1, "One"],
@@ -117,9 +130,9 @@ export function showcase(w, index, next, github, icons) {
   <h1>${w.title}<span>.</span></h1><p class="lead">${w.summary}</p><small>${w.tag}</small>
   <div class="buttons"><a class="gold" href="#architecture">${data.feature} ↓</a>${w.url ? `<a href="${w.url}">Live demo ↗</a>` : ""}${w.repo ? `<a href="${github}/${w.repo}">GitHub ↗</a>` : w.source}
   ${w.id === "codefledge" ? `<a href="${github}/BuildWise-AI">Original BuildWise repository ↗</a>` : ""}</div>
-  <div class="gallery" role="region" aria-label="Project gallery" tabindex="0">
+  <div id="gallery" class="gallery" role="region" aria-label="Project gallery" tabindex="0">
   ${render(w.images, ([id, t], j) => `<figure ${j ? "hidden" : ""}><a href="/assets/${id}.webp" aria-label="Enlarge — ${t}"><img src="/assets/${id}.webp" alt="${t}"></a><figcaption>${t}</figcaption></figure>`)}
-  <div class="gallery-tools"><button class="outline" data-next>Next image →</button><button class="outline" data-prev aria-label="Previous image">←</button><output></output><button data-zoom>Enlarge ↗</button></div></div>
+  <div class="gallery-tools"><button class="outline" data-next>Next image →</button><button class="outline" data-prev aria-label="Previous image">←</button><output></output><button data-zoom>Enlarge ↗</button><a class="plain" href="#gallery" data-image-link>Permalink</a></div></div>
   ${w.walkthrough ? `<details class="walkthrough" id="demo">
     <summary><img width="104" height="65" loading="lazy" alt="" class="clip-preview" src="/assets/${w.walkthrough.poster}">Watch the demo · ${w.walkthrough.title}</summary>
     <video controls playsinline preload="none" hidden aria-label="${w.walkthrough.title}" aria-describedby="recording-description"></video>

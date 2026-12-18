@@ -475,3 +475,34 @@
 @media (max-width: 760px) {
   .aster-desktop { grid-template-columns: 1fr; }
 }
+
+.case .gallery [data-image-link] { display: inline-flex; width: auto; font-size: 14px; }
+.gallery-tools { flex-wrap: wrap; }
+#gallery, #scan { scroll-margin-top: 96px; }
+.scan-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 32px;
+  align-items: center;
+  margin-block: 50px;
+  border-block: var(--hairline);
+  padding-block: 32px;
+}
+.scan-view textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid #867964;
+  margin: 8px 0 16px;
+  font: 14px/1.55 Mono, monospace;
+  padding: 12px;
+}
+.scan-view canvas { display: block; width: min(100%, 480px); margin: auto; }
+.scan-view output { display: block; margin-top: 16px; }
+@media (max-width: 1200px) {
+  .gallery-tools { position: static; }
+  .case .gallery figcaption { max-width: none; }
+}

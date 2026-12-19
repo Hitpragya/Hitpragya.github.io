@@ -35,6 +35,16 @@ export const notes = work
   .concat([
     // Add standalone notes here. See the article template in MAINTENANCE.md.
     {
+      id: "corridor",
+      topic: "Synthetic LiDAR",
+      question: "Why does the left wall suddenly look closer?",
+      example: "In my corridor example the left wall is 1.5 metres from the sensor. Move the slider to 3 metres. The leftmost beam now reads 0.35 metres, even though the sensor has never turned.",
+      idea: "The beam hits a post first. Its centre is 0.6 metres to the left and its radius is 0.25 metres. I calculate the distance to each wall and the nearest intersection with the post, then keep the first hit. By 4 metres the post is behind the sensor and the wall is visible again.",
+      limit: "The model uses perfect rays and an exact pose. On the prototype I would need to account for missing returns, sensor noise and uncertainty in where the robot is.",
+      url: "/projects/robot/#scan",
+      action: "Try the 41 positions",
+    },
+    {
       id: "dijkstra",
       topic: "Shortest paths",
       question: "When can I trust a distance?",
@@ -132,6 +142,10 @@ export const log = [
     "I published Aster’s command guide with a browser preview that lets visitors try the voice interface without installing the Windows app.",
     "/aster/",
   ],
+  ["19 Dec 2026", "codefledge", "I paired a 30-day plan with browser progress tracking and interview prompts linked to five pieces of project evidence. An optional GitHub filter narrows the choices by language.", "/projects/codefledge/"],
+  ["19 Dec 2026", "peernest", "I replaced the fixed polling interval in open rooms with a request that waits for a message or times out. The client can fall back to periodic checks. I added support for expiring manual enrollment reviews.", "/projects/peernest/"],
+  ["19 Dec 2026", "aster", "I tested the clap detector across changes in background noise and extended mixed Hindi and English commands.", "/aster/"],
+  ["19 Dec 2026", "robot", "I generated 41 synthetic laser scans along a corridor. Move the slider to see the post enter and leave the sensor’s field of view.", "/projects/robot/#scan"],
 ];
 const titles = {
   practice: "Practice",

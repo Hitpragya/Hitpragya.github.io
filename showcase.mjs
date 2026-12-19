@@ -87,6 +87,12 @@ export function example(id) {
     return `<div class="scan-view" id="scan">
     <div><small>Offline tool · Synthetic example</small><h3>Inspect a LiDAR scan</h3>
     <p>Paste one LaserScan message as JSON. Use radians for angles, metres for ranges and null for missing returns. The plot skips readings outside the sensor limits and circles the nearest valid return.</p>
+    <details data-patrol><summary>Replay a synthetic corridor scan</summary>
+    <p>Move the sensor past a post on the left. Each step advances 10 cm. The grid rescales to the longest return. These frames come from a geometric model, not the prototype.</p>
+    <button class="outline" data-load>Load 41 example scans</button>
+    <label hidden data-pose>Position <span></span><input aria-label="Sensor position in tenths of a metre" type="range" min="0" max="40" value="0"></label>
+    <p><a href="/patrol_scan.py" download>Download ROS 2 demo publisher ↓</a></p>
+    <p>In a separate ROS 2 demo environment run <code>python patrol_scan.py</code>. In RViz select <code>demo_laser</code> and <code>/patrol_demo/scan</code>. The script publishes synthetic readings only.</p></details>
     <label for="scan-data">Scan JSON</label>
     <textarea id="scan-data" spellcheck="false" autocomplete="off" maxlength="400000" rows="7">{
   "angle_min": -1.5, "angle_increment": 0.15,

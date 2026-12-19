@@ -19,3 +19,18 @@ test("invalid messages fail before drawing", () => {
   for(const bad of [{ranges:[]},{ranges:Array(20001)},{angle_increment:0},{range_min:6},{range_min:-2},{angle_min:"0"}])
     assert.throws(()=>analyseScan({...scan,...bad}));
 })
+
+import { readFileSync } from "node:fs";
+test("synthetic corridor bearings, wall distance and post occlusion",()=>{
+ const frames=JSON.parse(readFileSync("patrol.json","utf8"));
+ assert.equal(frames.length,41);
+ frames.forEach((scan,i)=>{
+   const {points,rejected}=analyseScan(scan);
+   assert.equal(rejected,0);
+   assert.equal(points.length,181);
+   assert.ok(Math.abs(points[90].forward-(5-i/10))<1e-6);
+   assert.equal(points[0].left,-1.5);
+ });
+ assert.equal(frames[30].ranges[180],0.35);
+ assert.equal(frames[40].ranges[180],1.5);
+});

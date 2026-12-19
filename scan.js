@@ -26,6 +26,35 @@ export function setupScan(panel) {
   const result = panel.querySelector("output");
   const canvas = panel.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  const load=panel.querySelector("[data-load]");
+  const pose=panel.querySelector("[data-pose]");
+  const slider=pose.querySelector("input");
+  let frames;
+  function showPosition() {
+    const index=Number(slider.value);
+    const scan=frames[index];
+    pose.querySelector("span").textContent=(index/10).toFixed(1)+" m · forward return "+scan.ranges[90].toFixed(2)+" m";
+    field.value=JSON.stringify(scan);
+    draw();
+  }
+  load.onclick=async()=>{
+    if(!frames){
+      load.disabled=true;
+      try {
+        const response=await fetch("/patrol.json");
+        if(!response.ok)throw Error();
+        frames=await response.json();
+      }catch{
+        result.textContent="Could not load example scans. Retry or paste a message.";
+        return;
+      }finally{load.disabled=false}
+    }
+    pose.hidden=false;
+    slider.value="0";
+    showPosition();
+    slider.focus();
+  };
+  slider.oninput=showPosition;
   function draw() {
     ctx.clearRect(0, 0, 480, 480);
     try {
@@ -52,7 +81,7 @@ export function setupScan(panel) {
         ctx.arc(240 - closest.left * scale,240 - closest.forward * scale,9,0,Math.PI * 2);
         ctx.stroke();
       }
-      const source = field.value === sample ? "Synthetic example" : "Your input";
+      const source = field.value === sample || !pose.hidden ? "Synthetic example" : "Your input";
       result.textContent = source + " · " + points.length + " valid · " + rejected +
         " excluded. " + (closest ? "Nearest return " + closest.r.toFixed(3) +
         " m. Outer ring " + (207 / scale).toFixed(2) + " m." : "No valid readings.");
@@ -61,8 +90,9 @@ export function setupScan(panel) {
     }
   }
   panel.querySelector("[data-draw]").onclick = draw;
-  panel.querySelector("[data-reset]").onclick = () => { field.value = sample; draw(); };
+  panel.querySelector("[data-reset]").onclick = () => { pose.hidden=true; field.value = sample; draw(); };
   field.oninput = () => {
+    pose.hidden=true;
     ctx.clearRect(0,0,480,480);
     result.textContent = "Choose Plot scan to analyse the edited input.";
   };

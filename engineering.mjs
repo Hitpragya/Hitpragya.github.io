@@ -9,7 +9,7 @@ export const engineering = {
     ],
     feature: "Score a project",
     title: "From 2,230 entries to a first release",
-    role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope. I added a downloadable study plan for one to seven days, a way to hide and restore suggestions, and an optional check for common files at the root of a public GitHub repository.",
+    role: "I built the catalogue and the matching rules, then added Studio so a student could turn a recommendation into a plan with a realistic scope. I added a downloadable study plan for one to seven days or a full 30 sessions, a way to hide and restore suggestions, and an optional check for common files at the root of a public GitHub repository. Students can filter those suggestions by the main languages of connected public repositories without changing their skill profile. The planner keeps progress in the browser and pairs five evidence checks with project-specific interview questions.",
     tools: "React, TypeScript, Supabase Auth and PostgreSQL",
     algorithm:
       "The ranker matches required skills against a prepared profile, adds language, goal and year bonuses, then sorts by score. On a tie, the project with fewer missing skills comes first.",
@@ -48,7 +48,7 @@ export const engineering = {
     ],
     feature: "Try a voice command",
     title: "From two claps to a command",
-    role: "I wired the clap detector to local transcription and Windows commands. I built three WPF views around the same session and added a permission check before the sidebar reads browser text.",
+    role: "I wired the clap detector to local transcription and Windows commands. I built three WPF views around the same session and added a permission check before the sidebar reads browser text. I tested how the detector recovers after noise stops and added more Hindi and English timer and app commands.",
     tools: "C#, WPF, Whisper CLI, Windows UI Automation and Windows data protection (DPAPI)",
     algorithm:
       "A running estimate of background noise helps distinguish a sharp peak from steady sound. The detector checks the timing of two peaks. After wake-up, quiet frames mark a possible end of speech.",
@@ -87,7 +87,7 @@ export const engineering = {
     ],
     feature: "Compare matches",
     title: "A request through four components",
-    role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory. I added saved filters and shortlists on this device. Once two students accept a request, they can exchange messages and endorse each other. Either can block or report an account.",
+    role: "I co-developed PeerNest with Mohd Saif. We connected skill search, recommendations and the request inbox to the directory. I added saved filters and shortlists on this device. Once two students accept a request, they can exchange messages and endorse each other. I added a check-in template and long polling to refresh open rooms when a message arrives. Profile pages can also show a dated enrollment check after manual review. The mark expires after 180 days. Either can block or report an account.",
     tools:
       "React, TanStack Start, Express, Node.js, C++17, Neon PostgreSQL, Vercel and Render",
     algorithm:
@@ -147,7 +147,7 @@ export const engineering = {
     ],
     feature: "Trace the hardware",
     title: "A scan, a route and a motor command",
-    role: "I programmed firmware for the motor and buzzer Arduino boards, helped integrate the hardware and tested the assembled prototype with the team.",
+    role: "I programmed firmware for the motor and buzzer Arduino boards, helped integrate the hardware and tested the assembled prototype with the team. For this site I modelled a corridor and a post to show how a synthetic laser scan changes with position.",
     tools:
       "RPLIDAR A1M8, Raspberry Pi 5, Linux, ROS 2, Arduino Uno, C++, motor driver and drive motors",
     algorithm:

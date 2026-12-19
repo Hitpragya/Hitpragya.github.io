@@ -41,7 +41,7 @@ for (const path of [
   "showcase.css",
   "showcase.js",
   "voice-demo.js","aster.js","aster.css",
-  "scan.js",
+  "scan.js", "patrol.json", "patrol_scan.py",
   "journey.js",
   "journey.css",
   "dashboard.css",

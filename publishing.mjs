@@ -5,6 +5,11 @@ const examples = {
   aster: {category: "AI/ML", steps: ["Microphone", "Local transcription", "Command handling"]},
   peernest: {category: "Software engineering", formula: "{2, 5, 8} ∩ {5, 7} = {5}"},
   robot: {category: "Robotics"},
+  corridor: {
+    category: "Robotics",
+    formula: "0.60 m − 0.25 m = 0.35 m",
+    steps: ["Cast ray", "Compare intersections", "Keep nearest return"],
+  },
   dijkstra: {
     category: "DSA",
     formula: "d(B) = min(8, 2 + 3) = 5",

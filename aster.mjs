@@ -4,7 +4,7 @@ const groups = {
  "Library": "Index notes|Index workspace|Library status|Ask library how the motor driver works|Clear library|Read slides|Summarize transcript|Summarize clipboard",
  "Study": "Daily overview|Daily challenge|Attendance 35 of 42 target 75|Internships|LeetCode progress|Review resume|Quiz from notes|My timetable|DSA plan|Exam revision|Flashcards from notes|Mock interview on databases",
  "Coding": "Choose workspace|Project status|Review Git changes|Diagnose project|Open workspace|Review code|Suggest patch|Draft tests|Explain complexity|Draft README|Build project|Test project",
- "Windows": "Open calculator|Spotify kholo|Set a timer for five minutes|Drive space|WiFi check|Battery health|Find duplicates|Snap left|Snap right|Private mode",
+ "Windows": "Open calculator|Spotify kholo|Das minute ka timer lagao|Meri screen samjha do|Git hub ko open kar do|Set a timer for five minutes|Drive space|WiFi check|Battery health|Find duplicates|Snap left|Snap right|Private mode",
  "Online": "Weather in Delhi|Tech news|Research robotics|Show sources"
 };
 export const asterPage=`<article class="aster-site">
@@ -26,6 +26,7 @@ export const asterPage=`<article class="aster-site">
 <div class="as-groups">${Object.entries(groups).map(([title,text])=>`<details><summary>${title}</summary><ul>${text.split("|").map(t=>`<li>${t}</li>`).join("")}</ul></details>`).join("")}</div></section>
 <section class="pair"><div><small>Privacy</small><h3>What stays local?</h3><p>Whisper transcribes speech locally. Aster stores indexed excerpts under my Windows account using DPAPI. Online searches send queries to external services. A live area can include any app that moves into the rectangle.</p><p><kbd>Ctrl + Alt + X</kbd> stops pending work, mutes input and clears the sidebar capture when the shortcut is available.</p></div>
 <div><small>Availability</small><h3>Windows development build</h3><p>My setup uses Windows, WPF, a microphone for voice, local speech and language models, and Windows OCR for screen text. Hardware requirements have not been benchmarked across devices. No public installer is available yet.</p>
+<p><b>19 December 2026</b> · Faster adjustment after background noise drops. Try “Das minute ka timer lagao” or “Meri screen samjha do” in the desktop app.</p>
 <p><b>18 December 2026</b> · Added local note search, adjustable glass backgrounds and more mixed-language commands.</p>
 <a class="plain" href="/projects/aster/">Explore the architecture ↗</a></div></section>
 </article><script type="module" src="/aster.js"></script>`;

@@ -26,6 +26,7 @@ export const asterPage=`<article class="aster-site">
 <div class="as-groups">${Object.entries(groups).map(([title,text])=>`<details><summary>${title}</summary><ul>${text.split("|").map(t=>`<li>${t}</li>`).join("")}</ul></details>`).join("")}</div></section>
 <section class="pair"><div><small>Privacy</small><h3>What stays local?</h3><p>Whisper transcribes speech locally. Aster stores indexed excerpts under my Windows account using DPAPI. Online searches send queries to external services. A live area can include any app that moves into the rectangle.</p><p><kbd>Ctrl + Alt + X</kbd> stops pending work, mutes input and clears the sidebar capture when the shortcut is available.</p></div>
 <div><small>Availability</small><h3>Windows development build</h3><p>My setup uses Windows, WPF, a microphone for voice, local speech and language models, and Windows OCR for screen text. Hardware requirements have not been benchmarked across devices. No public installer is available yet.</p>
+<p><b>20 December 2026</b> · The wake button now sits under the orb. When the microphone is off, press F8 to talk once or choose Enable double clap for hands-free use.</p>
 <p><b>19 December 2026</b> · Faster adjustment after background noise drops. Try “Das minute ka timer lagao” or “Meri screen samjha do” in the desktop app.</p>
 <p><b>18 December 2026</b> · Added local note search, adjustable glass backgrounds and more mixed-language commands.</p>
 <a class="plain" href="/projects/aster/">Explore the architecture ↗</a></div></section>

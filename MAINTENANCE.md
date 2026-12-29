@@ -56,8 +56,8 @@ walkthrough: {
 
 ## Refresh and export
 
-- GitHub Actions refreshes the public calendar and language statistics on Monday and every deployment. Run `node refresh.mjs --github` locally to refresh these snapshots. A failed source in CI tries its last published validated JSON and then uses the committed backup. Calendar and repositories carry independent dates. The browser refreshes public push dates separately. Never add a personal token.
-- LeetCode is a reviewed snapshot. Copy practice.json outside the repository, verify the current totals, ordered rated contests, badges and dates against your own records, then set the verification date in YYYY-MM-DD. Do not supply an account export containing private data. Run `node refresh.mjs --import ../verified-practice.json`. Older dates, incomplete histories or mismatched totals are rejected. Investigate legitimate corrections manually before updating the snapshot. Review the diff.
+- GitHub Actions refreshes the public calendar, repository languages and public LeetCode profile on Monday and every deployment. Run `node refresh.mjs --github --leetcode` locally to refresh them. A failed source in CI tries its last published validated JSON and then uses the committed backup. Each dataset has its own update date. The browser refreshes public push dates separately. No personal token is used.
+- LeetCode’s public profile endpoint supplies solved totals, difficulty breakdown, rated contests and public badges. If the endpoint fails or returns older or incomplete data, the workflow keeps the last validated snapshot. A manual import remains available with `node refresh.mjs --import ../verified-practice.json`. Do not include account exports or private data. Review the diff.
 - For any change affecting the résumé or CV, rebuild and regenerate both together. Install the optional local exporter once with `npm install --no-save --package-lock=false playwright` and have Chrome installed. With the server running, run `npm run build`, `node export.cjs --pdf-only`, then `npm run build`. Open and compare both PDFs. No browser library is shipped to visitors.
 
 ## Release checklist

@@ -71,6 +71,25 @@ export function practice(data) {
   assert(awards.length && awards.every((b) => b.title && b.date));
   return { date: today, solved, difficulty, contests, awards };
 }
+async function leetcode() {
+  const query = `query($username:String!){matchedUser(username:$username){submitStatsGlobal{acSubmissionNum{difficulty count}} badges{displayName creationDate}} userContestRanking(username:$username){rating attendedContestsCount} userContestRankingHistory(username:$username){attended rating ranking problemsSolved totalProblems contest{title startTime}}}`;
+  const response = await request("https://leetcode.com/graphql", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      referer: "https://leetcode.com/u/hitpragya2016/",
+    },
+    body: JSON.stringify({ query, variables: { username: "hitpragya2016" } }),
+  });
+  const body = await response.json();
+  assert(!body.errors && body.data?.matchedUser && body.data?.userContestRanking,
+    "Public LeetCode profile data unavailable");
+  const next = validate("practice.json", practice(body.data));
+  const old = read("practice.json");
+  assert(next.solved >= old.solved && next.contests.length >= old.contests.length &&
+    next.awards.length >= old.awards.length, "LeetCode public response is incomplete or older");
+  return next;
+}
 async function github() {
   const api = "https://api.github.com";
   const list = await (
@@ -194,7 +213,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     save(file, next);
     console.log("Imported verified practice data dated", next.date);
   } else {
-    for (const [file, task] of [["calendar.json",contributions],["languages.json",github]]) {
+    const tasks = [["calendar.json",contributions], ["languages.json",github]];
+    if (process.argv.includes("--leetcode")) tasks.push(["practice.json",leetcode]);
+    for (const [file, task] of tasks) {
       try {
         save(file, validate(file, await task()));
         console.log(file, "updated", today);
